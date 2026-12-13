@@ -2,12 +2,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071e19">
+
 <title>Pup Jack NL 🐾</title>
 
 <style>
+
+/* ========================================
+   PUP JACK NL - VERSION 4.3
+======================================== */
 
 :root {
     --accent: #a2efbd;
@@ -32,13 +38,25 @@ body {
     font: 16px system-ui, sans-serif;
     line-height: 1.6;
     transition: background-color .5s;
+
     background-image:
-        radial-gradient(ellipse at 50% 0%, #124c3a88, transparent 65%),
+        radial-gradient(
+            ellipse at 50% 0%,
+            #124c3a88,
+            transparent 65%
+        ),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%2375d9a1' fill-opacity='.085' transform='translate(35 35) rotate(-25)'%3E%3Cellipse cx='0' cy='12' rx='13' ry='10'/%3E%3Cellipse cx='-15' cy='-2' rx='5' ry='8'/%3E%3Cellipse cx='-5' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='7' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='17' cy='-2' rx='5' ry='8'/%3E%3C/g%3E%3Cg fill='%2375d9a1' fill-opacity='.06' transform='translate(125 125) rotate(25)'%3E%3Cellipse cx='0' cy='12' rx='13' ry='10'/%3E%3Cellipse cx='-15' cy='-2' rx='5' ry='8'/%3E%3Cellipse cx='-5' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='7' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='17' cy='-2' rx='5' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+
     background-attachment: fixed;
 }
 
-/* SEASONAL THEMES */
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   SEASONAL THEMES
+======================================== */
 
 body[data-season="spring"] {
     --accent: #f5c5df;
@@ -77,7 +95,8 @@ body[data-season="christmas"] .profile {
     box-shadow: 0 0 25px #ffda9155;
 }
 
-body[data-season="christmas"] button {
+body[data-season="christmas"] button,
+body[data-season="christmas"] .button-link {
     background: #b52e42;
     color: white;
 }
@@ -90,7 +109,9 @@ body[data-season="christmas"] .social-icon {
     border-color: #ffda91;
 }
 
-/* NAVIGATION */
+/* ========================================
+   NAVIGATION
+======================================== */
 
 header {
     position: sticky;
@@ -127,17 +148,40 @@ main {
     padding: 20px;
 }
 
-/* BANNER */
+section {
+    scroll-margin-top: 100px;
+    margin: 55px 0;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.tag {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   BANNER
+======================================== */
 
 .banner {
     height: 290px;
     border-radius: 26px;
+
     background-color: #103c32;
+
     background-image:
         linear-gradient(#071e1944, #071e1977),
         url("banner.png");
+
     background-size: cover;
     background-position: center;
+
     display: grid;
     place-content: center;
     text-align: center;
@@ -157,7 +201,9 @@ main {
     text-shadow: 0 2px 8px #000;
 }
 
-/* PROFILE PICTURE */
+/* ========================================
+   PROFILE PICTURE
+======================================== */
 
 .profile {
     width: 130px;
@@ -177,26 +223,14 @@ main {
     text-align: center;
 }
 
-.tag {
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-section {
-    scroll-margin-top: 100px;
-    margin: 55px 0;
-}
-
-h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
+/* ========================================
+   CARDS
+======================================== */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
     gap: 16px;
 }
 
@@ -208,15 +242,44 @@ h2 {
     transition: border-color .3s, background .3s;
 }
 
+/* ========================================
+   ABOUT ME
+======================================== */
+
 #aboutText {
     white-space: pre-line;
     line-height: 1.9;
     margin: 0;
 }
 
-/* BUTTONS */
+.puppy-book-invite {
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px dashed var(--accent);
+    border-radius: 18px;
+    background: #ffffff06;
+}
 
-button {
+.puppy-book-invite h3 {
+    margin-top: 0;
+}
+
+.puppy-book-invite a:not(.button-link) {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.signature {
+    margin-top: 25px;
+    color: var(--accent);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+button,
+.button-link {
     font: inherit;
     border: 0;
     border-radius: 12px;
@@ -228,9 +291,16 @@ button {
     transition: transform .2s, box-shadow .2s;
 }
 
-button:hover {
+.button-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+button:hover,
+.button-link:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px #0003;
+    text-decoration: none;
 }
 
 button:active {
@@ -243,20 +313,158 @@ button.small {
     margin: 4px;
 }
 
-/* GALLERY */
+/* ========================================
+   PHOTO GALLERY
+======================================== */
 
-.photo {
-    height: 190px;
-    background: linear-gradient(145deg, #17523f, #0a2922);
+.gallery-grid {
     display: grid;
-    place-items: center;
-    border-radius: 15px;
-    color: #a0cdb7;
-    object-fit: cover;
-    width: 100%;
+    grid-template-columns:
+        repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
 }
 
-/* SOCIAL MEDIA */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    padding: 0;
+    width: 100%;
+    animation: arrive .5s ease both;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-item:hover {
+    transform: none;
+    border-color: var(--accent);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 55%,
+            #0009
+        );
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 14px;
+    color: white;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.gallery-item:hover .gallery-overlay,
+.gallery-item:focus-visible .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-placeholder {
+    min-height: 200px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: #a5c9b8;
+    padding: 20px;
+}
+
+.gallery-placeholder span {
+    font-size: 45px;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.photo-count {
+    color: var(--accent);
+    background: #ffffff09;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+/* ========================================
+   PHOTO LIGHTBOX
+======================================== */
+
+#lightbox {
+    width: 950px;
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 16px;
+    background: #071710;
+    border: 1px solid var(--accent);
+    overflow: auto;
+}
+
+#lightbox::backdrop {
+    background: #000e;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-image {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+}
+
+.lightbox-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.lightbox-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.lightbox-controls button {
+    padding: 10px 15px;
+}
+
+#lightboxCounter {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+/* ========================================
+   SOCIAL MEDIA
+======================================== */
 
 .social-buttons {
     display: flex;
@@ -315,21 +523,19 @@ button.small {
     pointer-events: none;
 }
 
-.social-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 5px;
-}
-
 .social-button:hover {
     text-decoration: none;
 }
 
-/* CHRISTMAS GREETING */
+/* ========================================
+   CHRISTMAS
+======================================== */
 
 .christmas-message {
     display: none;
     text-align: center;
-    background: linear-gradient(135deg, #9d2538, #15583b);
+    background:
+        linear-gradient(135deg, #9d2538, #15583b);
     border: 1px solid #ffda91;
     border-radius: 18px;
     padding: 15px;
@@ -360,19 +566,25 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes snowfall {
-    0% {
-        transform: translateY(-40px) rotate(0deg);
+    from {
+        transform:
+            translateY(-40px)
+            rotate(0deg);
     }
 
-    100% {
-        transform: translateY(calc(100vh + 80px))
-                   rotate(360deg);
+    to {
+        transform:
+            translateY(calc(100vh + 80px))
+            rotate(360deg);
     }
 }
 
-/* OPENING ANIMATIONS */
+/* ========================================
+   OPENING ANIMATIONS
+======================================== */
 
-.banner, .intro {
+.banner,
+.intro {
     animation: arrive .65s ease both;
 }
 
@@ -392,7 +604,9 @@ body[data-season="christmas"] .christmas-message {
     }
 }
 
-/* PAWPRINT ANIMATIONS */
+/* ========================================
+   PAWPRINT ANIMATIONS
+======================================== */
 
 .paw {
     position: fixed;
@@ -404,7 +618,10 @@ body[data-season="christmas"] .christmas-message {
 
 @keyframes float {
     to {
-        transform: translateY(-90px) rotate(25deg);
+        transform:
+            translateY(-90px)
+            rotate(25deg);
+
         opacity: 0;
     }
 }
@@ -426,13 +643,17 @@ body[data-season="christmas"] .christmas-message {
 
     to {
         opacity: 0;
-        transform: translateY(-25px)
-                   rotate(15deg)
-                   scale(1.2);
+
+        transform:
+            translateY(-25px)
+            rotate(15deg)
+            scale(1.2);
     }
 }
 
-/* GUESTBOOK AND EVENTS */
+/* ========================================
+   PUPPY BOOK AND EVENTS
+======================================== */
 
 .entry {
     border-bottom: 1px solid #ffffff20;
@@ -464,7 +685,9 @@ body[data-season="christmas"] .christmas-message {
     margin: 8px 0;
 }
 
-/* FOOTER */
+/* ========================================
+   FOOTER
+======================================== */
 
 footer {
     text-align: center;
@@ -478,7 +701,9 @@ footer button {
     font-size: 13px;
 }
 
-/* ADMIN PANEL */
+/* ========================================
+   ADMIN PANEL
+======================================== */
 
 dialog {
     background: var(--card);
@@ -495,7 +720,8 @@ dialog::backdrop {
     backdrop-filter: blur(5px);
 }
 
-input, textarea {
+input,
+textarea {
     width: 100%;
     padding: 12px;
     background: #071e19;
@@ -536,7 +762,21 @@ select {
     padding-top: 16px;
 }
 
-/* MOBILE LAYOUT */
+.admin-info {
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+code {
+    color: var(--accent);
+}
+
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
 
 @media(max-width: 600px) {
 
@@ -584,6 +824,27 @@ select {
         height: 110px;
         margin-top: -55px;
     }
+
+    .gallery-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery-item {
+        border-radius: 12px;
+    }
+
+    .gallery-overlay {
+        opacity: 1;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .lightbox-controls button {
+        font-size: 12px;
+        padding: 10px;
+    }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -593,7 +854,8 @@ select {
         scroll-behavior: auto !important;
     }
 
-    .trail, .snowflake {
+    .trail,
+    .snowflake {
         display: none;
     }
 }
@@ -605,20 +867,30 @@ select {
 
 <div id="snowContainer" aria-hidden="true"></div>
 
-<!-- NAVIGATION -->
+<!-- ========================================
+     NAVIGATION
+========================================= -->
 
 <header>
 
     <strong>🐾 PUP JACK NL</strong>
 
     <nav>
+
         <a href="#home">Home</a>
+
         <a href="#about">About</a>
+
         <a href="#gallery">Gallery</a>
+
         <a href="#zone">Pup Zone</a>
+
         <a href="#events">Events</a>
-        <a href="#guestbook">Guestbook</a>
+
+        <a href="#guestbook">Puppy Book</a>
+
         <a href="#socialButtons">Socials</a>
+
     </nav>
 
 </header>
@@ -628,12 +900,18 @@ select {
 <!-- CHRISTMAS GREETING -->
 
 <div class="christmas-message">
+
     🎄 Merry Christmas & Happy Howlidays! 🐾
+
     <br>
+
     Sending you lots of festive puppy love!
+
 </div>
 
-<!-- HOME -->
+<!-- ========================================
+     HOME
+========================================= -->
 
 <section id="home" style="margin-top:0">
 
@@ -684,7 +962,9 @@ select {
 
 </section>
 
-<!-- ABOUT ME -->
+<!-- ========================================
+     ABOUT ME
+========================================= -->
 
 <section id="about">
 
@@ -706,20 +986,52 @@ I'm happily in a relationship with a really lovely puppy who means a lot to me. 
 
 I love meeting new people, making friends and getting to know others in the community. Whether you're a pup, a furry or just a curious visitor, you're more than welcome here!
 
-This website is my own little den, where I share pictures, memories, adventures and a little bit of my puppy chaos.
+If you have any questions, want to get to know me or just want to say hi, don't hesitate to send me a message. My DMs are always open!</p>
 
-If you have any questions, want to get to know me or just want to say hi, don't hesitate to send me a message. My DMs are always open!
+        <div class="puppy-book-invite">
 
-Thanks for stopping by, and don't forget to leave a little pawprint! 🐾
+            <h3>Leave a little pawprint! 🐾</h3>
 
-Lots of puppy love,
-Jack 🐶💚</p>
+            <p>
+
+                Before you leave, don't forget to sign my
+
+                <a href="#guestbook">Puppy Book!</a>
+
+                Leave a sweet message, a little pawprint
+                or just a friendly woof.
+
+                I'd love to hear from you! 💚
+
+            </p>
+
+            <a
+                href="#guestbook"
+                class="button-link">
+
+                🐾 Sign my Puppy Book
+
+            </a>
+
+        </div>
+
+        <p class="signature">
+
+            Lots of puppy love,
+
+            <br>
+
+            <strong>Jack 🐶💚</strong>
+
+        </p>
 
     </div>
 
 </section>
 
-<!-- GALLERY -->
+<!-- ========================================
+     PHOTO GALLERY
+========================================= -->
 
 <section id="gallery">
 
@@ -727,27 +1039,46 @@ Jack 🐶💚</p>
         Little moments
     </span>
 
-    <h2>Gallery</h2>
+    <div class="gallery-heading">
 
-    <div class="cards" id="photos">
+        <h2>Photo Gallery 📸</h2>
 
-        <div class="photo">
-            🐾 Photos coming soon
-        </div>
+        <span
+            class="photo-count"
+            id="photoCount">
 
-        <div class="photo">
-            💚 More memories soon
-        </div>
+            Loading photos...
 
-        <div class="photo">
-            📸 Watch this space
+        </span>
+
+    </div>
+
+    <p class="muted">
+
+        A little collection of puppy pictures
+        and happy memories.
+
+        Tap any photo to see it in full size!
+
+    </p>
+
+    <div class="gallery-grid" id="photos">
+
+        <div class="gallery-placeholder">
+
+            <span>🐾</span>
+
+            Loading puppy pictures...
+
         </div>
 
     </div>
 
 </section>
 
-<!-- PUP ZONE -->
+<!-- ========================================
+     PUP ZONE
+========================================= -->
 
 <section id="zone">
 
@@ -763,6 +1094,10 @@ Jack 🐶💚</p>
 
             <h3>🐶 Headpat station</h3>
 
+            <p>
+                Every puppy deserves some headpats!
+            </p>
+
             <p id="patCount">0 headpats</p>
 
             <button id="pat">
@@ -771,11 +1106,32 @@ Jack 🐶💚</p>
 
         </div>
 
+        <div class="card">
+
+            <h3>💚 Puppy love</h3>
+
+            <p>
+                Want to leave Jack a sweet message?
+                Don't forget to sign the Puppy Book!
+            </p>
+
+            <a
+                href="#guestbook"
+                class="button-link">
+
+                Leave a pawprint
+
+            </a>
+
+        </div>
+
     </div>
 
 </section>
 
-<!-- EVENTS -->
+<!-- ========================================
+     EVENTS
+========================================= -->
 
 <section id="events">
 
@@ -789,7 +1145,9 @@ Jack 🐶💚</p>
 
 </section>
 
-<!-- GUESTBOOK -->
+<!-- ========================================
+     PUPPY BOOK
+========================================= -->
 
 <section id="guestbook">
 
@@ -797,7 +1155,16 @@ Jack 🐶💚</p>
         Leave a little love
     </span>
 
-    <h2>Puppy Guestbook</h2>
+    <h2>My Puppy Book 🐾</h2>
+
+    <p>
+
+        Leave a sweet message, a friendly woof
+        or just a little pawprint!
+
+        I'd love to hear from you. 💚
+
+    </p>
 
     <div class="cards">
 
@@ -812,6 +1179,7 @@ Jack 🐶💚</p>
                     <input
                         id="guestName"
                         maxlength="40"
+                        placeholder="Your pup name..."
                         required
                     >
 
@@ -824,13 +1192,16 @@ Jack 🐶💚</p>
                     <textarea
                         id="guestMessage"
                         maxlength="500"
-                        required>
-                    </textarea>
+                        placeholder="Leave some puppy love..."
+                        required
+                    ></textarea>
 
                 </label>
 
                 <button>
+
                     Leave a pawprint 🐾
+
                 </button>
 
                 <p
@@ -838,7 +1209,8 @@ Jack 🐶💚</p>
                     id="guestFeedback"
                     aria-live="polite">
 
-                    Local preview: messages are stored on this device only.
+                    Local preview: messages are stored
+                    on this device only.
 
                 </p>
 
@@ -852,11 +1224,11 @@ Jack 🐶💚</p>
 
 </section>
 
-<div id="links" hidden></div>
-
 </main>
 
-<!-- FOOTER -->
+<!-- ========================================
+     FOOTER
+========================================= -->
 
 <footer>
 
@@ -865,26 +1237,34 @@ Jack 🐶💚</p>
     <br>
 
     <span class="muted">
-        Website version 4.2
+
+        Website version 4.3
+
     </span>
 
     <br>
 
     <button id="admin">
+
         ⚙ Admin demo
+
     </button>
 
 </footer>
 
-<!-- ADMIN PANEL -->
+<!-- ========================================
+     ADMIN PANEL
+========================================= -->
 
 <dialog id="panel">
 
     <h2>🐾 Admin preview</h2>
 
     <p>
+
         This is a local demo, not a secure login.
         Changes only affect this browser.
+
     </p>
 
     <form id="login">
@@ -901,9 +1281,7 @@ Jack 🐶💚</p>
 
         </label>
 
-        <button>
-            Open demo
-        </button>
+        <button>Open demo</button>
 
         <p id="error" role="alert"></p>
 
@@ -953,14 +1331,68 @@ Jack 🐶💚</p>
 
         </label>
 
+        <!-- GALLERY SETTINGS -->
+
+        <h3>📸 Photo gallery</h3>
+
+        <div class="admin-info">
+
+            <strong>Automatic photo detection</strong>
+
+            <p>
+
+                The website automatically checks for
+                photos named:
+
+            </p>
+
+            <code>
+                foto1.png<br>
+                foto2.png<br>
+                foto3.png<br>
+                ...<br>
+                foto50.png
+            </code>
+
+            <p>
+
+                Place these photos in the same folder
+                as index.html.
+
+                Missing photos will be skipped.
+
+            </p>
+
+            <p id="adminPhotoCount">
+
+                Checking gallery...
+
+            </p>
+
+            <button
+                type="button"
+                class="small"
+                id="refreshGallery">
+
+                🔄 Refresh gallery
+
+            </button>
+
+        </div>
+
         <label>
 
-            Gallery image URLs or filenames
-            (one per line)
+            Additional gallery photos
+            (one filename or URL per line)
 
-            <textarea id="editGallery"></textarea>
+            <textarea
+                id="editGallery"
+                placeholder="holiday.png&#10;puppy-event.jpg&#10;https://example.com/photo.png"
+            ></textarea>
 
         </label>
+
+        <h3>Social media</h3>
 
         <label>
 
@@ -971,13 +1403,17 @@ Jack 🐶💚</p>
 
         </label>
 
+        <!-- STATISTICS -->
+
         <h3>📊 Local statistics</h3>
 
         <div class="cards stats" id="stats"></div>
 
         <p class="muted">
+
             Counts on this browser only,
             not unique visitors or site-wide analytics.
+
         </p>
 
         <!-- THEME SELECTOR -->
@@ -1017,12 +1453,16 @@ Jack 🐶💚</p>
         </select>
 
         <button class="small" id="themeSave">
+
             Apply theme
+
         </button>
 
         <p class="muted">
+
             Automatic mode activates Christmas
             during December.
+
         </p>
 
         <!-- EVENTS MANAGEMENT -->
@@ -1066,28 +1506,30 @@ Jack 🐶💚</p>
 
             </label>
 
-            <button>
-                Add event
-            </button>
+            <button>Add event</button>
 
         </form>
 
         <div id="eventAdmin"></div>
 
-        <!-- GUESTBOOK MANAGEMENT -->
+        <!-- PUPPY BOOK MANAGEMENT -->
 
-        <h3>💬 Moderate guestbook</h3>
+        <h3>💬 Moderate Puppy Book</h3>
 
         <div id="guestAdmin"></div>
 
         <h3>💾 Save website content</h3>
 
         <button id="save">
+
             Save locally
+
         </button>
 
         <button id="reset">
+
             Reset content
+
         </button>
 
     </div>
@@ -1095,34 +1537,75 @@ Jack 🐶💚</p>
     <p>
 
         <button id="close">
+
             Close
+
         </button>
 
     </p>
 
 </dialog>
 
-<!-- GALLERY LIGHTBOX -->
+<!-- ========================================
+     PHOTO LIGHTBOX
+========================================= -->
 
 <dialog id="lightbox">
 
+    <div class="lightbox-top">
+
+        <strong>📸 Puppy Gallery</strong>
+
+        <button
+            class="small"
+            id="closeLightbox">
+
+            ✕ Close
+
+        </button>
+
+    </div>
+
     <img
         id="large"
+        class="lightbox-image"
         alt="Gallery photo"
-        style="width:100%;border-radius:12px"
     >
 
-    <button onclick="this.parentElement.close()">
-        Close
-    </button>
+    <div class="lightbox-controls">
+
+        <button id="prevPhoto">
+
+            ← Previous
+
+        </button>
+
+        <span id="lightboxCounter"></span>
+
+        <button id="nextPhoto">
+
+            Next →
+
+        </button>
+
+    </div>
 
 </dialog>
 
 <script>
 
-/* GENERAL SETTINGS */
+/* ========================================
+   GENERAL SETTINGS
+======================================== */
 
 const $ = id => document.getElementById(id);
+
+/*
+   Change this number if you want to support
+   more than 50 automatically detected photos.
+*/
+
+const MAX_PHOTOS = 50;
 
 let state = {};
 
@@ -1163,7 +1646,10 @@ const oldAbout =
 
 if (
     !state.about ||
-    state.about.trim() === oldAbout
+    state.about.trim() === oldAbout ||
+    state.about.includes(
+        'This website is my own little den'
+    )
 ) {
 
     state.about = defaults.about;
@@ -1188,7 +1674,9 @@ if (!state.banner) {
 
 }
 
-/* VALIDATE URLS */
+/* ========================================
+   URL VALIDATION
+======================================== */
 
 function url(v) {
 
@@ -1210,8 +1698,6 @@ function url(v) {
 
 }
 
-/* LOCAL IMAGE SUPPORT */
-
 function imageUrl(v) {
 
     if (!v || !v.trim()) return null;
@@ -1220,7 +1706,9 @@ function imageUrl(v) {
 
         let u = new URL(v.trim(), location.href);
 
-        if (['https:', 'http:'].includes(u.protocol)) {
+        if (
+            ['https:', 'http:'].includes(u.protocol)
+        ) {
 
             return u.href;
 
@@ -1241,7 +1729,9 @@ function imageUrl(v) {
 
 }
 
-/* APPLY WEBSITE CONTENT */
+/* ========================================
+   APPLY WEBSITE CONTENT
+======================================== */
 
 function apply() {
 
@@ -1249,15 +1739,16 @@ function apply() {
 
     $('aboutText').textContent = state.about;
 
-    $('profile').src =
-        imageUrl(state.profile) || 'profile.png';
-
     $('profile').onerror = function() {
 
         this.onerror = null;
+
         this.src = 'profile.png';
 
     };
+
+    $('profile').src =
+        imageUrl(state.profile) || 'profile.png';
 
     let b = imageUrl(state.banner);
 
@@ -1272,55 +1763,410 @@ function apply() {
 
     $('banner').style.backgroundPosition = 'center';
 
+    renderSocials();
+
+}
+
+/* ========================================
+   AUTOMATIC PHOTO GALLERY
+======================================== */
+
+let galleryPhotos = [];
+
+let currentPhoto = 0;
+
+let galleryRun = 0;
+
+/* Check whether a photo exists */
+
+function checkPhoto(src) {
+
+    return new Promise(resolve => {
+
+        const img = new Image();
+
+        let finished = false;
+
+        const finish = result => {
+
+            if (finished) return;
+
+            finished = true;
+
+            clearTimeout(timer);
+
+            img.onload = null;
+
+            img.onerror = null;
+
+            resolve(result);
+
+        };
+
+        const timer = setTimeout(
+            () => finish(null),
+            12000
+        );
+
+        img.onload = () => finish(src);
+
+        img.onerror = () => finish(null);
+
+        img.src = src;
+
+    });
+
+}
+
+/* Automatically find foto1.png to foto50.png */
+
+async function loadGallery() {
+
+    const run = ++galleryRun;
+
+    const container = $('photos');
+
+    $('photoCount').textContent =
+        'Loading photos...';
+
+    $('adminPhotoCount').textContent =
+        'Checking gallery...';
+
+    container.replaceChildren();
+
+    const placeholder = document.createElement('div');
+
+    placeholder.className = 'gallery-placeholder';
+
+    placeholder.textContent =
+        '🐾 Loading puppy pictures...';
+
+    container.append(placeholder);
+
+    let candidates = [];
+
+    for (let i = 1; i <= MAX_PHOTOS; i++) {
+
+        candidates.push(
+            imageUrl('foto' + i + '.png')
+        );
+
+    }
+
+    /* Additional manually configured photos */
+
     if (state.gallery.trim()) {
 
-        $('photos').replaceChildren();
-
-        state.gallery.split('\n')
+        state.gallery
+            .split('\n')
+            .map(v => v.trim())
             .filter(Boolean)
             .forEach(v => {
 
-                let u = imageUrl(v);
+                const src = imageUrl(v);
 
-                if (!u) return;
+                if (src) {
 
-                let img = document.createElement('img');
+                    candidates.push(src);
 
-                img.src = u;
-
-                img.alt = 'Gallery photo';
-
-                img.className = 'photo';
-
-                img.loading = 'lazy';
-
-                let btn = document.createElement('button');
-
-                btn.style.padding = '0';
-
-                btn.style.background = 'transparent';
-
-                btn.append(img);
-
-                btn.onclick = () => {
-
-                    $('large').src = u;
-
-                    $('lightbox').showModal();
-
-                };
-
-                $('photos').append(btn);
+                }
 
             });
 
     }
 
-    renderSocials();
+    candidates = [
+        ...new Set(candidates.filter(Boolean))
+    ];
+
+    let found = [];
+
+    /*
+       Check in small batches to avoid
+       loading too many images at once.
+    */
+
+    for (
+        let i = 0;
+        i < candidates.length;
+        i += 8
+    ) {
+
+        const batch = candidates.slice(i, i + 8);
+
+        const results = await Promise.all(
+            batch.map(checkPhoto)
+        );
+
+        if (run !== galleryRun) return;
+
+        found.push(
+            ...results.filter(Boolean)
+        );
+
+    }
+
+    galleryPhotos = found;
+
+    renderGallery();
+
+    renderStats();
 
 }
 
-/* SOCIAL MEDIA ICONS */
+/* Display gallery photos */
+
+function renderGallery() {
+
+    const container = $('photos');
+
+    container.replaceChildren();
+
+    const count = galleryPhotos.length;
+
+    $('photoCount').textContent =
+        count + (count === 1 ? ' photo' : ' photos');
+
+    $('adminPhotoCount').textContent =
+        count + ' photos found in the gallery.';
+
+    if (!count) {
+
+        const placeholder =
+            document.createElement('div');
+
+        placeholder.className =
+            'gallery-placeholder';
+
+        const icon = document.createElement('span');
+
+        icon.textContent = '📸';
+
+        const text = document.createElement('p');
+
+        text.textContent =
+            'Puppy pictures coming soon!';
+
+        placeholder.append(icon, text);
+
+        container.append(placeholder);
+
+        return;
+
+    }
+
+    galleryPhotos.forEach((src, index) => {
+
+        const item =
+            document.createElement('button');
+
+        item.type = 'button';
+
+        item.className = 'gallery-item';
+
+        item.setAttribute(
+            'aria-label',
+            'Open photo ' + (index + 1)
+        );
+
+        item.style.animationDelay =
+            Math.min(index * .05, .5) + 's';
+
+        const img =
+            document.createElement('img');
+
+        img.src = src;
+
+        img.alt = 'Pup Jack gallery photo ' + (index + 1);
+
+        img.loading = 'lazy';
+
+        const overlay =
+            document.createElement('div');
+
+        overlay.className = 'gallery-overlay';
+
+        const label =
+            document.createElement('span');
+
+        label.textContent =
+            'Photo ' + (index + 1);
+
+        const zoom =
+            document.createElement('span');
+
+        zoom.textContent = '🔍';
+
+        overlay.append(label, zoom);
+
+        item.append(img, overlay);
+
+        item.onclick = () => {
+
+            openPhoto(index);
+
+        };
+
+        container.append(item);
+
+    });
+
+}
+
+/* ========================================
+   PHOTO LIGHTBOX
+======================================== */
+
+function showPhoto() {
+
+    if (!galleryPhotos.length) return;
+
+    $('large').src =
+        galleryPhotos[currentPhoto];
+
+    $('large').alt =
+        'Gallery photo ' + (currentPhoto + 1);
+
+    $('lightboxCounter').textContent =
+        (currentPhoto + 1) +
+        ' / ' +
+        galleryPhotos.length;
+
+    $('prevPhoto').disabled =
+        galleryPhotos.length < 2;
+
+    $('nextPhoto').disabled =
+        galleryPhotos.length < 2;
+
+}
+
+function openPhoto(index) {
+
+    if (!galleryPhotos.length) return;
+
+    currentPhoto = index;
+
+    showPhoto();
+
+    if (!$('lightbox').open) {
+
+        $('lightbox').showModal();
+
+    }
+
+    data4.photoViews++;
+
+    persist4();
+
+    renderStats();
+
+}
+
+function nextPhoto() {
+
+    if (!galleryPhotos.length) return;
+
+    currentPhoto =
+        (currentPhoto + 1) %
+        galleryPhotos.length;
+
+    showPhoto();
+
+}
+
+function prevPhoto() {
+
+    if (!galleryPhotos.length) return;
+
+    currentPhoto =
+        (
+            currentPhoto - 1 +
+            galleryPhotos.length
+        ) %
+        galleryPhotos.length;
+
+    showPhoto();
+
+}
+
+$('nextPhoto').onclick = nextPhoto;
+
+$('prevPhoto').onclick = prevPhoto;
+
+$('closeLightbox').onclick = () => {
+
+    $('lightbox').close();
+
+};
+
+/* Keyboard controls */
+
+document.addEventListener('keydown', e => {
+
+    if (!$('lightbox').open) return;
+
+    if (e.key === 'ArrowRight') {
+
+        e.preventDefault();
+
+        nextPhoto();
+
+    }
+
+    if (e.key === 'ArrowLeft') {
+
+        e.preventDefault();
+
+        prevPhoto();
+
+    }
+
+});
+
+/* Swipe controls for mobile phones */
+
+let touchStartX = 0;
+
+$('large').addEventListener(
+    'touchstart',
+    e => {
+
+        touchStartX =
+            e.changedTouches[0].screenX;
+
+    },
+    {passive: true}
+);
+
+$('large').addEventListener(
+    'touchend',
+    e => {
+
+        let touchEndX =
+            e.changedTouches[0].screenX;
+
+        let distance =
+            touchStartX - touchEndX;
+
+        if (distance > 50) {
+
+            nextPhoto();
+
+        }
+
+        if (distance < -50) {
+
+            prevPhoto();
+
+        }
+
+    },
+    {passive: true}
+);
+
+/* ========================================
+   SOCIAL MEDIA ICONS
+======================================== */
 
 function renderSocials() {
 
@@ -1342,8 +2188,6 @@ function renderSocials() {
 
     $('socialButtons').replaceChildren();
 
-    $('links').replaceChildren();
-
     state.links.split('\n').forEach(line => {
 
         let [name, v] = line.split('|');
@@ -1352,9 +2196,11 @@ function renderSocials() {
 
         name = name.trim();
 
-        let key = name.toLowerCase().split(' ')[0];
+        let key =
+            name.toLowerCase().split(' ')[0];
 
-        let a = document.createElement('a');
+        let a =
+            document.createElement('a');
 
         a.className = 'social-button';
 
@@ -1364,7 +2210,8 @@ function renderSocials() {
 
         a.rel = 'noopener noreferrer';
 
-        let icon = document.createElement('span');
+        let icon =
+            document.createElement('span');
 
         icon.className = 'social-icon';
 
@@ -1388,7 +2235,11 @@ function renderSocials() {
 
         let img = new Image();
 
-        img.onload = () => icon.replaceChildren(img);
+        img.onload = () => {
+
+            icon.replaceChildren(img);
+
+        };
 
         img.alt = '';
 
@@ -1396,7 +2247,8 @@ function renderSocials() {
 
         a.append(icon);
 
-        let label = document.createElement('span');
+        let label =
+            document.createElement('span');
 
         label.textContent = name;
 
@@ -1404,13 +2256,17 @@ function renderSocials() {
 
         if (key === 'x') {
 
-            let age = document.createElement('span');
+            let age =
+                document.createElement('span');
 
             age.className = 'age';
 
             age.textContent = '🔞';
 
-            age.setAttribute('aria-label', '18+');
+            age.setAttribute(
+                'aria-label',
+                '18+'
+            );
 
             a.append(age);
 
@@ -1418,19 +2274,18 @@ function renderSocials() {
 
         $('socialButtons').append(a);
 
-        $('links').append(a.cloneNode(true));
-
     });
 
 }
 
-apply();
-
-/* BOOPS AND HEADPATS */
+/* ========================================
+   BOOP AND HEADPAT ANIMATION
+======================================== */
 
 function paw(e) {
 
-    let el = document.createElement('span');
+    let el =
+        document.createElement('span');
 
     el.className = 'paw';
 
@@ -1442,11 +2297,16 @@ function paw(e) {
 
     document.body.append(el);
 
-    setTimeout(() => el.remove(), 1100);
+    setTimeout(
+        () => el.remove(),
+        1100
+    );
 
 }
 
-/* ADMIN LOGIN */
+/* ========================================
+   ADMIN LOGIN
+======================================== */
 
 $('admin').onclick = () => {
 
@@ -1496,7 +2356,15 @@ $('login').onsubmit = e => {
 
 };
 
-/* SAVE CONTENT */
+$('refreshGallery').onclick = () => {
+
+    loadGallery();
+
+};
+
+/* ========================================
+   SAVE WEBSITE CONTENT
+======================================== */
 
 $('save').onclick = () => {
 
@@ -1527,7 +2395,9 @@ $('save').onclick = () => {
 
 $('reset').onclick = () => {
 
-    if (confirm('Reset website content to default?')) {
+    if (
+        confirm('Reset website content to default?')
+    ) {
 
         localStorage.removeItem('pupjack-demo');
 
@@ -1537,7 +2407,9 @@ $('reset').onclick = () => {
 
 };
 
-/* LOCAL WEBSITE DATA */
+/* ========================================
+   LOCAL WEBSITE DATA
+======================================== */
 
 const key4 = 'pupjack-v4';
 
@@ -1551,6 +2423,8 @@ let data4 = {
 
     social: 0,
 
+    photoViews: 0,
+
     theme: 'auto',
 
     events: [],
@@ -1563,7 +2437,9 @@ try {
 
     Object.assign(
         data4,
-        JSON.parse(localStorage.getItem(key4) || '{}')
+        JSON.parse(
+            localStorage.getItem(key4) || '{}'
+        )
     );
 
 } catch {}
@@ -1585,15 +2461,22 @@ data4.visits++;
 
 persist4();
 
-/* ELEMENT HELPERS */
+/* ========================================
+   ELEMENT HELPERS
+======================================== */
 
 function node(tag, text, cls) {
 
-    let n = document.createElement(tag);
+    let n =
+        document.createElement(tag);
 
     n.textContent = text;
 
-    if (cls) n.className = cls;
+    if (cls) {
+
+        n.className = cls;
+
+    }
 
     return n;
 
@@ -1601,7 +2484,8 @@ function node(tag, text, cls) {
 
 function action(label, fn) {
 
-    let b = node('button', label, 'small');
+    let b =
+        node('button', label, 'small');
 
     b.type = 'button';
 
@@ -1611,7 +2495,9 @@ function action(label, fn) {
 
 }
 
-/* CHRISTMAS SNOW EFFECT */
+/* ========================================
+   CHRISTMAS SNOW EFFECT
+======================================== */
 
 function createSnow() {
 
@@ -1625,17 +2511,22 @@ function createSnow() {
         ).matches
     ) return;
 
-    const snowSymbols = ['❄', '❅', '❆', '•'];
+    const snowSymbols =
+        ['❄', '❅', '❆', '•'];
 
     for (let i = 0; i < 35; i++) {
 
-        let flake = document.createElement('span');
+        let flake =
+            document.createElement('span');
 
         flake.className = 'snowflake';
 
         flake.textContent =
             snowSymbols[
-                Math.floor(Math.random() * snowSymbols.length)
+                Math.floor(
+                    Math.random() *
+                    snowSymbols.length
+                )
             ];
 
         flake.style.left =
@@ -1665,7 +2556,9 @@ function removeSnow() {
 
 }
 
-/* SEASONAL THEME ENGINE */
+/* ========================================
+   SEASONAL THEME ENGINE
+======================================== */
 
 function theme4() {
 
@@ -1711,7 +2604,8 @@ function theme4() {
 
         autumn: '🍂 Autumn paws',
 
-        christmas: '🎄 Christmas paws · Happy Howlidays!'
+        christmas:
+            '🎄 Christmas paws · Happy Howlidays!'
 
     };
 
@@ -1723,9 +2617,11 @@ function theme4() {
 
     document.body.dataset.season = season;
 
-    $('seasonLabel').textContent = labels[season];
+    $('seasonLabel').textContent =
+        labels[season];
 
-    $('themeChoice').value = data4.theme;
+    $('themeChoice').value =
+        data4.theme;
 
     if (season === 'christmas') {
 
@@ -1739,11 +2635,11 @@ function theme4() {
 
 }
 
-/* STATISTICS, EVENTS AND GUESTBOOK */
+/* ========================================
+   STATISTICS
+======================================== */
 
-function render4() {
-
-    theme4();
+function renderStats() {
 
     $('boops').textContent =
         data4.boops + ' boops!';
@@ -1763,7 +2659,13 @@ function render4() {
 
         ['Headpats', data4.pats],
 
-        ['Social clicks', data4.social]
+        ['Social clicks', data4.social],
+
+        ['Gallery photos', galleryPhotos.length],
+
+        ['Photo opens', data4.photoViews],
+
+        ['Puppy Book messages', data4.messages.length]
 
     ]) {
 
@@ -1781,7 +2683,13 @@ function render4() {
 
     }
 
-    /* RENDER EVENTS */
+}
+
+/* ========================================
+   RENDER EVENTS
+======================================== */
+
+function renderEvents() {
 
     let events = $('eventList');
 
@@ -1840,15 +2748,16 @@ function render4() {
 
             action('Delete', () => {
 
-                data4.events = data4.events.filter(
+                data4.events =
+                    data4.events.filter(
 
-                    x => x.id !== e.id
+                        x => x.id !== e.id
 
-                );
+                    );
 
                 persist4();
 
-                render4();
+                renderEvents();
 
             })
 
@@ -1858,7 +2767,13 @@ function render4() {
 
     }
 
-    /* RENDER GUESTBOOK */
+}
+
+/* ========================================
+   RENDER PUPPY BOOK
+======================================== */
+
+function renderGuestbook() {
 
     let g = $('guestList');
 
@@ -1868,11 +2783,18 @@ function render4() {
 
     ga.replaceChildren();
 
-    let approved = data4.messages.filter(
+    g.append(
 
-        x => x.approved
+        node('h3', '💚 Lovely pawprints')
 
     );
+
+    let approved =
+        data4.messages.filter(
+
+            x => x.approved
+
+        );
 
     if (!approved.length) {
 
@@ -1899,6 +2821,20 @@ function render4() {
 
         );
 
+        if (e.date) {
+
+            c.append(
+
+                node(
+                    'span',
+                    e.date,
+                    'muted'
+                )
+
+            );
+
+        }
+
         g.append(c);
 
     }
@@ -1914,7 +2850,11 @@ function render4() {
                 'strong',
 
                 e.name +
-                (e.approved ? ' · Approved' : ' · Pending')
+                (
+                    e.approved
+                    ? ' · Approved'
+                    : ' · Pending'
+                )
 
             ),
 
@@ -1922,7 +2862,9 @@ function render4() {
 
             action(
 
-                e.approved ? 'Hide' : 'Approve',
+                e.approved
+                    ? 'Hide'
+                    : 'Approve',
 
                 () => {
 
@@ -1930,7 +2872,7 @@ function render4() {
 
                     persist4();
 
-                    render4();
+                    renderGuestbook();
 
                 }
 
@@ -1938,15 +2880,18 @@ function render4() {
 
             action('Delete', () => {
 
-                data4.messages = data4.messages.filter(
+                data4.messages =
+                    data4.messages.filter(
 
-                    x => x.id !== e.id
+                        x => x.id !== e.id
 
-                );
+                    );
 
                 persist4();
 
-                render4();
+                renderGuestbook();
+
+                renderStats();
 
             })
 
@@ -1968,7 +2913,9 @@ function render4() {
 
 }
 
-/* UNIQUE LOCAL ID */
+/* ========================================
+   UNIQUE LOCAL ID
+======================================== */
 
 function uid() {
 
@@ -1978,15 +2925,19 @@ function uid() {
 
 }
 
-/* GUESTBOOK SUBMISSION */
+/* ========================================
+   PUPPY BOOK SUBMISSION
+======================================== */
 
 $('guestForm').onsubmit = e => {
 
     e.preventDefault();
 
-    let name = $('guestName').value.trim();
+    let name =
+        $('guestName').value.trim();
 
-    let message = $('guestMessage').value.trim();
+    let message =
+        $('guestMessage').value.trim();
 
     if (!name || !message) return;
 
@@ -1998,6 +2949,8 @@ $('guestForm').onsubmit = e => {
 
         message,
 
+        date: new Date().toLocaleDateString('en-GB'),
+
         approved: false
 
     });
@@ -2008,19 +2961,24 @@ $('guestForm').onsubmit = e => {
 
     $('guestFeedback').textContent =
 
-        'Thanks! Your local message is awaiting approval.';
+        'Woof! Thank you for your pawprint! 💚 Your local message is awaiting approval.';
 
-    render4();
+    renderGuestbook();
+
+    renderStats();
 
 };
 
-/* ADD EVENTS */
+/* ========================================
+   ADD EVENTS
+======================================== */
 
 $('eventForm').onsubmit = e => {
 
     e.preventDefault();
 
-    let name = $('eventName').value.trim();
+    let name =
+        $('eventName').value.trim();
 
     if (!name) return;
 
@@ -2032,7 +2990,8 @@ $('eventForm').onsubmit = e => {
 
         date: $('eventDate').value,
 
-        location: $('eventLocation').value.trim()
+        location:
+            $('eventLocation').value.trim()
 
     });
 
@@ -2040,23 +2999,28 @@ $('eventForm').onsubmit = e => {
 
     e.target.reset();
 
-    render4();
+    renderEvents();
 
 };
 
-/* SAVE THEME */
+/* ========================================
+   SAVE THEME
+======================================== */
 
 $('themeSave').onclick = () => {
 
-    data4.theme = $('themeChoice').value;
+    data4.theme =
+        $('themeChoice').value;
 
     persist4();
 
-    render4();
+    theme4();
 
 };
 
-/* TRACK BOOPS */
+/* ========================================
+   TRACK BOOPS
+======================================== */
 
 $('boop').onclick = e => {
 
@@ -2064,7 +3028,7 @@ $('boop').onclick = e => {
 
     persist4();
 
-    render4();
+    renderStats();
 
     $('boops').textContent =
         data4.boops + ' boops! Woof!';
@@ -2073,7 +3037,9 @@ $('boop').onclick = e => {
 
 };
 
-/* TRACK HEADPATS */
+/* ========================================
+   TRACK HEADPATS
+======================================== */
 
 $('pat').onclick = e => {
 
@@ -2081,29 +3047,36 @@ $('pat').onclick = e => {
 
     persist4();
 
-    render4();
+    renderStats();
 
     paw(e);
 
 };
 
-/* TRACK SOCIAL CLICKS */
+/* ========================================
+   TRACK SOCIAL CLICKS
+======================================== */
 
-$('socialButtons').addEventListener('click', e => {
+$('socialButtons').addEventListener(
+    'click',
+    e => {
 
-    if (e.target.closest('a')) {
+        if (e.target.closest('a')) {
 
-        data4.social++;
+            data4.social++;
 
-        persist4();
+            persist4();
 
-        render4();
+            renderStats();
+
+        }
 
     }
+);
 
-});
-
-/* ANIMATED PAW TRAIL */
+/* ========================================
+   ANIMATED PAW TRAIL
+======================================== */
 
 let lastTrail = 0;
 
@@ -2122,21 +3095,33 @@ function trail(e) {
     lastTrail = Date.now();
 
     let symbol =
+
         document.body.dataset.season === 'christmas'
+
         ? '❄️'
+
         : '🐾';
 
-    let p = node('span', symbol, 'trail');
+    let p =
+        node('span', symbol, 'trail');
 
-    p.setAttribute('aria-hidden', 'true');
+    p.setAttribute(
+        'aria-hidden',
+        'true'
+    );
 
-    p.style.left = e.clientX + 'px';
+    p.style.left =
+        e.clientX + 'px';
 
-    p.style.top = e.clientY + 'px';
+    p.style.top =
+        e.clientY + 'px';
 
     document.body.append(p);
 
-    setTimeout(() => p.remove(), 1450);
+    setTimeout(
+        () => p.remove(),
+        1450
+    );
 
 }
 
@@ -2168,9 +3153,21 @@ document.addEventListener(
 
 );
 
-/* START WEBSITE */
+/* ========================================
+   START WEBSITE
+======================================== */
 
-render4();
+apply();
+
+theme4();
+
+renderStats();
+
+renderEvents();
+
+renderGuestbook();
+
+loadGallery();
 
 </script>
 
