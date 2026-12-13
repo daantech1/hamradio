@@ -1,2520 +1,1374 @@
 
-<!DOCTYPE html>
-<html lang="nl">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>DV HAM RADIO</title>
-
-    <!-- Leaflet voor de interactieve OpenStreetMap-kaart -->
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    >
-
-    <style>
-        /* =========================================
-           ALGEMENE INSTELLINGEN
-        ========================================= */
-
-        :root {
-            --background: #080f19;
-            --panel: #0b1420;
-            --card: #172638;
-            --card-hover: #22384e;
-            --border: #34485e;
-            --green: #6ee7a0;
-            --green-dark: #173d32;
-            --muted: #9caec1;
-            --white: #f1f5f9;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--white);
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        button,
-        input {
-            font-family: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        .app {
-            max-width: 950px;
-            min-height: 90vh;
-            margin: 18px auto;
-            padding: 20px 14px 28px;
-            background: var(--panel);
-            border: 1px solid #293b4d;
-            border-radius: 15px;
-        }
-
-        /* =========================================
-           HEADER
-        ========================================= */
-
-        header {
-            text-align: center;
-            padding: 12px 0 20px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 27px;
-            font-weight: 800;
-        }
-
-        h1 span {
-            color: var(--green);
-        }
-
-        .rule {
-            height: 2px;
-            margin-top: 19px;
-            background: #32475a;
-        }
-
-        /* =========================================
-           PAGINANAVIGATIE
-        ========================================= */
-
-        #home {
-            display: grid;
-            max-width: 480px;
-            margin: auto;
-            gap: 13px;
-        }
-
-        .page {
-            display: none;
-        }
-
-        #banks:target,
-        #cb:target,
-        #db:target,
-        #amateur:target {
-            display: block;
-        }
-
-        body:has(.page:target) #home {
-            display: none;
-        }
-
-        .back {
-            display: inline-block;
-            padding: 11px 14px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--green);
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .back:hover {
-            background: var(--card-hover);
-        }
-
-        /* =========================================
-           HOOFDMENU
-        ========================================= */
-
-        .menu {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            width: 100%;
-            padding: 16px 13px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: white;
-            text-align: left;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-
-        .menu:hover {
-            background: var(--card-hover);
-        }
-
-        .ico {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 46px;
-            height: 46px;
-            flex-shrink: 0;
-            background: #263b50;
-            border-radius: 10px;
-            color: #8de4b0;
-        }
-
-        .ico svg {
-            width: 29px;
-            height: 29px;
-        }
-
-        .name {
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .sub {
-            display: block;
-            margin-top: 4px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .arrow {
-            margin-left: auto;
-            color: var(--green);
-            font-size: 24px;
-        }
-
-        /* =========================================
-           ONTWIKKELAAR
-        ========================================= */
-
-        .creator-credit {
-            margin-top: 25px;
-            padding: 20px 15px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .creator-credit span {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .creator-credit strong {
-            display: block;
-            color: var(--green);
-            font-size: 23px;
-            font-weight: 800;
-        }
-
-        /* =========================================
-           LIVE KLOK EN DATUM
-        ========================================= */
-
-        .clock-box {
-            padding: 20px 15px;
-            background: #101e2e;
-            border: 1px solid #416c5b;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .clock-label {
-            margin-bottom: 10px;
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-        }
-
-        .clock-time {
-            color: var(--green);
-            font-size: 40px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .clock-date {
-            margin-top: 8px;
-            color: white;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .clock-zone {
-            margin-top: 9px;
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        /* =========================================
-           ALGEMENE PAGINAOPMAAK
-        ========================================= */
-
-        h2 {
-            margin: 22px 0 6px;
-            font-size: 19px;
-        }
-
-        .desc {
-            margin-bottom: 15px;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .note,
-        .hint {
-            margin-top: 10px;
-            color: #91a9bd;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        /* =========================================
-           TABELLEN
-        ========================================= */
-
-        .scroll {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-
-        th,
-        td {
-            padding: 9px 10px;
-            border: 1px solid #4b6074;
-            text-align: left;
-        }
-
-        th {
-            background: #263b50;
-            color: #a3efbf;
-        }
-
-        td {
-            background: #142334;
-        }
-
-        tbody tr:nth-child(even) td {
-            background: #1a2b3e;
-        }
-
-        #banks-table th:first-child,
-        #banks-table td:first-child {
-            width: 65px;
-            text-align: center;
-        }
-
-        /* =========================================
-           27MC / CB RADIO
-        ========================================= */
-
-        .cb-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .cb-grid th,
-        .cb-grid td {
-            padding: 7px 4px;
-            text-align: center;
-        }
-
-        /* =========================================
-           FREQUENTIE DATABASE
-        ========================================= */
-
-        #db-table {
-            min-width: 970px;
-            font-size: 12px;
-        }
-
-        #db-table th,
-        #db-table td {
-            white-space: nowrap;
-        }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin: 18px 0 13px;
-        }
-
-        .category-button {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 110px;
-            padding: 14px 8px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: white;
-            cursor: pointer;
-        }
-
-        .category-button:hover {
-            background: var(--card-hover);
-        }
-
-        .category-icons {
-            font-size: 28px;
-        }
-
-        .category-title {
-            color: var(--green);
-            font-size: 12px;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .category-count {
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .db-radio {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        #cat-aviation:checked
-        ~ .category-grid
-        label[for="cat-aviation"],
-
-        #cat-ov:checked
-        ~ .category-grid
-        label[for="cat-ov"] {
-            background: var(--green-dark);
-            border-color: var(--green);
-        }
-
-        #cat-all:checked
-        ~ .db-toolbar
-        label[for="cat-all"] {
-            background: var(--green-dark);
-            border-color: var(--green);
-        }
-
-        .db-toolbar {
-            margin: 12px 0;
-        }
-
-        .action-button {
-            display: inline-block;
-            padding: 11px 14px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--green);
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .action-button:hover {
-            background: var(--card-hover);
-        }
-
-        .search-input {
-            width: 100%;
-            margin: 8px 0 12px;
-            padding: 13px;
-            background: #101e2e;
-            border: 1px solid #496176;
-            border-radius: 9px;
-            color: white;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .search-input:focus {
-            border-color: var(--green);
-        }
-
-        .search-input::placeholder {
-            color: #8b9eaf;
-        }
-
-        .db-count {
-            margin: 9px 0;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        #db-table tbody tr {
-            display: none;
-        }
-
-        #db:has(#cat-aviation:checked)
-        #db-table tbody tr[data-category="aviation"] {
-            display: table-row;
-        }
-
-        #db:has(#cat-ov:checked)
-        #db-table tbody tr[data-category="ov"] {
-            display: table-row;
-        }
-
-        #db:has(#cat-all:checked)
-        #db-table tbody tr {
-            display: table-row;
-        }
-
-        #db-results {
-            display: none;
-        }
-
-        #db:has(.db-radio:checked) #db-results {
-            display: block;
-        }
-
-        .name-logo {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 9px;
-            min-width: 180px;
-        }
-
-        .name-logo img {
-            max-width: 75px;
-            max-height: 26px;
-            object-fit: contain;
-        }
-
-        /* =========================================
-           RADIO ZENDAMATEUR
-        ========================================= */
-
-        #amateur-table {
-            min-width: 730px;
-        }
-
-        .websdr-link {
-            display: inline-block;
-            margin: 8px 0 15px;
-            padding: 12px 17px;
-            background: #1d704d;
-            border: 1px solid #65d99a;
-            border-radius: 9px;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .websdr-link:hover {
-            background: #25865d;
-        }
-
-        /* =========================================
-           REPEATERKAART
-        ========================================= */
-
-        #repeater-map {
-            width: 100%;
-            height: 440px;
-            background: #142334;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            z-index: 0;
-        }
-
-        .map-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 12px 0;
-        }
-
-        .map-status {
-            margin-top: 10px;
-            padding: 12px;
-            background: var(--card);
-            border-radius: 9px;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .map-legend {
-            margin: 12px 0;
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        .legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-right: 15px;
-        }
-
-        .legend-dot {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .legend-confirmed {
-            background: var(--green);
-        }
-
-        .legend-approximate {
-            background: #ffb45c;
-        }
-
-        .repeater-list {
-            display: grid;
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .repeater-card {
-            padding: 13px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            cursor: pointer;
-        }
-
-        .repeater-card:hover {
-            border-color: var(--green);
-        }
-
-        .repeater-card strong {
-            display: block;
-            margin-bottom: 7px;
-            color: var(--green);
-        }
-
-        .repeater-card span {
-            display: block;
-            font-size: 12px;
-            line-height: 1.7;
-        }
-
-        /* =========================================
-           MOBIELE WEERGAVE
-        ========================================= */
-
-        @media (max-width: 480px) {
-            .app {
-                margin: 0;
-                min-height: 100vh;
-                border-radius: 0;
-            }
-
-            .cb-grid {
-                gap: 5px;
-            }
-
-            .cb-grid table {
-                font-size: 11px;
-            }
-
-            .cb-grid th,
-            .cb-grid td {
-                padding: 6px 2px;
-            }
-
-            .clock-time {
-                font-size: 34px;
-            }
-
-            .repeater-list {
-                grid-template-columns: 1fr;
-            }
-
-            #repeater-map {
-                height: 370px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pup Jack NL</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#071e19;
+    color:#e5fff2;
+    font:16px system-ui;
+    line-height:1.6;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:2;
+    background:#092820ed;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+nav{display:flex;gap:15px;flex-wrap:wrap}
+a{color:#a5efc8;text-decoration:none}
+a:hover{text-decoration:underline}
+main{max-width:1000px;margin:auto;padding:20px}
+
+.banner{
+    height:290px;
+    border-radius:26px;
+    background:radial-gradient(ellipse at 70% 20%,#2ba87c,transparent 55%),linear-gradient(125deg,#103c32,#0a7058);
+    display:grid;
+    place-content:center;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.banner:before{
+    content:'🐾';
+    position:absolute;
+    font-size:240px;
+    opacity:.09;
+    right:5%;
+    top:-50px;
+    transform:rotate(-25deg);
+}
+
+.banner h1{
+    font-size:clamp(34px,7vw,72px);
+    margin:0;
+    letter-spacing:-3px;
+}
+
+.profile{
+    width:120px;
+    height:120px;
+    border:6px solid #071e19;
+    border-radius:50%;
+    background:#206b51;
+    display:grid;
+    place-items:center;
+    font-size:60px;
+    margin:-60px auto 0;
+    position:relative;
+    object-fit:cover;
+}
+
+.intro{text-align:center}
+
+.tag{
+    color:#8ce9b5;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+section{scroll-margin-top:100px;margin:55px 0}
+h2{font-size:30px;margin-bottom:12px}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:16px;
+}
+
+.card{
+    background:#10382d;
+    border:1px solid #245846;
+    border-radius:20px;
+    padding:24px;
+}
+
+button{
+    font:inherit;
+    border:0;
+    border-radius:12px;
+    padding:12px 20px;
+    background:#a2efbd;
+    color:#09291d;
+    cursor:pointer;
+    font-weight:700;
+}
+
+button:hover{transform:translateY(-2px)}
+
+.photo{
+    height:190px;
+    background:linear-gradient(145deg,#17523f,#0a2922);
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    color:#a0cdb7;
+    object-fit:cover;
+    width:100%;
+}
+
+.sock{font-size:34px;background:#164a39;color:white}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#8ab7a2;
+}
+
+footer button{
+    background:transparent;
+    color:#8ab7a2;
+    font-size:13px;
+}
+
+dialog{
+    background:#10382d;
+    color:white;
+    border:1px solid #5b9c7d;
+    border-radius:20px;
+    max-width:90%;
+    width:450px;
+    padding:25px;
+}
+
+dialog::backdrop{background:#000b}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    background:#071e19;
+    color:white;
+    border:1px solid #5b9c7d;
+    border-radius:8px;
+    font:inherit;
+    margin:8px 0;
+}
+
+.paw{
+    position:fixed;
+    pointer-events:none;
+    animation:float 1s forwards;
+    z-index:5;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-90px) rotate(25deg);
+        opacity:0;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *{
+        animation:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+
+html{scroll-behavior:smooth}
+
+/* Pawprint background */
+
+body{
+    background-color:#071e19;
+    background-image:
+        radial-gradient(ellipse at 50% 0%,#124c3a88,transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%2375d9a1' fill-opacity='.085' transform='translate(35 35) rotate(-25)'%3E%3Cellipse cx='0' cy='12' rx='13' ry='10'/%3E%3Cellipse cx='-15' cy='-2' rx='5' ry='8'/%3E%3Cellipse cx='-5' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='7' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='17' cy='-2' rx='5' ry='8'/%3E%3C/g%3E%3Cg fill='%2375d9a1' fill-opacity='.06' transform='translate(125 125) rotate(25)'%3E%3Cellipse cx='0' cy='12' rx='13' ry='10'/%3E%3Cellipse cx='-15' cy='-2' rx='5' ry='8'/%3E%3Cellipse cx='-5' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='7' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='17' cy='-2' rx='5' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+    background-attachment:fixed;
+}
+
+/* Social media buttons */
+
+.social-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin:24px 0 30px;
+}
+
+.social-button{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+    font-weight:600;
+    position:relative;
+}
+
+.social-icon{
+    width:66px;
+    height:66px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    border:2px solid #a2efbd66;
+    background:#164a39;
+    box-shadow:0 6px 20px #0005;
+    transition:transform .2s;
+}
+
+.social-button:hover .social-icon{
+    transform:translateY(-4px);
+}
+
+.social-icon svg{
+    width:30px;
+    height:30px;
+    fill:white;
+}
+
+.social-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.age{
+    position:absolute;
+    left:calc(50% + 18px);
+    top:47px;
+    font-size:24px;
+    line-height:1;
+    z-index:2;
+    pointer-events:none;
+}
+
+.social-button:focus-visible{
+    outline:2px solid #a2efbd;
+    outline-offset:5px;
+}
+
+.social-button:hover{text-decoration:none}
+
+/* Seasonal themes */
+
+:root{
+    --accent:#a2efbd;
+    --glow:#2ba87c;
+}
+
+body[data-season=spring]{
+    --accent:#f5c5df;
+    --glow:#b67b9d;
+}
+
+body[data-season=summer]{
+    --accent:#f8df92;
+    --glow:#b9a64a;
+}
+
+body[data-season=autumn]{
+    --accent:#ffc58c;
+    --glow:#a76c42;
+}
+
+body[data-season=winter]{
+    --accent:#c0e8ff;
+    --glow:#538da9;
+}
+
+button{background:var(--accent)}
+.tag,a{color:var(--accent)}
+
+.banner{
+    background:radial-gradient(ellipse at 70% 20%,var(--glow),transparent 65%),linear-gradient(125deg,#103c32,#0a7058);
+}
+
+.banner,.intro{
+    animation:arrive .65s ease both;
+}
+
+.intro{animation-delay:.15s}
+
+@keyframes arrive{
+    from{
+        opacity:0;
+        transform:translateY(14px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Animated pawprints */
+
+.trail{
+    position:fixed;
+    pointer-events:none;
+    z-index:4;
+    font-size:20px;
+    animation:trail 1.4s forwards;
+    color:var(--accent);
+}
+
+@keyframes trail{
+    from{
+        opacity:.7;
+        transform:rotate(-20deg) scale(.8);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-25px) rotate(15deg) scale(1.2);
+    }
+}
+
+.entry{
+    border-bottom:1px solid #ffffff20;
+    padding:12px 0;
+    overflow-wrap:anywhere;
+}
+
+.entry:last-child{border:0}
+.muted{color:#a5c9b8;font-size:13px}
+
+.stats strong{
+    font-size:28px;
+    display:block;
+    color:var(--accent);
+}
+
+select{
+    background:#071e19;
+    color:white;
+    padding:10px;
+    border:1px solid #5b9c7d;
+    border-radius:8px;
+    font:inherit;
+    width:100%;
+}
+
+#panel{
+    width:760px;
+    max-height:85vh;
+    overflow:auto;
+}
+
+#panel h3{
+    border-top:1px solid #ffffff25;
+    padding-top:16px;
+}
+
+button.small{
+    font-size:12px;
+    padding:7px 12px;
+    margin:4px;
+}
+
+#seasonLabel{margin:8px 0}
+
+.event-date{
+    color:var(--accent);
+    font-weight:bold;
+}
+
+/* Mobile layout */
+
+@media(max-width:600px){
+    header{position:relative}
+    nav{gap:10px;font-size:13px}
+    main{padding:14px}
+    .banner{height:230px}
+    .social-buttons{gap:12px}
+    .social-icon{width:56px;height:56px}
+    .age{top:39px;left:calc(50% + 13px)}
+    section{margin:36px 0}
+}
+
+@media(prefers-reduced-motion:reduce){
+    .trail{display:none}
+}
+
+/* Personal banner and profile picture */
+
+.banner{
+    background-image:
+        linear-gradient(#071e1933,#071e1955),
+        url("banner.png");
+    background-size:cover;
+    background-position:center;
+}
+
+.profile{
+    object-fit:cover;
+    object-position:center;
+}
+
+</style>
 </head>
 
 <body>
 
-<div class="app">
+<header>
+    <strong>🐾 PUP JACK NL</strong>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#zone">Pup Zone</a>
+        <a href="#events">Events</a>
+        <a href="#guestbook">Guestbook</a>
+        <a href="#socialButtons">Socials</a>
+    </nav>
+</header>
 
-    <!-- =====================================
-         HEADER
-    ====================================== -->
+<main>
 
-    <header>
-        <h1>DV <span>HAM RADIO</span></h1>
-        <div class="rule"></div>
-    </header>
+<!-- HOME -->
 
-    <!-- =====================================
-         BEGINSCHERM
-    ====================================== -->
+<section id="home" style="margin-top:0">
 
-    <main id="home">
+    <div class="banner" id="banner">
+        <span class="tag">Welcome to my little corner</span>
+        <h1>Life with paws.</h1>
+        <span>Good vibes. Green heart. A little chaos.</span>
+    </div>
 
-        <!-- UNIDEN -->
+    <img class="profile"
+         id="profile"
+         src="profile.png"
+         alt="Pup Jack">
 
-        <a class="menu" href="#banks">
-            <span class="ico">
-                <svg
-                    viewBox="0 0 28 36"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                >
-                    <path d="M9 10V2h3v8"></path>
-                    <rect
-                        x="5"
-                        y="10"
-                        width="19"
-                        height="24"
-                        rx="3"
-                    ></rect>
-                    <rect
-                        x="8"
-                        y="14"
-                        width="13"
-                        height="7"
-                        rx="1"
-                    ></rect>
-                    <path d="M10 24h9M10 27h9M10 30h9"></path>
-                </svg>
-            </span>
+    <div class="intro">
+        <h2>Pup Jack NL 💚</h2>
 
-            <span>
-                <span class="name">
-                    UNIDEN UBC125XLT
-                </span>
+        <p id="bio">
+            Dutch pup from Utrecht 🇳🇱 · Gay & happily taken 🏳️‍🌈🔒
+        </p>
 
-                <span class="sub">
-                    Bank inhoud
-                </span>
-            </span>
+        <p id="seasonLabel" class="muted"></p>
 
-            <span class="arrow">›</span>
-        </a>
+        <div id="socialButtons" class="social-buttons"></div>
 
-        <!-- CB RADIO -->
+        <button id="boop">Boop my snoot!</button>
+        <span id="boops" aria-live="polite"></span>
+    </div>
 
-        <a class="menu" href="#cb">
-            <span class="ico">
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                >
-                    <rect
-                        x="3"
-                        y="8"
-                        width="18"
-                        height="12"
-                        rx="2"
-                    ></rect>
-                    <path d="M7 8 15 3M7 12h7M7 15h5"></path>
-                    <circle cx="17" cy="15" r="2"></circle>
-                </svg>
-            </span>
+</section>
 
-            <span>
-                <span class="name">
-                    27MC / CB RADIO
-                </span>
+<!-- ABOUT ME -->
 
-                <span class="sub">
-                    Kanalen en frequenties
-                </span>
-            </span>
+<section id="about">
+    <span class="tag">Behind the paws</span>
+    <h2>About me</h2>
 
-            <span class="arrow">›</span>
-        </a>
+    <div class="card">
+        <p id="aboutText">Hey! I'm Jack, a Dutch pup from Utrecht with a green heart. I love socks, cuddles and good vibes. DMs are open — don't be shy, say hi!</p>
+    </div>
+</section>
 
-        <!-- DATABASE -->
+<!-- GALLERY -->
 
-        <a class="menu" href="#db">
-            <span class="ico">
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                >
-                    <rect
-                        x="5"
-                        y="2"
-                        width="14"
-                        height="20"
-                        rx="1.5"
-                    ></rect>
-                    <path d="M5 8h14M5 14h14"></path>
-                    <path d="M12 5h4M12 11h4M12 17h4"></path>
-                    <circle
-                        cx="8"
-                        cy="5"
-                        r="1"
-                        fill="currentColor"
-                    ></circle>
-                    <circle
-                        cx="8"
-                        cy="11"
-                        r="1"
-                        fill="currentColor"
-                    ></circle>
-                    <circle
-                        cx="8"
-                        cy="17"
-                        r="1"
-                        fill="currentColor"
-                    ></circle>
-                </svg>
-            </span>
+<section id="gallery">
+    <span class="tag">Little moments</span>
+    <h2>Gallery</h2>
 
-            <span>
-                <span class="name">
-                    FREQUENTIE DATABASE
-                </span>
+    <div class="cards" id="photos">
+        <div class="photo">🐾 Photos coming soon</div>
+        <div class="photo">💚 More memories soon</div>
+        <div class="photo">📸 Watch this space</div>
+    </div>
+</section>
 
-                <span class="sub">
-                    Categorieën en frequentie zoeken
-                </span>
-            </span>
+<!-- PUP ZONE -->
 
-            <span class="arrow">›</span>
-        </a>
+<section id="zone">
+    <span class="tag">A little chaos</span>
+    <h2>Pup Zone</h2>
 
-        <!-- ZENDAMATEUR -->
-
-        <a class="menu" href="#amateur">
-            <span class="ico">
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                >
-                    <path
-                        d="M12 3v18M8 21h8M12 7 5 21M12 7l7 14M9 13h6M7 17h10"
-                    ></path>
-                    <path
-                        d="M7.5 5a7 7 0 0 0 0 6M16.5 5a7 7 0 0 1 0 6"
-                    ></path>
-                </svg>
-            </span>
-
-            <span>
-                <span class="name">
-                    RADIO ZENDAMATEUR
-                </span>
-
-                <span class="sub">
-                    Repeaters en interactieve kaart
-                </span>
-            </span>
-
-            <span class="arrow">›</span>
-        </a>
-
-        <!-- ONTWIKKELAAR -->
-
-        <div class="creator-credit">
-            <span>ONTWIKKELD DOOR</span>
-            <strong>Daan Verburg</strong>
+    <div class="cards">
+        <div class="card">
+            <h3>Headpat station</h3>
+            <p id="patCount">0 headpats</p>
+            <button id="pat">Give a headpat</button>
         </div>
+    </div>
+</section>
 
-        <!-- LIVE KLOK -->
+<!-- EVENTS -->
 
-        <div class="clock-box">
-            <div class="clock-label">
-                ACTUELE TIJD & DATUM
-            </div>
+<section id="events">
+    <span class="tag">See you around</span>
+    <h2>Events</h2>
+    <div class="card" id="eventList"></div>
+</section>
 
-            <div
-                class="clock-time"
-                id="clock-time"
-            >
-                --:--:--
-            </div>
+<!-- GUESTBOOK -->
 
-            <div
-                class="clock-date"
-                id="clock-date"
-            >
-                --/--/----
-            </div>
+<section id="guestbook">
+    <span class="tag">Leave a little love</span>
+    <h2>Puppy Guestbook</h2>
 
-            <div class="clock-zone">
-                Nederland · Europe/Amsterdam
-            </div>
-        </div>
+    <div class="cards">
+        <div class="card">
 
-    </main>
+            <form id="guestForm">
 
-    <!-- =====================================
-         UNIDEN UBC125XLT
-    ====================================== -->
+                <label>
+                    Your nickname
+                    <input id="guestName"
+                           maxlength="40"
+                           required>
+                </label>
 
-    <section class="page" id="banks">
+                <label>
+                    Your message
+                    <textarea id="guestMessage"
+                              maxlength="500"
+                              required></textarea>
+                </label>
 
-        <a class="back" href="#">
-            ← Terug naar menu
-        </a>
+                <button>Leave a pawprint 🐾</button>
 
-        <h2>UNIDEN UBC125XLT</h2>
+                <p class="muted"
+                   id="guestFeedback"
+                   aria-live="polite">
+                    Local preview: messages are stored on this device only.
+                </p>
 
-        <div class="desc">
-            Bank inhoud
-        </div>
-
-        <table id="banks-table">
-
-            <thead>
-                <tr>
-                    <th>Bank</th>
-                    <th>Inhoud</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>aviation general</td>
-                </tr>
-
-                <tr>
-                    <td>2</td>
-                    <td>AMS schiphol</td>
-                </tr>
-
-                <tr>
-                    <td>3</td>
-                    <td>Openbaar Vervoer</td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>RadioAmateurs</td>
-                </tr>
-
-                <tr>
-                    <td>5</td>
-                    <td>27MC CB Radio</td>
-                </tr>
-
-                <tr>
-                    <td>6</td>
-                    <td>Scheepvaart</td>
-                </tr>
-
-                <tr>
-                    <td>7</td>
-                    <td>Luchtvaart MIL</td>
-                </tr>
-
-                <tr>
-                    <td>8</td>
-                    <td>PMR446 Portofoons</td>
-                </tr>
-
-                <tr>
-                    <td>9</td>
-                    <td>vakantie freqs</td>
-                </tr>
-
-                <tr>
-                    <td>10</td>
-                    <td>Daans Favourites</td>
-                </tr>
-            </tbody>
-
-        </table>
-
-    </section>
-
-    <!-- =====================================
-         27MC / CB RADIO
-    ====================================== -->
-
-    <section class="page" id="cb">
-
-        <a class="back" href="#">
-            ← Terug naar menu
-        </a>
-
-        <h2>27MC / CB RADIO</h2>
-
-        <div class="desc">
-            Alle 40 kanalen en frequenties
-        </div>
-
-        <div class="cb-grid">
-
-            <!-- KANAAL 1 T/M 20 -->
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Kanaal</th>
-                        <th>Frequentie (MHz)</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr><td>1</td><td>26,965</td></tr>
-                    <tr><td>2</td><td>26,975</td></tr>
-                    <tr><td>3</td><td>26,985</td></tr>
-                    <tr><td>4</td><td>27,005</td></tr>
-                    <tr><td>5</td><td>27,015</td></tr>
-                    <tr><td>6</td><td>27,025</td></tr>
-                    <tr><td>7</td><td>27,035</td></tr>
-                    <tr><td>8</td><td>27,055</td></tr>
-                    <tr><td>9</td><td>27,065</td></tr>
-                    <tr><td>10</td><td>27,075</td></tr>
-                    <tr><td>11</td><td>27,085</td></tr>
-                    <tr><td>12</td><td>27,105</td></tr>
-                    <tr><td>13</td><td>27,115</td></tr>
-                    <tr><td>14</td><td>27,125</td></tr>
-                    <tr><td>15</td><td>27,135</td></tr>
-                    <tr><td>16</td><td>27,155</td></tr>
-                    <tr><td>17</td><td>27,165</td></tr>
-                    <tr><td>18</td><td>27,175</td></tr>
-                    <tr><td>19</td><td>27,185</td></tr>
-                    <tr><td>20</td><td>27,205</td></tr>
-                </tbody>
-            </table>
-
-            <!-- KANAAL 21 T/M 40 -->
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Kanaal</th>
-                        <th>Frequentie (MHz)</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr><td>21</td><td>27,215</td></tr>
-                    <tr><td>22</td><td>27,225</td></tr>
-                    <tr><td>23</td><td>27,255</td></tr>
-                    <tr><td>24</td><td>27,235</td></tr>
-                    <tr><td>25</td><td>27,245</td></tr>
-                    <tr><td>26</td><td>27,265</td></tr>
-                    <tr><td>27</td><td>27,275</td></tr>
-                    <tr><td>28</td><td>27,285</td></tr>
-                    <tr><td>29</td><td>27,295</td></tr>
-                    <tr><td>30</td><td>27,305</td></tr>
-                    <tr><td>31</td><td>27,315</td></tr>
-                    <tr><td>32</td><td>27,325</td></tr>
-                    <tr><td>33</td><td>27,335</td></tr>
-                    <tr><td>34</td><td>27,345</td></tr>
-                    <tr><td>35</td><td>27,355</td></tr>
-                    <tr><td>36</td><td>27,365</td></tr>
-                    <tr><td>37</td><td>27,375</td></tr>
-                    <tr><td>38</td><td>27,385</td></tr>
-                    <tr><td>39</td><td>27,395</td></tr>
-                    <tr><td>40</td><td>27,405</td></tr>
-                </tbody>
-            </table>
+            </form>
 
         </div>
 
-    </section>
+        <div class="card" id="guestList"></div>
+    </div>
+</section>
 
-    <!-- =====================================
-         FREQUENTIE DATABASE
-    ====================================== -->
+<div id="links" hidden></div>
 
-    <section class="page" id="db">
+</main>
 
-        <a class="back" href="#">
-            ← Terug naar menu
-        </a>
+<!-- FOOTER -->
 
-        <h2>FREQUENTIE DATABASE</h2>
+<footer>
+    Made with paws & love · Pup Jack NL 💚
+    <br>
+    <button id="admin">⚙ Admin demo</button>
+</footer>
 
-        <div class="desc">
-            Kies een categorie of zoek een frequentie
-        </div>
+<!-- ADMIN PANEL -->
 
-        <!-- CATEGORIEKEUZE -->
+<dialog id="panel">
 
-        <input
-            class="db-radio"
-            type="radio"
-            name="db-category"
-            id="cat-aviation"
-        >
+    <h2>Admin preview</h2>
 
-        <input
-            class="db-radio"
-            type="radio"
-            name="db-category"
-            id="cat-ov"
-        >
+    <p>
+        This is a local demo, not a secure login.
+        Changes only affect this browser.
+    </p>
 
-        <input
-            class="db-radio"
-            type="radio"
-            name="db-category"
-            id="cat-all"
-        >
+    <form id="login">
+        <label>
+            Demo password
+            <input type="password" id="pw" required>
+        </label>
 
-        <!-- GROTE CATEGORIEKNOPPEN -->
+        <button>Open demo</button>
+        <p id="error" role="alert"></p>
+    </form>
 
-        <div class="category-grid">
+    <div id="editor" hidden>
 
-            <label
-                class="category-button"
-                for="cat-aviation"
-            >
-                <span class="category-icons">
-                    ✈️
-                </span>
+        <label>
+            Bio
+            <textarea id="editBio"></textarea>
+        </label>
 
-                <span class="category-title">
-                    AVIATION
-                </span>
+        <label>
+            About
+            <textarea id="editAbout"></textarea>
+        </label>
 
-                <span class="category-count">
-                    4 frequenties
-                </span>
+        <label>
+            Profile image URL
+            <input id="editProfile" type="url">
+        </label>
+
+        <label>
+            Banner image URL
+            <input id="editBanner" type="url">
+        </label>
+
+        <label>
+            Gallery image URLs (one per line)
+            <textarea id="editGallery"></textarea>
+        </label>
+
+        <label>
+            Social links (Name | https://... per line)
+            <textarea id="editLinks"></textarea>
+        </label>
+
+        <h3>Local statistics</h3>
+
+        <div class="cards stats" id="stats"></div>
+
+        <p class="muted">
+            Counts on this browser only, not unique visitors or site-wide analytics.
+        </p>
+
+        <h3>Season theme</h3>
+
+        <select id="themeChoice">
+            <option value="auto">Automatic</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
+        </select>
+
+        <button class="small" id="themeSave">
+            Apply theme
+        </button>
+
+        <h3>Manage events</h3>
+
+        <form id="eventForm">
+
+            <label>
+                Event name
+                <input id="eventName"
+                       maxlength="100"
+                       required>
             </label>
 
-            <label
-                class="category-button"
-                for="cat-ov"
-            >
-                <span class="category-icons">
-                    🚌 🚆
-                </span>
-
-                <span class="category-title">
-                    OPENBAAR VERVOER
-                </span>
-
-                <span class="category-count">
-                    5 frequenties
-                </span>
+            <label>
+                Date
+                <input id="eventDate"
+                       type="date"
+                       required>
             </label>
 
-        </div>
-
-        <!-- ALLE FREQUENTIES -->
-
-        <div class="db-toolbar">
-            <label
-                class="action-button"
-                for="cat-all"
-            >
-                ALLE FREQUENTIES
+            <label>
+                Location (optional)
+                <input id="eventLocation"
+                       maxlength="100">
             </label>
-        </div>
 
-        <!-- ZOEKVELD -->
+            <button>Add event</button>
 
-        <input
-            id="frequency-search"
-            class="search-input"
-            type="search"
-            placeholder="Zoek frequentie, naam of toon..."
-            autocomplete="off"
-        >
+        </form>
 
-        <div class="db-count" id="db-count">
-            Selecteer een categorie.
-        </div>
+        <div id="eventAdmin"></div>
 
-        <!-- RESULTATEN -->
+        <h3>Moderate guestbook</h3>
 
-        <div id="db-results">
+        <div id="guestAdmin"></div>
 
-            <div class="scroll">
+        <h3>Website content</h3>
 
-                <table id="db-table">
+        <button id="save">Save locally</button>
+        <button id="reset">Reset</button>
 
-                    <thead>
-                        <tr>
-                            <th>FREQUENTIE</th>
-                            <th>NAAM</th>
-                            <th>TOONMODUS</th>
-                            <th>TOON</th>
-                            <th>DUPLEX</th>
-                            <th>Offset/TX Freq</th>
-                            <th>Mode</th>
-                            <th>Vermogen</th>
-                        </tr>
-                    </thead>
+    </div>
 
-                    <tbody>
+    <p>
+        <button id="close">Close</button>
+    </p>
 
-                        <!-- RADIOAMATEURS -->
+</dialog>
 
-                        <tr data-category="overig">
-                            <td>145,57500</td>
-                            <td>PI3UTR RX (Utrecht)</td>
-                            <td>Tone</td>
-                            <td>77,0</td>
-                            <td>-</td>
-                            <td>0,600000</td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
+<!-- GALLERY LIGHTBOX -->
 
-                        <tr data-category="overig">
-                            <td>144,97500</td>
-                            <td>PI3UTR TX (Utrecht)</td>
-                            <td>Tone</td>
-                            <td>77,0</td>
-                            <td></td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
+<dialog id="lightbox">
+    <img id="large"
+         alt="Gallery photo"
+         style="width:100%;border-radius:12px">
 
-                        <tr data-category="overig">
-                            <td>145,62500</td>
-                            <td>PI3AMF RX (Amersfoort)</td>
-                            <td></td>
-                            <td></td>
-                            <td>-</td>
-                            <td>0,600000</td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="overig">
-                            <td>430,07500</td>
-                            <td>PI3ZST RX (Zeist)</td>
-                            <td></td>
-                            <td></td>
-                            <td>+</td>
-                            <td>1,600000</td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <!-- AVIATION -->
-
-                        <tr data-category="aviation">
-                            <td>121,80000</td>
-                            <td>AMS GROUND</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>AM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="aviation">
-                            <td>119,22500</td>
-                            <td>AMS TOWER</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>AM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="aviation">
-                            <td>119,05000</td>
-                            <td>AMS APPROACH</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>AM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="aviation">
-                            <td>126,67500</td>
-                            <td>AMS APPROACH</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>AM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <!-- SCHEEPVAART -->
-
-                        <tr data-category="overig">
-                            <td>160,67500</td>
-                            <td>SLUIS WBD RX</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="overig">
-                            <td>156,67500</td>
-                            <td>SLUIS WBD TX</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <!-- OPENBAAR VERVOER -->
-
-                        <tr data-category="ov">
-                            <td>429,88750</td>
-                            <td>NS open</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="ov">
-                            <td>429,88750</td>
-                            <td>NS CTCSS</td>
-                            <td>Tone</td>
-                            <td>136,5</td>
-                            <td></td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="ov">
-                            <td>429,85000</td>
-                            <td>NS s&amp;v</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <!-- ISS -->
-
-                        <tr data-category="overig">
-                            <td>145,80000</td>
-                            <td>ISS</td>
-                            <td></td>
-                            <td></td>
-                            <td>off</td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <!-- OPENBAAR VERVOER -->
-
-                        <tr data-category="ov">
-                            <td>419,87500</td>
-                            <td>SYNTUS 030</td>
-                            <td>Tone</td>
-                            <td>100,0</td>
-                            <td></td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-category="ov">
-                            <td>145,57500</td>
-                            <td>GVB Remise</td>
-                            <td>Tone</td>
-                            <td>162,2</td>
-                            <td></td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                        <!-- OVERIG -->
-
-                        <tr data-category="overig">
-                            <td>455,81</td>
-                            <td>McDon Neude</td>
-                            <td>Tone</td>
-                            <td>192,8</td>
-                            <td></td>
-                            <td></td>
-                            <td>FM</td>
-                            <td>High</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="hint">
-                ← Veeg horizontaal voor alle kolommen →
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =====================================
-         RADIO ZENDAMATEUR
-    ====================================== -->
-
-    <section class="page" id="amateur">
-
-        <a class="back" href="#">
-            ← Terug naar menu
-        </a>
-
-        <h2>RADIO ZENDAMATEUR</h2>
-
-        <div class="desc">
-            Repeaters en amateurfrequenties –
-            regio Utrecht en IJsselstein
-        </div>
-
-        <!-- WEBS DR -->
-
-        <a
-            class="websdr-link"
-            href="http://websdr.pi1utr.hamnet.nl:8073/#freq=145575000,mod=nfm,sql=-150"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            📻 WebSDR+ ↗
-        </a>
-
-        <!-- REPEATERFREQUENTIES -->
-
-        <div class="scroll">
-
-            <table id="amateur-table">
-
-                <thead>
-                    <tr>
-                        <th>Repeater</th>
-                        <th>Locatie</th>
-                        <th>RX (MHz)</th>
-                        <th>TX (MHz)</th>
-                        <th>CTCSS / Code</th>
-                        <th>Mode</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>PI3UTR</td>
-                        <td>Gerbrandytoren, IJsselstein</td>
-                        <td>145,5750</td>
-                        <td>144,9750</td>
-                        <td>77,0 Hz</td>
-                        <td>FM</td>
-                    </tr>
-
-                    <tr>
-                        <td>PI1UTR DMR</td>
-                        <td>Gerbrandytoren, IJsselstein</td>
-                        <td>438,3500</td>
-                        <td>430,7500</td>
-                        <td>CC1</td>
-                        <td>DMR</td>
-                    </tr>
-
-                    <tr>
-                        <td>PI1UTR D-STAR</td>
-                        <td>Gerbrandytoren, IJsselstein</td>
-                        <td>438,0750</td>
-                        <td>430,4750</td>
-                        <td>Digitaal</td>
-                        <td>D-STAR</td>
-                    </tr>
-
-                    <tr>
-                        <td>PI3AMF</td>
-                        <td>Amersfoort – locatie indicatief</td>
-                        <td>145,6250</td>
-                        <td>145,0250</td>
-                        <td>Controleren</td>
-                        <td>FM</td>
-                    </tr>
-
-                    <tr>
-                        <td>PI3ZST</td>
-                        <td>Zeist – locatie indicatief</td>
-                        <td>430,0750</td>
-                        <td>431,6750</td>
-                        <td>—</td>
-                        <td>FM</td>
-                    </tr>
-
-                    <tr>
-                        <td>PI6ATV</td>
-                        <td>Gerbrandytoren, IJsselstein</td>
-                        <td>10475,0000</td>
-                        <td>—</td>
-                        <td>n.v.t.</td>
-                        <td>ATV FM</td>
-                    </tr>
-
-                    <tr>
-                        <td>PI6ATV</td>
-                        <td>Gerbrandytoren, IJsselstein</td>
-                        <td>10290,0000</td>
-                        <td>—</td>
-                        <td>n.v.t.</td>
-                        <td>DVB-S2</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <!-- =================================
-             INTERACTIEVE REPEATERKAART
-        ================================== -->
-
-        <h2>REPEATERKAART UTRECHT</h2>
-
-        <div class="desc">
-            Klik op een markering voor de repeatergegevens.
-            De Gerbrandytoren staat bij IJsselstein.
-        </div>
-
-        <div class="map-controls">
-
-            <button
-                type="button"
-                class="action-button"
-                id="toggle-coverage"
-            >
-                Verberg bereikcirkels
-            </button>
-
-            <button
-                type="button"
-                class="action-button"
-                id="fit-repeaters"
-            >
-                Toon alle locaties
-            </button>
-
-            <button
-                type="button"
-                class="action-button"
-                id="focus-tower"
-            >
-                📍 Gerbrandytoren
-            </button>
-
-        </div>
-
-        <div
-            id="repeater-map"
-            role="region"
-            aria-label="Interactieve repeaterkaart"
-        ></div>
-
-        <div
-            class="map-status"
-            id="map-status"
-        >
-            De kaart wordt geladen wanneer
-            je deze pagina opent.
-        </div>
-
-        <!-- LEGENDA -->
-
-        <div class="map-legend">
-
-            <span class="legend-item">
-                <span
-                    class="legend-dot legend-confirmed"
-                ></span>
-                Gerbrandytoren
-            </span>
-
-            <span class="legend-item">
-                <span
-                    class="legend-dot legend-approximate"
-                ></span>
-                Indicatieve locatie
-            </span>
-
-        </div>
-
-        <div class="note">
-            De bereikcirkels zijn illustratieve
-            voorbeeldstralen, geen gemeten of
-            gegarandeerde radiodekking.
-            De exacte antenneposities van PI3AMF
-            en PI3ZST zijn niet bevestigd.
-        </div>
-
-        <!-- =================================
-             REPEATERKAARTJES
-        ================================== -->
-
-        <h2>REPEATERLOCATIES</h2>
-
-        <div class="repeater-list">
-
-            <!-- GERBRANDYTOREN -->
-
-            <div
-                class="repeater-card"
-                data-location="tower"
-            >
-                <strong>
-                    📍 Gerbrandytoren – IJsselstein
-                </strong>
-
-                <span>
-                    PI3UTR – 145,5750 MHz
-                </span>
-
-                <span>
-                    PI1UTR DMR – 438,3500 MHz
-                </span>
-
-                <span>
-                    PI1UTR D-STAR – 438,0750 MHz
-                </span>
-
-                <span>
-                    PI6ATV – 10475 / 10290 MHz
-                </span>
-
-                <span>
-                    Locatie: Hogebiezendijk, IJsselstein
-                </span>
-            </div>
-
-            <!-- AMERSFOORT -->
-
-            <div
-                class="repeater-card"
-                data-location="amf"
-            >
-                <strong>
-                    📍 PI3AMF – Amersfoort
-                </strong>
-
-                <span>
-                    RX: 145,6250 MHz
-                </span>
-
-                <span>
-                    TX: 145,0250 MHz
-                </span>
-
-                <span>
-                    Mode: FM
-                </span>
-
-                <span>
-                    Antennepositie nog niet bevestigd
-                </span>
-            </div>
-
-            <!-- ZEIST -->
-
-            <div
-                class="repeater-card"
-                data-location="zst"
-            >
-                <strong>
-                    📍 PI3ZST – Zeist
-                </strong>
-
-                <span>
-                    RX: 430,0750 MHz
-                </span>
-
-                <span>
-                    TX: 431,6750 MHz
-                </span>
-
-                <span>
-                    Mode: FM
-                </span>
-
-                <span>
-                    Antennepositie nog niet bevestigd
-                </span>
-            </div>
-
-        </div>
-
-        <div class="note">
-            RX = repeateruitgang waarop je luistert.
-            TX = repeateringang waarop je zendt.
-            Controleer de actuele frequenties en
-            toegangscodes bij de repeaterbeheerder
-            voordat je gaat zenden.
-        </div>
-
-    </section>
-
-</div>
-
-<!-- =========================================
-     JAVASCRIPT
-========================================= -->
+    <button onclick="this.parentElement.close()">
+        Close
+    </button>
+</dialog>
 
 <script>
-"use strict";
 
-/* =========================================
-   LIVE KLOK EN DATUM
-========================================= */
+const $ = id => document.getElementById(id);
 
-function updateClock() {
+let state = {};
 
-    var now = new Date();
+try {
+    state = JSON.parse(
+        localStorage.getItem('pupjack-demo') || '{}'
+    );
+} catch {}
 
-    var clockTime = document.getElementById(
-        "clock-time"
+const defaults = {
+    bio: $('bio').textContent,
+    about: $('aboutText').textContent,
+    profile: '',
+    banner: '',
+    gallery: '',
+    links:
+        'Telegram | https://t.me/pup_jack1\n' +
+        'TikTok | https://www.tiktok.com/@pup_jack1\n' +
+        'Instagram | https://www.instagram.com/pup_jack1\n' +
+        'X (Twitter) | https://x.com/pup_jack1'
+};
+
+state = {...defaults, ...state};
+
+if (!state.links.trim()) {
+    state.links = defaults.links;
+}
+
+function url(v) {
+    try {
+        let u = new URL(v, location.href);
+
+        return ['https:', 'http:'].includes(u.protocol)
+            ? u.href
+            : null;
+
+    } catch {
+        return null;
+    }
+}
+
+/* Apply website settings */
+
+function apply() {
+
+    $('bio').textContent = state.bio;
+    $('aboutText').textContent = state.about;
+
+    let p = url(state.profile);
+
+    if (state.profile && p) {
+
+        let img = document.createElement('img');
+
+        img.src = p;
+        img.alt = 'Pup Jack';
+        img.className = 'profile';
+        img.id = 'profile';
+
+        $('profile').replaceWith(img);
+    }
+
+    let b = url(state.banner);
+
+    if (state.banner && b) {
+        $('banner').style.backgroundImage =
+            `linear-gradient(#071e1955,#071e1977),url(${JSON.stringify(b)})`;
+    }
+
+    $('banner').style.backgroundSize = 'cover';
+    $('banner').style.backgroundPosition = 'center';
+
+    if (state.gallery.trim()) {
+
+        $('photos').replaceChildren();
+
+        state.gallery.split('\n')
+            .filter(Boolean)
+            .forEach(v => {
+
+                let u = url(v);
+
+                if (!u) return;
+
+                let img = document.createElement('img');
+
+                img.src = u;
+                img.alt = 'Gallery photo';
+                img.className = 'photo';
+
+                let btn = document.createElement('button');
+
+                btn.style.padding = '0';
+                btn.style.background = 'transparent';
+
+                btn.append(img);
+
+                btn.onclick = () => {
+                    $('large').src = u;
+                    $('lightbox').showModal();
+                };
+
+                $('photos').append(btn);
+            });
+    }
+
+    renderSocials();
+}
+
+/* Social media icons */
+
+function renderSocials() {
+
+    const icons = {
+
+        telegram:
+            '<path d="M2 11 22 3 18 22 11 16 7 20 7 13 19 6 9 14z"/>',
+
+        tiktok:
+            '<path d="M14 2h4c0 3 2 5 5 5v4c-2 0-4-1-5-2v8a7 7 0 1 1-7-7v4a3 3 0 1 0 3 3z"/>',
+
+        instagram:
+            '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/>',
+
+        x:
+            '<path d="M3 3h5l5 7 6-7h2l-7 9 7 9h-5l-6-8-7 8H1l8-10z M6 5l11 14h1L7 5z"/>'
+    };
+
+    $('socialButtons').replaceChildren();
+    $('links').replaceChildren();
+
+    state.links.split('\n').forEach(line => {
+
+        let [name, v] = line.split('|');
+
+        if (!v || !url(v.trim())) return;
+
+        name = name.trim();
+
+        let key = name.toLowerCase().split(' ')[0];
+
+        let a = document.createElement('a');
+
+        a.className = 'social-button';
+        a.href = url(v.trim());
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        let icon = document.createElement('span');
+
+        icon.className = 'social-icon';
+
+        icon.style.background = ({
+            telegram: '#229ed9',
+            tiktok: '#101010',
+            instagram: 'linear-gradient(135deg,#783bc8,#e1306c,#f9a23b)',
+            x: '#101010'
+        })[key] || '#164a39';
+
+        icon.innerHTML =
+            '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+            (icons[key] || '<circle cx="12" cy="12" r="7"/>') +
+            '</svg>';
+
+        let img = new Image();
+
+        img.onload = () => icon.replaceChildren(img);
+        img.alt = '';
+        img.src = 'social-' + key + '.jpg';
+
+        a.append(icon);
+
+        let label = document.createElement('span');
+
+        label.textContent = name;
+
+        a.append(label);
+
+        if (key === 'x') {
+
+            let age = document.createElement('span');
+
+            age.className = 'age';
+            age.textContent = '🔞';
+            age.setAttribute('aria-label', '18+');
+
+            a.append(age);
+        }
+
+        $('socialButtons').append(a);
+        $('links').append(a.cloneNode(true));
+    });
+}
+
+apply();
+
+/* Boops and headpats */
+
+let boops = 0;
+let pats = 0;
+
+function paw(e) {
+
+    let el = document.createElement('span');
+
+    el.className = 'paw';
+    el.textContent = '💚';
+    el.style.left = e.clientX + 'px';
+    el.style.top = e.clientY + 'px';
+
+    document.body.append(el);
+
+    setTimeout(() => el.remove(), 1100);
+}
+
+$('boop').onclick = e => {
+
+    $('boops').textContent =
+        ++boops + ' boops! Woof!';
+
+    paw(e);
+};
+
+$('pat').onclick = e => {
+
+    $('patCount').textContent =
+        ++pats + ' headpats';
+
+    paw(e);
+};
+
+/* Local admin demo */
+
+$('admin').onclick = () => {
+
+    $('panel').showModal();
+
+    $('pw').value = '';
+    $('login').hidden = false;
+    $('editor').hidden = true;
+};
+
+$('close').onclick = () => $('panel').close();
+
+$('login').onsubmit = e => {
+
+    e.preventDefault();
+
+    if ($('pw').value !== 'pupdemo') {
+
+        $('error').textContent =
+            'Incorrect demo password';
+
+        return;
+    }
+
+    $('error').textContent = '';
+    $('login').hidden = true;
+    $('editor').hidden = false;
+
+    for (let k of Object.keys(defaults)) {
+
+        $('edit' + k[0].toUpperCase() + k.slice(1))
+            .value = state[k];
+    }
+};
+
+$('save').onclick = () => {
+
+    for (let k of Object.keys(defaults)) {
+
+        state[k] =
+            $('edit' + k[0].toUpperCase() + k.slice(1)).value;
+    }
+
+    localStorage.setItem(
+        'pupjack-demo',
+        JSON.stringify(state)
     );
 
-    var clockDate = document.getElementById(
-        "clock-date"
+    location.reload();
+};
+
+$('reset').onclick = () => {
+
+    localStorage.removeItem('pupjack-demo');
+
+    location.reload();
+};
+
+/* Version 4 features */
+
+const key4 = 'pupjack-v4';
+
+let data4 = {
+    visits: 0,
+    boops: 0,
+    pats: 0,
+    social: 0,
+    theme: 'auto',
+    events: [],
+    messages: []
+};
+
+try {
+    Object.assign(
+        data4,
+        JSON.parse(localStorage.getItem(key4) || '{}')
     );
+} catch {}
+
+function persist4() {
 
     try {
-
-        var time = now.toLocaleTimeString(
-            "nl-NL",
-            {
-                timeZone: "Europe/Amsterdam",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            }
+        localStorage.setItem(
+            key4,
+            JSON.stringify(data4)
         );
-
-        var date = now.toLocaleDateString(
-            "nl-NL",
-            {
-                timeZone: "Europe/Amsterdam",
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric"
-            }
-        );
-
-        clockTime.textContent = time;
-
-        clockDate.textContent = date.replace(
-            /-/g,
-            "/"
-        );
-
-    } catch (error) {
-
-        function pad(number) {
-            return ("0" + number).slice(-2);
-        }
-
-        clockTime.textContent =
-            pad(now.getHours()) + ":" +
-            pad(now.getMinutes()) + ":" +
-            pad(now.getSeconds());
-
-        clockDate.textContent =
-            pad(now.getDate()) + "/" +
-            pad(now.getMonth() + 1) + "/" +
-            now.getFullYear();
-    }
+    } catch {}
 }
 
-updateClock();
+data4.visits++;
 
-setInterval(updateClock, 1000);
+persist4();
 
+function node(tag, text, cls) {
 
-/* =========================================
-   FREQUENTIE DATABASE ZOEKFUNCTIE
-========================================= */
+    let n = document.createElement(tag);
 
-var searchInput = document.getElementById(
-    "frequency-search"
-);
+    n.textContent = text;
 
-var categoryInputs = document.querySelectorAll(
-    ".db-radio"
-);
+    if (cls) n.className = cls;
 
-var databaseRows = document.querySelectorAll(
-    "#db-table tbody tr"
-);
-
-var countElement = document.getElementById(
-    "db-count"
-);
-
-function updateDatabase() {
-
-    var query = searchInput.value
-        .toLowerCase()
-        .trim()
-        .replace(/,/g, ".");
-
-    var selected = "";
-
-    categoryInputs.forEach(function(input) {
-
-        if (input.checked) {
-            selected = input.id;
-        }
-
-    });
-
-    /*
-       Als iemand direct zoekt zonder eerst
-       een categorie te kiezen, doorzoek
-       dan automatisch alle frequenties.
-    */
-
-    if (!selected && query.length > 0) {
-
-        document.getElementById(
-            "cat-all"
-        ).checked = true;
-
-        selected = "cat-all";
-    }
-
-    var count = 0;
-
-    databaseRows.forEach(function(row) {
-
-        var category = row.getAttribute(
-            "data-category"
-        );
-
-        var categoryMatch =
-            selected === "cat-all" ||
-
-            (
-                selected === "cat-aviation" &&
-                category === "aviation"
-            ) ||
-
-            (
-                selected === "cat-ov" &&
-                category === "ov"
-            );
-
-        var text = row.textContent
-            .toLowerCase()
-            .replace(/,/g, ".");
-
-        var searchMatch =
-            query === "" ||
-            text.indexOf(query) !== -1;
-
-        var visible =
-            categoryMatch &&
-            searchMatch;
-
-        /*
-           Zonder zoektekst bepaalt CSS
-           welke categorie zichtbaar is.
-
-           Met zoektekst worden de rijen
-           direct gefilterd.
-        */
-
-        if (query !== "") {
-
-            row.style.display = visible
-                ? "table-row"
-                : "none";
-
-        } else {
-
-            row.style.display = "";
-        }
-
-        if (visible) {
-            count++;
-        }
-
-    });
-
-    if (!selected) {
-
-        countElement.textContent =
-            "Selecteer een categorie.";
-
-    } else if (count === 1) {
-
-        countElement.textContent =
-            "1 frequentie gevonden";
-
-    } else {
-
-        countElement.textContent =
-            count + " frequenties gevonden";
-    }
+    return n;
 }
 
-searchInput.addEventListener(
-    "input",
-    updateDatabase
-);
+function action(label, fn) {
 
-categoryInputs.forEach(function(input) {
+    let b = node('button', label, 'small');
 
-    input.addEventListener(
-        "change",
-        updateDatabase
-    );
+    b.type = 'button';
+    b.onclick = fn;
 
-});
-
-updateDatabase();
-
-
-/* =========================================
-   REPEATERGEGEVENS VOOR DE KAART
-========================================= */
-
-/*
-   De Gerbrandytoren is op de torenlocatie
-   bij IJsselstein geplaatst.
-
-   PI3AMF en PI3ZST zijn voorlopig
-   op plaatsniveau weergegeven.
-
-   radiusKm is een voorbeeldstraal.
-   Dit is GEEN echte dekkingsberekening.
-*/
-
-var repeaterLocations = [
-
-    {
-        id: "tower",
-
-        name: "Gerbrandytoren",
-
-        place: "IJsselstein",
-
-        lat: 52.01005,
-
-        lng: 5.05355,
-
-        confirmed: true,
-
-        radiusKm: 35,
-
-        color: "#6ee7a0",
-
-        details: [
-            "PI3UTR – 145,5750 MHz – FM",
-            "PI1UTR DMR – 438,3500 MHz",
-            "PI1UTR D-STAR – 438,0750 MHz",
-            "PI6ATV – 10475 / 10290 MHz"
-        ]
-    },
-
-    {
-        id: "amf",
-
-        name: "PI3AMF",
-
-        place: "Amersfoort",
-
-        lat: 52.1561,
-
-        lng: 5.3878,
-
-        confirmed: false,
-
-        radiusKm: 20,
-
-        color: "#ffb45c",
-
-        details: [
-            "RX: 145,6250 MHz",
-            "TX: 145,0250 MHz",
-            "Mode: FM",
-            "Exacte antennepositie onbekend"
-        ]
-    },
-
-    {
-        id: "zst",
-
-        name: "PI3ZST",
-
-        place: "Zeist",
-
-        lat: 52.0902,
-
-        lng: 5.2333,
-
-        confirmed: false,
-
-        radiusKm: 15,
-
-        color: "#ffb45c",
-
-        details: [
-            "RX: 430,0750 MHz",
-            "TX: 431,6750 MHz",
-            "Mode: FM",
-            "Exacte antennepositie onbekend"
-        ]
-    }
-
-];
-
-
-/* =========================================
-   KAARTVARIABELEN
-========================================= */
-
-var repeaterMap = null;
-
-var mapLoading = false;
-
-var mapMarkers = {};
-
-var coverageCircles = [];
-
-var coverageVisible = true;
-
-
-/* =========================================
-   LEAFLET LADEN
-========================================= */
-
-function loadLeaflet(callback) {
-
-    if (window.L) {
-
-        callback(true);
-
-        return;
-    }
-
-    var existingScript = document.getElementById(
-        "leaflet-script"
-    );
-
-    if (existingScript) {
-
-        existingScript.addEventListener(
-            "load",
-            function() {
-                callback(!!window.L);
-            },
-            { once: true }
-        );
-
-        existingScript.addEventListener(
-            "error",
-            function() {
-                callback(false);
-            },
-            { once: true }
-        );
-
-        return;
-    }
-
-    var script = document.createElement(
-        "script"
-    );
-
-    script.id = "leaflet-script";
-
-    script.src =
-        "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-
-    script.onload = function() {
-
-        callback(!!window.L);
-
-    };
-
-    script.onerror = function() {
-
-        callback(false);
-
-    };
-
-    document.head.appendChild(script);
+    return b;
 }
 
-
-/* =========================================
-   KAART INITIALISEREN
-========================================= */
-
-function initializeMap() {
-
-    if (repeaterMap) {
-
-        setTimeout(function() {
-
-            repeaterMap.invalidateSize();
-
-        }, 150);
-
-        return;
-    }
-
-    if (mapLoading) {
-        return;
-    }
-
-    mapLoading = true;
-
-    var status = document.getElementById(
-        "map-status"
-    );
-
-    status.textContent =
-        "OpenStreetMap wordt geladen...";
-
-    loadLeaflet(function(success) {
-
-        mapLoading = false;
-
-        if (!success) {
-
-            status.textContent =
-                "De kaart kon niet worden geladen. " +
-                "Controleer je internetverbinding.";
-
-            return;
-        }
-
-        try {
-
-            repeaterMap = L.map(
-                "repeater-map",
-                {
-                    scrollWheelZoom: false
-                }
-            ).setView(
-                [52.07, 5.19],
-                10
-            );
-
-            /* OPENSTREETMAP */
-
-            L.tileLayer(
-                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                {
-                    maxZoom: 19,
-
-                    attribution:
-                        "&copy; OpenStreetMap-bijdragers"
-                }
-            ).addTo(repeaterMap);
-
-            /* REPEATERS TOEVOEGEN */
-
-            repeaterLocations.forEach(
-                function(repeater) {
-
-                    var point = [
-                        repeater.lat,
-                        repeater.lng
-                    ];
-
-                    /* MARKERING */
-
-                    var marker = L.circleMarker(
-                        point,
-                        {
-                            radius:
-                                repeater.confirmed
-                                    ? 12
-                                    : 9,
-
-                            color: "#ffffff",
-
-                            weight: 2,
-
-                            fillColor: repeater.color,
-
-                            fillOpacity: 1
-                        }
-                    ).addTo(repeaterMap);
-
-                    /* POP-UP */
-
-                    var popupContent =
-                        "<strong>" +
-                        repeater.name +
-                        "</strong><br>" +
-
-                        repeater.place +
-                        "<br><br>" +
-
-                        repeater.details.join(
-                            "<br>"
-                        ) +
-
-                        "<br><br><small>" +
-
-                        (
-                            repeater.confirmed
-
-                                ? "Locatie: Gerbrandytoren"
-
-                                : "Indicatieve plaatslocatie"
-                        ) +
-
-                        "</small>";
-
-                    marker.bindPopup(
-                        popupContent,
-                        {
-                            maxWidth: 290
-                        }
-                    );
-
-                    marker.bindTooltip(
-                        repeater.name
-                    );
-
-                    mapMarkers[repeater.id] =
-                        marker;
-
-                    /* BEREIKCIRKEL */
-
-                    var circle = L.circle(
-                        point,
-                        {
-                            radius:
-                                repeater.radiusKm *
-                                1000,
-
-                            color: repeater.color,
-
-                            weight: 2,
-
-                            fillColor:
-                                repeater.color,
-
-                            fillOpacity: 0.07,
-
-                            dashArray: "6,5"
-                        }
-                    ).addTo(repeaterMap);
-
-                    circle.bindPopup(
-                        "<strong>" +
-                        repeater.name +
-                        "</strong><br>" +
-
-                        "Voorbeeldstraal: " +
-                        repeater.radiusKm +
-                        " km<br>" +
-
-                        "<small>" +
-                        "Geen gemeten radiodekking" +
-                        "</small>"
-                    );
-
-                    coverageCircles.push(
-                        circle
-                    );
-
-                }
-            );
-
-            /* ALLE LOCATIES IN BEELD */
-
-            repeaterMap.fitBounds(
-                repeaterLocations.map(
-                    function(repeater) {
-
-                        return [
-                            repeater.lat,
-                            repeater.lng
-                        ];
-
-                    }
-                ),
-                {
-                    padding: [40, 40],
-                    maxZoom: 10
-                }
-            );
-
-            status.textContent =
-                "Groen = Gerbrandytoren. " +
-                "Oranje = indicatieve locatie. " +
-                "Klik op een markering voor informatie.";
-
-            setTimeout(function() {
-
-                repeaterMap.invalidateSize();
-
-            }, 200);
-
-        } catch (error) {
-
-            status.textContent =
-                "Er is een probleem opgetreden " +
-                "bij het openen van de kaart.";
-
-        }
-
-    });
-
+/* Automatic seasonal themes */
+
+function theme4() {
+
+    let m = new Date().getMonth();
+
+    let season = data4.theme === 'auto'
+        ? (
+            m < 2 || m === 11
+                ? 'winter'
+                : m < 5
+                    ? 'spring'
+                    : m < 8
+                        ? 'summer'
+                        : 'autumn'
+        )
+        : data4.theme;
+
+    document.body.dataset.season = season;
+
+    $('seasonLabel').textContent = ({
+        winter: '❄️ Winter paws',
+        spring: '🌸 Spring paws',
+        summer: '☀️ Summer paws',
+        autumn: '🍂 Autumn paws'
+    })[season];
+
+    $('themeChoice').value = data4.theme;
 }
 
+/* Statistics, events and guestbook */
 
-/* =========================================
-   INZOOMEN OP REPEATER
-========================================= */
+function render4() {
 
-function focusLocation(locationId) {
+    theme4();
 
-    if (!repeaterMap) {
+    let stats = $('stats');
 
-        initializeMap();
+    stats.replaceChildren();
 
-        return;
+    for (let [label, val] of [
+        ['Page opens', data4.visits],
+        ['Boops', data4.boops],
+        ['Headpats', data4.pats],
+        ['Social clicks', data4.social]
+    ]) {
+
+        let c = node('div', '', 'card');
+
+        c.append(
+            node('strong', val),
+            node('span', label)
+        );
+
+        stats.append(c);
     }
 
-    var marker = mapMarkers[
-        locationId
-    ];
+    let events = $('eventList');
+    let ea = $('eventAdmin');
 
-    if (!marker) {
-        return;
-    }
+    events.replaceChildren();
+    ea.replaceChildren();
 
-    var zoomLevel =
-        locationId === "tower"
-            ? 13
-            : 11;
-
-    repeaterMap.setView(
-        marker.getLatLng(),
-        zoomLevel
+    let sorted = [...data4.events].sort(
+        (a, b) => a.date.localeCompare(b.date)
     );
 
-    marker.openPopup();
+    if (!sorted.length) {
 
-    document.getElementById(
-        "repeater-map"
-    ).scrollIntoView(
-        {
-            behavior: "smooth",
-            block: "center"
-        }
-    );
-}
-
-
-/* =========================================
-   KNOP: GERBRANDYTOREN
-========================================= */
-
-document.getElementById(
-    "focus-tower"
-).addEventListener(
-    "click",
-    function() {
-
-        focusLocation("tower");
-
+        events.append(
+            node('p', 'No events announced yet. Check back soon!')
+        );
     }
-);
 
+    for (let e of sorted) {
 
-/* =========================================
-   KNOP: ALLE LOCATIES
-========================================= */
+        let c = node('div', '', 'entry');
 
-document.getElementById(
-    "fit-repeaters"
-).addEventListener(
-    "click",
-    function() {
-
-        if (!repeaterMap) {
-
-            initializeMap();
-
-            return;
-        }
-
-        var bounds = repeaterLocations.map(
-            function(repeater) {
-
-                return [
-                    repeater.lat,
-                    repeater.lng
-                ];
-
-            }
+        c.append(
+            node('div', e.date, 'event-date'),
+            node('strong', e.name),
+            node('div', e.location)
         );
 
-        repeaterMap.fitBounds(
-            bounds,
-            {
-                padding: [40, 40],
-                maxZoom: 10
-            }
+        events.append(c);
+
+        let a = node(
+            'div',
+            e.date + ' · ' + e.name,
+            'entry'
         );
 
-    }
-);
+        a.append(
+            action('Delete', () => {
 
-
-/* =========================================
-   KNOP: BEREIKCIRKELS
-========================================= */
-
-document.getElementById(
-    "toggle-coverage"
-).addEventListener(
-    "click",
-    function() {
-
-        if (!repeaterMap) {
-
-            initializeMap();
-
-            return;
-        }
-
-        coverageVisible =
-            !coverageVisible;
-
-        coverageCircles.forEach(
-            function(circle) {
-
-                if (coverageVisible) {
-
-                    circle.addTo(
-                        repeaterMap
-                    );
-
-                } else {
-
-                    repeaterMap.removeLayer(
-                        circle
-                    );
-
-                }
-
-            }
-        );
-
-        this.textContent =
-            coverageVisible
-
-                ? "Verberg bereikcirkels"
-
-                : "Toon bereikcirkels";
-
-    }
-);
-
-
-/* =========================================
-   REPEATERKAARTJES KLIKBAAR MAKEN
-========================================= */
-
-document.querySelectorAll(
-    "[data-location]"
-).forEach(
-    function(card) {
-
-        card.addEventListener(
-            "click",
-            function() {
-
-                var locationId =
-                    card.getAttribute(
-                        "data-location"
-                    );
-
-                focusLocation(
-                    locationId
+                data4.events = data4.events.filter(
+                    x => x.id !== e.id
                 );
 
-            }
+                persist4();
+                render4();
+            })
         );
 
+        ea.append(a);
     }
-);
 
+    let g = $('guestList');
+    let ga = $('guestAdmin');
 
-/* =========================================
-   KAART OPENEN BIJ RADIO ZENDAMATEUR
-========================================= */
+    g.replaceChildren();
+    ga.replaceChildren();
 
-function checkPage() {
+    let approved = data4.messages.filter(
+        x => x.approved
+    );
 
-    if (
-        window.location.hash ===
-        "#amateur"
-    ) {
+    if (!approved.length) {
 
-        initializeMap();
+        g.append(
+            node('p', 'No approved pawprints yet. Be the first!')
+        );
+    }
 
+    for (let e of approved) {
+
+        let c = node('div', '', 'entry');
+
+        c.append(
+            node('strong', e.name + ' 🐾'),
+            node('p', e.message)
+        );
+
+        g.append(c);
+    }
+
+    for (let e of data4.messages) {
+
+        let c = node('div', '', 'entry');
+
+        c.append(
+
+            node(
+                'strong',
+                e.name + (e.approved ? ' · Approved' : ' · Pending')
+            ),
+
+            node('p', e.message),
+
+            action(
+                e.approved ? 'Hide' : 'Approve',
+                () => {
+
+                    e.approved = !e.approved;
+
+                    persist4();
+                    render4();
+                }
+            ),
+
+            action('Delete', () => {
+
+                data4.messages = data4.messages.filter(
+                    x => x.id !== e.id
+                );
+
+                persist4();
+                render4();
+            })
+        );
+
+        ga.append(c);
+    }
+
+    if (!data4.messages.length) {
+
+        ga.append(
+            node('p', 'No messages yet.')
+        );
     }
 }
 
-window.addEventListener(
-    "hashchange",
-    checkPage
+function uid() {
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+}
+
+/* Guestbook submission */
+
+$('guestForm').onsubmit = e => {
+
+    e.preventDefault();
+
+    let name = $('guestName').value.trim();
+    let message = $('guestMessage').value.trim();
+
+    if (!name || !message) return;
+
+    data4.messages.push({
+        id: uid(),
+        name,
+        message,
+        approved: false
+    });
+
+    persist4();
+
+    e.target.reset();
+
+    $('guestFeedback').textContent =
+        'Thanks! Your local message is awaiting approval.';
+
+    render4();
+};
+
+/* Add calendar events */
+
+$('eventForm').onsubmit = e => {
+
+    e.preventDefault();
+
+    let name = $('eventName').value.trim();
+
+    if (!name) return;
+
+    data4.events.push({
+        id: uid(),
+        name,
+        date: $('eventDate').value,
+        location: $('eventLocation').value.trim()
+    });
+
+    persist4();
+
+    e.target.reset();
+
+    render4();
+};
+
+/* Save season */
+
+$('themeSave').onclick = () => {
+
+    data4.theme = $('themeChoice').value;
+
+    persist4();
+    render4();
+};
+
+/* Track local interactions */
+
+$('boop').addEventListener('click', () => {
+
+    data4.boops++;
+
+    persist4();
+    render4();
+});
+
+$('pat').addEventListener('click', () => {
+
+    data4.pats++;
+
+    persist4();
+    render4();
+});
+
+$('socialButtons').addEventListener('click', e => {
+
+    if (e.target.closest('a')) {
+
+        data4.social++;
+
+        persist4();
+        render4();
+    }
+});
+
+/* Animated paw trail */
+
+let lastTrail = 0;
+
+function trail(e) {
+
+    if (
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Date.now() - lastTrail < 180
+    ) return;
+
+    lastTrail = Date.now();
+
+    let p = node('span', '🐾', 'trail');
+
+    p.setAttribute('aria-hidden', 'true');
+
+    p.style.left = e.clientX + 'px';
+    p.style.top = e.clientY + 'px';
+
+    document.body.append(p);
+
+    setTimeout(() => p.remove(), 1450);
+}
+
+document.addEventListener(
+    'pointermove',
+    e => {
+        if (e.pointerType === 'mouse') trail(e);
+    },
+    {passive:true}
 );
 
-checkPage();
+document.addEventListener(
+    'pointerdown',
+    trail,
+    {passive:true}
+);
+
+render4();
 
 </script>
 
