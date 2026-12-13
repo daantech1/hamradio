@@ -2,18 +2,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071e19">
-
 <title>Pup Jack NL 🐾</title>
 
 <style>
 
 /* ========================================
    PUP JACK NL
-   VERSION 4.4 - PRIDE EDITION
+   V4.5 - PRIDE & SAFETY EDITION
 ======================================== */
 
 :root {
@@ -22,7 +20,6 @@
     --background: #071e19;
     --card: #10382d;
     --border: #245846;
-
     --rainbow: linear-gradient(
         90deg,
         #ff4545,
@@ -89,7 +86,7 @@ body[data-season="winter"] {
     --glow: #538da9;
 }
 
-/* CHRISTMAS THEME */
+/* CHRISTMAS */
 
 body[data-season="christmas"] {
     --accent: #ffda91;
@@ -118,9 +115,7 @@ body[data-season="christmas"] .banner {
     border: 2px solid #ffda9188;
 }
 
-/* ========================================
-   PRIDE THEME
-======================================== */
+/* PRIDE */
 
 body[data-season="pride"] {
     --accent: #a2efbd;
@@ -136,34 +131,33 @@ body[data-season="pride"] header {
 }
 
 body[data-season="pride"] .banner {
-    border: 3px solid transparent;
-
-    background-image:
-        linear-gradient(#071e1944, #071e1977),
-        url("banner.png");
-
     box-shadow:
         0 0 25px #ff65a733,
         0 0 45px #4285ff22;
 }
 
-body[data-season="pride"] .profile {
-    border: 5px solid transparent;
-
-    background:
-        conic-gradient(
-            #ff4545,
-            #ff963b,
-            #ffe34f,
-            #39ce70,
-            #4285ff,
-            #ad65df,
-            #ff4545
-        ) border-box;
-
+body[data-season="pride"] .profile-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff4545,
+        #ff963b,
+        #ffe34f,
+        #39ce70,
+        #4285ff,
+        #ad65df,
+        #ff4545
+    );
+    z-index: -1;
     box-shadow:
         0 0 25px #a66bdf66,
         0 0 40px #39ce7033;
+}
+
+body[data-season="pride"] .profile {
+    border-color: var(--background);
 }
 
 body[data-season="pride"] .card {
@@ -249,7 +243,6 @@ h2 {
 
     background-size: cover;
     background-position: center;
-
     display: grid;
     place-content: center;
     text-align: center;
@@ -276,46 +269,33 @@ h2 {
 .profile-wrapper {
     width: 130px;
     height: 130px;
-
     position: relative;
-
     margin: -65px auto 0;
-
     z-index: 5;
+    isolation: isolate;
 }
 
 .profile {
     width: 100%;
     height: 100%;
-
     border: 6px solid var(--background);
     border-radius: 50%;
-
     background: #206b51;
-
     display: block;
-
     object-fit: cover;
     object-position: center;
-
     box-shadow: 0 5px 25px #0005;
 }
 
-/* ========================================
-   GAY FLAG HEART BADGE
-======================================== */
+/* GAY FLAG HEART */
 
 .gay-heart {
     position: absolute;
-
     width: 45px;
     height: 45px;
-
     right: -2px;
     bottom: 3px;
-
     object-fit: contain;
-
     z-index: 6;
 
     filter:
@@ -323,12 +303,10 @@ h2 {
         drop-shadow(0 0 4px #071e1966);
 
     animation: heartbeat 3s ease-in-out infinite;
-
     pointer-events: none;
 }
 
 @keyframes heartbeat {
-
     0%, 45%, 100% {
         transform: scale(1);
     }
@@ -340,7 +318,6 @@ h2 {
     30% {
         transform: scale(1.03);
     }
-
 }
 
 .intro {
@@ -399,7 +376,7 @@ h2 {
 }
 
 /* ========================================
-   PRIDE & INCLUSIVITY CARD
+   PRIDE & INCLUSIVITY
 ======================================== */
 
 .pride-card {
@@ -407,6 +384,7 @@ h2 {
     overflow: hidden;
     margin-top: 20px;
     padding-top: 28px;
+    scroll-margin-top: 110px;
 }
 
 .pride-card::before {
@@ -575,13 +553,7 @@ a:focus-visible {
 .gallery-overlay {
     position: absolute;
     inset: 0;
-
-    background:
-        linear-gradient(
-            transparent 55%,
-            #0009
-        );
-
+    background: linear-gradient(transparent 55%, #0009);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -701,6 +673,11 @@ a:focus-visible {
     font-size: 12px;
     font-weight: 600;
     position: relative;
+    background: transparent !important;
+    color: var(--accent) !important;
+    padding: 0;
+    border: 0;
+    box-shadow: none !important;
 }
 
 .social-icon {
@@ -744,6 +721,137 @@ a:focus-visible {
 
 .social-button:hover {
     text-decoration: none;
+    transform: none;
+}
+
+/* ========================================
+   NEW V4.5 - 18+ WARNING POPUP
+======================================== */
+
+#ageWarning {
+    width: 430px;
+    max-width: calc(100vw - 32px);
+    max-height: 90vh;
+    overflow: auto;
+
+    padding: 32px 26px;
+    border: 2px solid #ef4444;
+    border-radius: 26px;
+
+    background: #151d1a;
+    color: #ffffff;
+    text-align: center;
+
+    box-shadow:
+        0 0 20px #ef444433,
+        0 0 65px #ef444422,
+        0 20px 70px #0009;
+}
+
+#ageWarning[open] {
+    animation: warningOpen .3s ease both;
+}
+
+#ageWarning::backdrop {
+    background: #000b;
+    backdrop-filter: blur(9px);
+}
+
+@keyframes warningOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.warning-label {
+    color: #f87171;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.warning-emoji {
+    font-size: 96px;
+    line-height: 1.2;
+    margin: 8px 0 20px;
+    filter: drop-shadow(0 0 15px #ef444444);
+}
+
+#ageWarning h2 {
+    font-size: 29px;
+    line-height: 1.2;
+    margin: 0 0 18px;
+    color: white;
+}
+
+.warning-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #d7dfdb;
+    margin-bottom: 18px;
+}
+
+.warning-question {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 18px 0 25px;
+}
+
+.warning-continue {
+    display: block;
+    width: 100%;
+    padding: 15px 12px;
+    background: #dc2626 !important;
+    color: white !important;
+    border: 1px solid #f87171;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.warning-continue:hover {
+    background: #ef4444 !important;
+    box-shadow: 0 0 20px #ef444455;
+    transform: translateY(-2px);
+}
+
+.warning-cancel {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    background: transparent !important;
+    color: #e5e7eb !important;
+    border: 1px solid #59635e;
+    border-radius: 12px;
+}
+
+.warning-cancel:hover {
+    background: #ffffff0a !important;
+}
+
+.warning-footer {
+    font-size: 12px;
+    color: #a6b0aa;
+    margin: 20px 0 0;
+}
+
+#ageWarning button:focus-visible,
+#ageWarning a:focus-visible {
+    outline: 3px solid #f87171;
+    outline-offset: 4px;
+}
+
+body:has(#ageWarning[open]) {
+    overflow: hidden;
 }
 
 /* ========================================
@@ -754,15 +862,11 @@ a:focus-visible {
     display: none;
     position: relative;
     overflow: hidden;
-
     text-align: center;
     background: #10382d;
-
     border-radius: 18px;
-
     padding: 25px 15px;
     margin-bottom: 20px;
-
     border: 1px solid #ffffff22;
 }
 
@@ -798,16 +902,13 @@ body[data-season="pride"] .pride-message {
 }
 
 /* ========================================
-   CHRISTMAS GREETING
+   CHRISTMAS GREETING & SNOW
 ======================================== */
 
 .christmas-message {
     display: none;
     text-align: center;
-
-    background:
-        linear-gradient(135deg, #9d2538, #15583b);
-
+    background: linear-gradient(135deg, #9d2538, #15583b);
     border: 1px solid #ffda91;
     border-radius: 18px;
     padding: 15px;
@@ -838,19 +939,13 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes snowfall {
-
     from {
-        transform:
-            translateY(-40px)
-            rotate(0deg);
+        transform: translateY(-40px) rotate(0deg);
     }
 
     to {
-        transform:
-            translateY(calc(100vh + 80px))
-            rotate(360deg);
+        transform: translateY(calc(100vh + 80px)) rotate(360deg);
     }
-
 }
 
 /* ========================================
@@ -867,7 +962,6 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes arrive {
-
     from {
         opacity: 0;
         transform: translateY(14px);
@@ -877,7 +971,6 @@ body[data-season="christmas"] .christmas-message {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 /* ========================================
@@ -893,15 +986,10 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes float {
-
     to {
-        transform:
-            translateY(-90px)
-            rotate(25deg);
-
+        transform: translateY(-90px) rotate(25deg);
         opacity: 0;
     }
-
 }
 
 .trail {
@@ -921,7 +1009,6 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes trail {
-
     from {
         opacity: .8;
         transform: rotate(-20deg) scale(.8);
@@ -929,13 +1016,8 @@ body[data-season="christmas"] .christmas-message {
 
     to {
         opacity: 0;
-
-        transform:
-            translateY(-25px)
-            rotate(15deg)
-            scale(1.2);
+        transform: translateY(-25px) rotate(15deg) scale(1.2);
     }
-
 }
 
 /* ========================================
@@ -1160,6 +1242,22 @@ code {
     .pride-card {
         padding-top: 25px;
     }
+
+    #ageWarning {
+        padding: 25px 20px;
+    }
+
+    .warning-emoji {
+        font-size: 82px;
+    }
+
+    #ageWarning h2 {
+        font-size: 26px;
+    }
+
+    .warning-continue {
+        font-size: 14px;
+    }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -1192,58 +1290,35 @@ code {
     <strong>🐾 PUP JACK NL</strong>
 
     <nav>
-
         <a href="#home">Home</a>
-
         <a href="#about">About</a>
-
         <a href="#pride">Pride 🌈</a>
-
         <a href="#gallery">Gallery</a>
-
         <a href="#zone">Pup Zone</a>
-
         <a href="#events">Events</a>
-
         <a href="#guestbook">Puppy Book</a>
-
         <a href="#socialButtons">Socials</a>
-
     </nav>
 
 </header>
 
 <main>
 
-<!-- ========================================
-     PRIDE GREETING
-========================================= -->
+<!-- PRIDE GREETING -->
 
 <div class="pride-message">
 
     <h2 id="prideGreeting">
-
         🏳️‍🌈 Happy Pride Month! 🏳️‍🌈
-
     </h2>
 
-    <p>
+    <p>Be proud. Be yourself. Be pawsome.</p>
 
-        Be proud. Be yourself. Be pawsome.
-
-    </p>
-
-    <p>
-
-        Sending rainbow puppy love to everyone! 🐾
-
-    </p>
+    <p>Sending rainbow puppy love to everyone! 🐾</p>
 
 </div>
 
-<!-- ========================================
-     CHRISTMAS GREETING
-========================================= -->
+<!-- CHRISTMAS GREETING -->
 
 <div class="christmas-message">
 
@@ -1264,22 +1339,16 @@ code {
     <div class="banner" id="banner">
 
         <span class="tag" id="bannerTag">
-
             Welcome to my little corner
-
         </span>
 
         <h1>Life with paws.</h1>
 
         <span id="bannerSubtitle">
-
             Good vibes. Green heart. A little chaos.
-
         </span>
 
     </div>
-
-    <!-- PROFILE WITH GAY FLAG HEART -->
 
     <div class="profile-wrapper">
 
@@ -1313,15 +1382,10 @@ code {
         </div>
 
         <button id="boop">
-
             Boop my snoot!
-
         </button>
 
-        <span
-            id="boops"
-            aria-live="polite">
-        </span>
+        <span id="boops" aria-live="polite"></span>
 
     </div>
 
@@ -1333,11 +1397,7 @@ code {
 
 <section id="about">
 
-    <span class="tag">
-
-        Behind the paws
-
-    </span>
+    <span class="tag">Behind the paws</span>
 
     <h2>About me</h2>
 
@@ -1360,24 +1420,15 @@ If you have any questions, want to get to know me or just want to say hi, don't 
             <h3>Leave a little pawprint! 🐾</h3>
 
             <p>
-
                 Before you leave, don't forget to sign my
-
                 <a href="#guestbook">Puppy Book!</a>
-
                 Leave a sweet message, a little pawprint
                 or just a friendly woof.
-
                 I'd love to hear from you! 💚
-
             </p>
 
-            <a
-                href="#guestbook"
-                class="button-link">
-
+            <a href="#guestbook" class="button-link">
                 🐾 Sign my Puppy Book
-
             </a>
 
         </div>
@@ -1394,42 +1445,32 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
     </div>
 
-    <!-- ========================================
-         PRIDE & INCLUSIVITY
-    ========================================= -->
+    <!-- PRIDE & INCLUSIVITY -->
 
     <div class="card pride-card" id="pride">
 
         <h3>🏳️‍🌈 Proud to be me</h3>
 
         <p>
-
             I'm proud to be gay and part of the
             LGBTQ+ community.
 
             I believe everyone deserves to be
             themselves, love who they love and
             feel accepted for who they are.
-
         </p>
 
         <p>
-
             No matter who you are, where you're
             from or who you love, you're welcome here!
-
         </p>
 
         <p class="pride-quote">
-
             Love is love. Every paw is welcome. 🐾
-
         </p>
 
         <div class="pride-flags">
-
             🏳️‍🌈 🏳️‍⚧️ 💚
-
         </div>
 
     </div>
@@ -1442,43 +1483,29 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
 <section id="gallery">
 
-    <span class="tag">
-
-        Little moments
-
-    </span>
+    <span class="tag">Little moments</span>
 
     <div class="gallery-heading">
 
         <h2>Photo Gallery 📸</h2>
 
-        <span
-            class="photo-count"
-            id="photoCount">
-
+        <span class="photo-count" id="photoCount">
             Loading photos...
-
         </span>
 
     </div>
 
     <p class="muted">
-
         A little collection of puppy pictures
         and happy memories.
-
         Tap any photo to see it in full size!
-
     </p>
 
     <div class="gallery-grid" id="photos">
 
         <div class="gallery-placeholder">
-
             <span>🐾</span>
-
             Loading puppy pictures...
-
         </div>
 
     </div>
@@ -1491,63 +1518,38 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
 <section id="zone">
 
-    <span class="tag">
-
-        A little chaos
-
-    </span>
+    <span class="tag">A little chaos</span>
 
     <h2>Pup Zone</h2>
 
     <div class="cards">
 
-        <!-- HEADPATS -->
-
         <div class="card">
 
             <h3>🐶 Headpat station</h3>
 
-            <p>
-
-                Every puppy deserves some headpats!
-
-            </p>
+            <p>Every puppy deserves some headpats!</p>
 
             <p id="patCount">0 headpats</p>
 
-            <button id="pat">
-
-                Give a headpat
-
-            </button>
+            <button id="pat">Give a headpat</button>
 
         </div>
-
-        <!-- PUPPY LOVE -->
 
         <div class="card">
 
             <h3>💚 Puppy love</h3>
 
             <p>
-
                 Want to leave Jack a sweet message?
-
                 Don't forget to sign the Puppy Book!
-
             </p>
 
-            <a
-                href="#guestbook"
-                class="button-link">
-
+            <a href="#guestbook" class="button-link">
                 Leave a pawprint
-
             </a>
 
         </div>
-
-        <!-- RAINBOW HUGS -->
 
         <div class="card rainbow-hug-card">
 
@@ -1556,38 +1558,19 @@ If you have any questions, want to get to know me or just want to say hi, don't 
             <h3>Spread some Pride love!</h3>
 
             <p>
-
                 Let's make the world a little more
                 colourful, one paw at a time.
-
             </p>
 
-            <p
-                class="hug-number"
-                id="hugCount">
+            <p class="hug-number" id="hugCount">0</p>
 
-                0
+            <p class="muted">Rainbow hugs</p>
 
-            </p>
-
-            <p class="muted">
-
-                Rainbow hugs
-
-            </p>
-
-            <button
-                id="rainbowHug"
-                class="rainbow-button">
-
+            <button id="rainbowHug" class="rainbow-button">
                 🌈 Send a rainbow hug
-
             </button>
 
-            <p
-                id="hugFeedback"
-                aria-live="polite">
-            </p>
+            <p id="hugFeedback" aria-live="polite"></p>
 
         </div>
 
@@ -1601,11 +1584,7 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
 <section id="events">
 
-    <span class="tag">
-
-        See you around
-
-    </span>
+    <span class="tag">See you around</span>
 
     <h2>Events</h2>
 
@@ -1619,21 +1598,14 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
 <section id="guestbook">
 
-    <span class="tag">
-
-        Leave a little love
-
-    </span>
+    <span class="tag">Leave a little love</span>
 
     <h2>My Puppy Book 🐾</h2>
 
     <p>
-
         Leave a sweet message, a friendly woof
         or just a little pawprint!
-
         I'd love to hear from you. 💚
-
     </p>
 
     <div class="cards">
@@ -1643,7 +1615,6 @@ If you have any questions, want to get to know me or just want to say hi, don't 
             <form id="guestForm">
 
                 <label>
-
                     Your nickname
 
                     <input
@@ -1652,11 +1623,9 @@ If you have any questions, want to get to know me or just want to say hi, don't 
                         placeholder="Your pup name..."
                         required
                     >
-
                 </label>
 
                 <label>
-
                     Your message
 
                     <textarea
@@ -1665,14 +1634,9 @@ If you have any questions, want to get to know me or just want to say hi, don't 
                         placeholder="Leave some puppy love..."
                         required
                     ></textarea>
-
                 </label>
 
-                <button>
-
-                    Leave a pawprint 🐾
-
-                </button>
+                <button>Leave a pawprint 🐾</button>
 
                 <p
                     class="muted"
@@ -1713,20 +1677,73 @@ If you have any questions, want to get to know me or just want to say hi, don't 
     <br>
 
     <span class="muted">
-
-        Website version 4.4 · Pride Edition
-
+        Website version 4.5 · Pride & Safety Edition
     </span>
 
     <br>
 
-    <button id="admin">
-
-        ⚙ Admin demo
-
-    </button>
+    <button id="admin">⚙ Admin demo</button>
 
 </footer>
+
+<!-- ========================================
+     NEW V4.5 - 18+ WARNING POPUP
+========================================= -->
+
+<dialog
+    id="ageWarning"
+    aria-labelledby="warningTitle"
+    aria-describedby="warningDescription warningQuestion"
+>
+
+    <p class="warning-label">
+        AGE RESTRICTED CONTENT
+    </p>
+
+    <div class="warning-emoji" aria-hidden="true">
+        🔞
+    </div>
+
+    <h2 id="warningTitle">
+        Hold your paws!
+    </h2>
+
+    <p class="warning-description" id="warningDescription">
+
+        My X (Twitter) profile may contain content
+        intended for adults aged 18 and over.
+
+    </p>
+
+    <p class="warning-question" id="warningQuestion">
+
+        Are you 18 or older and wish to continue?
+
+    </p>
+
+    <a
+        id="ageContinue"
+        class="warning-continue"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Yes, I'm 18+ — Continue to X
+    </a>
+
+    <button
+        type="button"
+        id="ageCancel"
+        class="warning-cancel"
+        autofocus
+    >
+        No, take me back
+    </button>
+
+    <p class="warning-footer">
+        Please browse responsibly.
+    </p>
+
+</dialog>
 
 <!-- ========================================
      ADMIN PANEL
@@ -1737,17 +1754,13 @@ If you have any questions, want to get to know me or just want to say hi, don't 
     <h2>🐾 Admin preview</h2>
 
     <p>
-
         This is a local demo, not a secure login.
-
         Changes only affect this browser.
-
     </p>
 
     <form id="login">
 
         <label>
-
             Demo password
 
             <input
@@ -1755,7 +1768,6 @@ If you have any questions, want to get to know me or just want to say hi, don't 
                 id="pw"
                 required
             >
-
         </label>
 
         <button>Open demo</button>
@@ -1769,69 +1781,36 @@ If you have any questions, want to get to know me or just want to say hi, don't 
         <h3>Website content</h3>
 
         <label>
-
             Bio
-
             <textarea id="editBio"></textarea>
-
         </label>
 
         <label>
-
             About me
-
             <textarea id="editAbout"></textarea>
-
         </label>
 
         <label>
-
             Profile image URL or filename
-
-            <input
-                id="editProfile"
-                type="text"
-                placeholder="profile.png"
-            >
-
+            <input id="editProfile" placeholder="profile.png">
         </label>
 
         <label>
-
             Banner image URL or filename
-
-            <input
-                id="editBanner"
-                type="text"
-                placeholder="banner.png"
-            >
-
+            <input id="editBanner" placeholder="banner.png">
         </label>
-
-        <!-- GAY FLAG HEART SETTINGS -->
 
         <h3>🏳️‍🌈 Profile Pride badge</h3>
 
         <label>
-
             Heart image URL or filename
-
-            <input
-                id="editHeart"
-                type="text"
-                placeholder="gayflag-heart.png"
-            >
-
+            <input id="editHeart" placeholder="gayflag-heart.png">
         </label>
 
         <p class="muted">
-
             The heart is displayed on the bottom-right
             of your profile picture in every theme.
-
         </p>
-
-        <!-- GALLERY SETTINGS -->
 
         <h3>📸 Photo gallery</h3>
 
@@ -1840,10 +1819,8 @@ If you have any questions, want to get to know me or just want to say hi, don't 
             <strong>Automatic photo detection</strong>
 
             <p>
-
                 The website automatically checks for
                 photos named:
-
             </p>
 
             <code>
@@ -1855,27 +1832,20 @@ If you have any questions, want to get to know me or just want to say hi, don't 
             </code>
 
             <p>
-
                 Place these photos in the same folder
                 as index.html.
-
                 Missing photos will be skipped.
-
             </p>
 
             <p id="adminPhotoCount">
-
                 Checking gallery...
-
             </p>
 
             <button
                 type="button"
                 class="small"
                 id="refreshGallery">
-
                 🔄 Refresh gallery
-
             </button>
 
         </div>
@@ -1887,7 +1857,7 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
             <textarea
                 id="editGallery"
-                placeholder="holiday.png&#10;puppy-event.jpg&#10;https://example.com/photo.png"
+                placeholder="holiday.png&#10;puppy-event.jpg"
             ></textarea>
 
         </label>
@@ -1895,135 +1865,90 @@ If you have any questions, want to get to know me or just want to say hi, don't 
         <h3>Social media</h3>
 
         <label>
-
             Social links
             (Name | https://... per line)
 
             <textarea id="editLinks"></textarea>
-
         </label>
 
-        <!-- STATISTICS -->
+        <!-- AGE WARNING INFORMATION -->
+
+        <h3>🔞 Age warning</h3>
+
+        <div class="admin-info">
+
+            <strong>X (Twitter) age warning: Enabled</strong>
+
+            <p>
+                Visitors must confirm that they are
+                18 or older before continuing to X.
+            </p>
+
+            <p class="muted">
+                The warning appears every time.
+                No age confirmation is saved.
+                This is not age verification.
+            </p>
+
+            <button
+                type="button"
+                class="small"
+                id="previewAgeWarning">
+                Preview 18+ warning
+            </button>
+
+        </div>
 
         <h3>📊 Local statistics</h3>
 
         <div class="cards stats" id="stats"></div>
 
         <p class="muted">
-
             Counts on this browser only,
             not unique visitors or site-wide analytics.
-
         </p>
-
-        <!-- THEME SELECTOR -->
 
         <h3>🎨 Website theme</h3>
 
         <select id="themeChoice">
 
-            <option value="auto">
-
-                🔄 Automatic
-
-            </option>
-
-            <option value="default">
-
-                💚 Original green
-
-            </option>
-
-            <option value="spring">
-
-                🌸 Spring
-
-            </option>
-
-            <option value="summer">
-
-                ☀️ Summer
-
-            </option>
-
-            <option value="autumn">
-
-                🍂 Autumn
-
-            </option>
-
-            <option value="winter">
-
-                ❄️ Winter
-
-            </option>
-
-            <option value="christmas">
-
-                🎄 Christmas
-
-            </option>
-
-            <option value="pride">
-
-                🌈 Pride
-
-            </option>
+            <option value="auto">🔄 Automatic</option>
+            <option value="default">💚 Original green</option>
+            <option value="spring">🌸 Spring</option>
+            <option value="summer">☀️ Summer</option>
+            <option value="autumn">🍂 Autumn</option>
+            <option value="winter">❄️ Winter</option>
+            <option value="christmas">🎄 Christmas</option>
+            <option value="pride">🌈 Pride</option>
 
         </select>
 
         <button class="small" id="themeSave">
-
             Apply theme
-
         </button>
 
         <p class="muted">
-
             Automatic mode activates Pride during June
             and Christmas during December.
-
         </p>
-
-        <!-- EVENTS MANAGEMENT -->
 
         <h3>📅 Manage events</h3>
 
         <form id="eventForm">
 
             <label>
-
                 Event name
-
-                <input
-                    id="eventName"
-                    maxlength="100"
-                    required
-                >
-
+                <input id="eventName" maxlength="100" required>
             </label>
 
             <label>
-
                 Date
-
-                <input
-                    id="eventDate"
-                    type="date"
-                    required
-                >
-
+                <input id="eventDate" type="date" required>
             </label>
 
             <label>
-
                 Location (optional)
-
-                <input
-                    id="eventLocation"
-                    maxlength="100"
-                >
-
+                <input id="eventLocation" maxlength="100">
             </label>
 
             <button>Add event</button>
@@ -2032,36 +1957,20 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
         <div id="eventAdmin"></div>
 
-        <!-- PUPPY BOOK MANAGEMENT -->
-
         <h3>💬 Moderate Puppy Book</h3>
 
         <div id="guestAdmin"></div>
 
         <h3>💾 Save website content</h3>
 
-        <button id="save">
+        <button id="save">Save locally</button>
 
-            Save locally
-
-        </button>
-
-        <button id="reset">
-
-            Reset content
-
-        </button>
+        <button id="reset">Reset content</button>
 
     </div>
 
     <p>
-
-        <button id="close">
-
-            Close
-
-        </button>
-
+        <button id="close">Close</button>
     </p>
 
 </dialog>
@@ -2076,12 +1985,8 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
         <strong>📸 Puppy Gallery</strong>
 
-        <button
-            class="small"
-            id="closeLightbox">
-
+        <button class="small" id="closeLightbox">
             ✕ Close
-
         </button>
 
     </div>
@@ -2094,19 +1999,11 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
     <div class="lightbox-controls">
 
-        <button id="prevPhoto">
-
-            ← Previous
-
-        </button>
+        <button id="prevPhoto">← Previous</button>
 
         <span id="lightboxCounter"></span>
 
-        <button id="nextPhoto">
-
-            Next →
-
-        </button>
+        <button id="nextPhoto">Next →</button>
 
     </div>
 
@@ -2123,45 +2020,29 @@ const $ = id => document.getElementById(id);
 const MAX_PHOTOS = 50;
 
 const prideColors = [
-
     '#ff4545',
-
     '#ff963b',
-
     '#ffe34f',
-
     '#39ce70',
-
     '#4285ff',
-
     '#ad65df'
-
 ];
 
 const prideHearts = [
-
     '❤️',
-
     '🧡',
-
     '💛',
-
     '💚',
-
     '💙',
-
     '💜'
-
 ];
 
 let state = {};
 
 try {
-
     state = JSON.parse(
         localStorage.getItem('pupjack-demo') || '{}'
     ) || {};
-
 } catch {}
 
 const defaults = {
@@ -2189,13 +2070,9 @@ const defaults = {
 state = {...defaults, ...state};
 
 for (const k of Object.keys(defaults)) {
-
     if (typeof state[k] !== 'string') {
-
         state[k] = defaults[k];
-
     }
-
 }
 
 /* UPDATE OLD ABOUT ME */
@@ -2206,38 +2083,20 @@ const oldAbout =
 if (
     !state.about ||
     state.about.trim() === oldAbout ||
-    state.about.includes(
-        'This website is my own little den'
-    )
+    state.about.includes('This website is my own little den')
 ) {
-
     state.about = defaults.about;
-
 }
 
 if (!state.links.trim()) {
-
     state.links = defaults.links;
-
 }
 
-if (!state.profile) {
+if (!state.profile) state.profile = 'profile.png';
 
-    state.profile = 'profile.png';
+if (!state.banner) state.banner = 'banner.png';
 
-}
-
-if (!state.banner) {
-
-    state.banner = 'banner.png';
-
-}
-
-if (!state.heart) {
-
-    state.heart = 'gayflag-heart.png';
-
-}
+if (!state.heart) state.heart = 'gayflag-heart.png';
 
 /* ========================================
    URL VALIDATION
@@ -2249,18 +2108,15 @@ function url(v) {
 
     try {
 
-        let u = new URL(v, location.href);
+        const u = new URL(v.trim(), location.href);
 
         return ['https:', 'http:'].includes(u.protocol)
             ? u.href
             : null;
 
     } catch {
-
         return null;
-
     }
-
 }
 
 function imageUrl(v) {
@@ -2269,29 +2125,22 @@ function imageUrl(v) {
 
     try {
 
-        let u = new URL(v.trim(), location.href);
+        const u = new URL(v.trim(), location.href);
 
-        if (
-            ['https:', 'http:'].includes(u.protocol)
-        ) {
-
+        if (['https:', 'http:'].includes(u.protocol)) {
             return u.href;
-
         }
 
         if (
             location.protocol === 'file:' &&
             u.protocol === 'file:'
         ) {
-
             return u.href;
-
         }
 
     } catch {}
 
     return null;
-
 }
 
 /* ========================================
@@ -2305,32 +2154,23 @@ function apply() {
     $('aboutText').textContent = state.about;
 
     $('profile').onerror = function() {
-
         this.onerror = null;
-
         this.src = 'profile.png';
-
     };
 
     $('profile').src =
         imageUrl(state.profile) || 'profile.png';
 
-    /* GAY FLAG HEART */
-
     $('gayHeart').hidden = false;
 
     $('gayHeart').onerror = function() {
-
         this.hidden = true;
-
     };
 
     $('gayHeart').src =
         imageUrl(state.heart) || 'gayflag-heart.png';
 
-    /* BANNER */
-
-    let b = imageUrl(state.banner);
+    const b = imageUrl(state.banner);
 
     if (b) {
 
@@ -2344,7 +2184,6 @@ function apply() {
     $('banner').style.backgroundPosition = 'center';
 
     renderSocials();
-
 }
 
 /* ========================================
@@ -2352,9 +2191,7 @@ function apply() {
 ======================================== */
 
 let galleryPhotos = [];
-
 let currentPhoto = 0;
-
 let galleryRun = 0;
 
 function checkPhoto(src) {
@@ -2374,11 +2211,9 @@ function checkPhoto(src) {
             clearTimeout(timer);
 
             img.onload = null;
-
             img.onerror = null;
 
             resolve(result);
-
         };
 
         const timer = setTimeout(
@@ -2393,10 +2228,7 @@ function checkPhoto(src) {
         img.src = src;
 
     });
-
 }
-
-/* FIND FOTO1.PNG TO FOTO50.PNG */
 
 async function loadGallery() {
 
@@ -2404,22 +2236,17 @@ async function loadGallery() {
 
     const container = $('photos');
 
-    $('photoCount').textContent =
-        'Loading photos...';
+    $('photoCount').textContent = 'Loading photos...';
 
-    $('adminPhotoCount').textContent =
-        'Checking gallery...';
+    $('adminPhotoCount').textContent = 'Checking gallery...';
 
     container.replaceChildren();
 
-    const placeholder =
-        document.createElement('div');
+    const placeholder = document.createElement('div');
 
-    placeholder.className =
-        'gallery-placeholder';
+    placeholder.className = 'gallery-placeholder';
 
-    placeholder.textContent =
-        '🐾 Loading puppy pictures...';
+    placeholder.textContent = '🐾 Loading puppy pictures...';
 
     container.append(placeholder);
 
@@ -2443,14 +2270,9 @@ async function loadGallery() {
 
                 const src = imageUrl(v);
 
-                if (src) {
-
-                    candidates.push(src);
-
-                }
+                if (src) candidates.push(src);
 
             });
-
     }
 
     candidates = [
@@ -2459,26 +2281,17 @@ async function loadGallery() {
 
     let found = [];
 
-    for (
-        let i = 0;
-        i < candidates.length;
-        i += 8
-    ) {
+    for (let i = 0; i < candidates.length; i += 8) {
 
-        const batch =
-            candidates.slice(i, i + 8);
+        const batch = candidates.slice(i, i + 8);
 
-        const results =
-            await Promise.all(
-                batch.map(checkPhoto)
-            );
+        const results = await Promise.all(
+            batch.map(checkPhoto)
+        );
 
         if (run !== galleryRun) return;
 
-        found.push(
-            ...results.filter(Boolean)
-        );
-
+        found.push(...results.filter(Boolean));
     }
 
     galleryPhotos = found;
@@ -2486,10 +2299,7 @@ async function loadGallery() {
     renderGallery();
 
     renderStats();
-
 }
-
-/* DISPLAY PHOTOS */
 
 function renderGallery() {
 
@@ -2510,32 +2320,26 @@ function renderGallery() {
         const placeholder =
             document.createElement('div');
 
-        placeholder.className =
-            'gallery-placeholder';
+        placeholder.className = 'gallery-placeholder';
 
-        const icon =
-            document.createElement('span');
+        const icon = document.createElement('span');
 
         icon.textContent = '📸';
 
-        const text =
-            document.createElement('p');
+        const text = document.createElement('p');
 
-        text.textContent =
-            'Puppy pictures coming soon!';
+        text.textContent = 'Puppy pictures coming soon!';
 
         placeholder.append(icon, text);
 
         container.append(placeholder);
 
         return;
-
     }
 
     galleryPhotos.forEach((src, index) => {
 
-        const item =
-            document.createElement('button');
+        const item = document.createElement('button');
 
         item.type = 'button';
 
@@ -2549,29 +2353,23 @@ function renderGallery() {
         item.style.animationDelay =
             Math.min(index * .05, .5) + 's';
 
-        const img =
-            document.createElement('img');
+        const img = document.createElement('img');
 
         img.src = src;
 
-        img.alt =
-            'Pup Jack gallery photo ' + (index + 1);
+        img.alt = 'Pup Jack gallery photo ' + (index + 1);
 
         img.loading = 'lazy';
 
-        const overlay =
-            document.createElement('div');
+        const overlay = document.createElement('div');
 
         overlay.className = 'gallery-overlay';
 
-        const label =
-            document.createElement('span');
+        const label = document.createElement('span');
 
-        label.textContent =
-            'Photo ' + (index + 1);
+        label.textContent = 'Photo ' + (index + 1);
 
-        const zoom =
-            document.createElement('span');
+        const zoom = document.createElement('span');
 
         zoom.textContent = '🔍';
 
@@ -2579,16 +2377,10 @@ function renderGallery() {
 
         item.append(img, overlay);
 
-        item.onclick = () => {
-
-            openPhoto(index);
-
-        };
+        item.onclick = () => openPhoto(index);
 
         container.append(item);
-
     });
-
 }
 
 /* ========================================
@@ -2599,23 +2391,16 @@ function showPhoto() {
 
     if (!galleryPhotos.length) return;
 
-    $('large').src =
-        galleryPhotos[currentPhoto];
+    $('large').src = galleryPhotos[currentPhoto];
 
-    $('large').alt =
-        'Gallery photo ' + (currentPhoto + 1);
+    $('large').alt = 'Gallery photo ' + (currentPhoto + 1);
 
     $('lightboxCounter').textContent =
-        (currentPhoto + 1) +
-        ' / ' +
-        galleryPhotos.length;
+        (currentPhoto + 1) + ' / ' + galleryPhotos.length;
 
-    $('prevPhoto').disabled =
-        galleryPhotos.length < 2;
+    $('prevPhoto').disabled = galleryPhotos.length < 2;
 
-    $('nextPhoto').disabled =
-        galleryPhotos.length < 2;
-
+    $('nextPhoto').disabled = galleryPhotos.length < 2;
 }
 
 function openPhoto(index) {
@@ -2627,9 +2412,7 @@ function openPhoto(index) {
     showPhoto();
 
     if (!$('lightbox').open) {
-
         $('lightbox').showModal();
-
     }
 
     data4.photoViews++;
@@ -2637,7 +2420,6 @@ function openPhoto(index) {
     persist4();
 
     renderStats();
-
 }
 
 function nextPhoto() {
@@ -2645,11 +2427,9 @@ function nextPhoto() {
     if (!galleryPhotos.length) return;
 
     currentPhoto =
-        (currentPhoto + 1) %
-        galleryPhotos.length;
+        (currentPhoto + 1) % galleryPhotos.length;
 
     showPhoto();
-
 }
 
 function prevPhoto() {
@@ -2657,14 +2437,10 @@ function prevPhoto() {
     if (!galleryPhotos.length) return;
 
     currentPhoto =
-        (
-            currentPhoto - 1 +
-            galleryPhotos.length
-        ) %
+        (currentPhoto - 1 + galleryPhotos.length) %
         galleryPhotos.length;
 
     showPhoto();
-
 }
 
 $('nextPhoto').onclick = nextPhoto;
@@ -2672,9 +2448,7 @@ $('nextPhoto').onclick = nextPhoto;
 $('prevPhoto').onclick = prevPhoto;
 
 $('closeLightbox').onclick = () => {
-
     $('lightbox').close();
-
 };
 
 document.addEventListener('keydown', e => {
@@ -2682,63 +2456,176 @@ document.addEventListener('keydown', e => {
     if (!$('lightbox').open) return;
 
     if (e.key === 'ArrowRight') {
-
         e.preventDefault();
-
         nextPhoto();
-
     }
 
     if (e.key === 'ArrowLeft') {
-
         e.preventDefault();
-
         prevPhoto();
-
     }
-
 });
 
-/* MOBILE SWIPE CONTROLS */
+/* MOBILE SWIPE */
 
 let touchStartX = 0;
 
-$('large').addEventListener(
-    'touchstart',
-    e => {
+$('large').addEventListener('touchstart', e => {
 
-        touchStartX =
-            e.changedTouches[0].screenX;
+    touchStartX = e.changedTouches[0].screenX;
 
-    },
-    {passive: true}
-);
+}, {passive: true});
 
-$('large').addEventListener(
-    'touchend',
-    e => {
+$('large').addEventListener('touchend', e => {
 
-        let touchEndX =
-            e.changedTouches[0].screenX;
+    const distance =
+        touchStartX - e.changedTouches[0].screenX;
 
-        let distance =
-            touchStartX - touchEndX;
+    if (distance > 50) nextPhoto();
 
-        if (distance > 50) {
+    if (distance < -50) prevPhoto();
 
-            nextPhoto();
+}, {passive: true});
 
+/* ========================================
+   NEW V4.5 - AGE WARNING LOGIC
+======================================== */
+
+let agePreview = false;
+
+function isRestrictedSocial(name, href) {
+
+    const normalized = name.toLowerCase().trim();
+
+    let host = '';
+
+    try {
+        host = new URL(href).hostname.toLowerCase();
+    } catch {}
+
+    return (
+        normalized === 'x' ||
+        normalized.startsWith('x ') ||
+        normalized.startsWith('twitter') ||
+        host === 'x.com' ||
+        host.endsWith('.x.com') ||
+        host === 'twitter.com' ||
+        host.endsWith('.twitter.com')
+    );
+}
+
+function showAgeWarning(href, preview = false) {
+
+    const safeHref = url(href);
+
+    if (!safeHref && !preview) return;
+
+    agePreview = preview;
+
+    if (preview) {
+
+        $('ageContinue').removeAttribute('href');
+
+        $('ageContinue').setAttribute('role', 'button');
+
+        $('ageContinue').setAttribute('tabindex', '0');
+
+    } else {
+
+        $('ageContinue').href = safeHref;
+
+        $('ageContinue').removeAttribute('role');
+
+        $('ageContinue').removeAttribute('tabindex');
+    }
+
+    if (!$('ageWarning').open) {
+
+        $('ageWarning').showModal();
+
+        $('ageCancel').focus();
+    }
+}
+
+/* CONFIRM AGE */
+
+$('ageContinue').addEventListener('click', e => {
+
+    if (agePreview) {
+
+        e.preventDefault();
+
+        $('ageWarning').close();
+
+        return;
+    }
+
+    if (!$('ageContinue').hasAttribute('href')) {
+
+        e.preventDefault();
+
+        return;
+    }
+
+    data4.social++;
+
+    persist4();
+
+    renderStats();
+
+    /*
+       The link opens X in a new tab.
+       Close the warning after the click.
+    */
+
+    setTimeout(() => {
+
+        if ($('ageWarning').open) {
+            $('ageWarning').close();
         }
 
-        if (distance < -50) {
+    }, 0);
+});
 
-            prevPhoto();
+/* CANCEL WARNING */
 
-        }
+$('ageCancel').onclick = () => {
 
-    },
-    {passive: true}
-);
+    $('ageWarning').close();
+};
+
+/* RESET WARNING AFTER CLOSING */
+
+$('ageWarning').addEventListener('close', () => {
+
+    $('ageContinue').removeAttribute('href');
+
+    $('ageContinue').removeAttribute('role');
+
+    $('ageContinue').removeAttribute('tabindex');
+
+    agePreview = false;
+});
+
+/* ADMIN PREVIEW */
+
+$('previewAgeWarning').onclick = () => {
+
+    showAgeWarning(null, true);
+};
+
+$('ageContinue').addEventListener('keydown', e => {
+
+    if (
+        agePreview &&
+        (e.key === 'Enter' || e.key === ' ')
+    ) {
+
+        e.preventDefault();
+
+        $('ageWarning').close();
+    }
+});
 
 /* ========================================
    SOCIAL MEDIA ICONS
@@ -2772,22 +2659,48 @@ function renderSocials() {
 
         name = name.trim();
 
-        let key =
-            name.toLowerCase().split(' ')[0];
+        const href = url(v.trim());
 
-        let a =
-            document.createElement('a');
+        const restricted = isRestrictedSocial(name, href);
+
+        let key = restricted
+            ? 'x'
+            : name.toLowerCase().split(' ')[0];
+
+        /*
+           X uses a button instead of a direct link.
+           This ensures normal clicks open the warning.
+        */
+
+        const a = document.createElement(
+            restricted ? 'button' : 'a'
+        );
 
         a.className = 'social-button';
 
-        a.href = url(v.trim());
+        if (restricted) {
 
-        a.target = '_blank';
+            a.type = 'button';
 
-        a.rel = 'noopener noreferrer';
+            a.setAttribute('aria-haspopup', 'dialog');
 
-        let icon =
-            document.createElement('span');
+            a.setAttribute(
+                'aria-label',
+                name + ' — 18+ content warning'
+            );
+
+            a.onclick = () => showAgeWarning(href);
+
+        } else {
+
+            a.href = href;
+
+            a.target = '_blank';
+
+            a.rel = 'noopener noreferrer';
+        }
+
+        const icon = document.createElement('span');
 
         icon.className = 'social-icon';
 
@@ -2809,12 +2722,11 @@ function renderSocials() {
             (icons[key] || '<circle cx="12" cy="12" r="7"/>') +
             '</svg>';
 
-        let img = new Image();
+        const img = new Image();
 
         img.onload = () => {
 
             icon.replaceChildren(img);
-
         };
 
         img.alt = '';
@@ -2823,35 +2735,27 @@ function renderSocials() {
 
         a.append(icon);
 
-        let label =
-            document.createElement('span');
+        const label = document.createElement('span');
 
         label.textContent = name;
 
         a.append(label);
 
-        if (key === 'x') {
+        if (restricted) {
 
-            let age =
-                document.createElement('span');
+            const age = document.createElement('span');
 
             age.className = 'age';
 
             age.textContent = '🔞';
 
-            age.setAttribute(
-                'aria-label',
-                '18+'
-            );
+            age.setAttribute('aria-hidden', 'true');
 
             a.append(age);
-
         }
 
         $('socialButtons').append(a);
-
     });
-
 }
 
 /* ========================================
@@ -2861,13 +2765,10 @@ function renderSocials() {
 function floatingHeart(x, y, symbol) {
 
     if (
-        matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
+        matchMedia('(prefers-reduced-motion: reduce)').matches
     ) return;
 
-    let el =
-        document.createElement('span');
+    const el = document.createElement('span');
 
     el.className = 'paw';
 
@@ -2881,11 +2782,7 @@ function floatingHeart(x, y, symbol) {
 
     document.body.append(el);
 
-    setTimeout(
-        () => el.remove(),
-        1100
-    );
-
+    setTimeout(() => el.remove(), 1100);
 }
 
 function paw(e) {
@@ -2893,65 +2790,43 @@ function paw(e) {
     const rect =
         e.currentTarget.getBoundingClientRect();
 
-    const x =
-        e.detail === 0
-            ? rect.left + rect.width / 2
-            : e.clientX;
+    const x = e.detail === 0
+        ? rect.left + rect.width / 2
+        : e.clientX;
 
-    const y =
-        e.detail === 0
-            ? rect.top + rect.height / 2
-            : e.clientY;
+    const y = e.detail === 0
+        ? rect.top + rect.height / 2
+        : e.clientY;
 
     let symbol = '💚';
 
-    if (
-        document.body.dataset.season === 'pride'
-    ) {
+    if (document.body.dataset.season === 'pride') {
 
-        symbol =
-            prideHearts[
-                Math.floor(
-                    Math.random() *
-                    prideHearts.length
-                )
-            ];
-
+        symbol = prideHearts[
+            Math.floor(Math.random() * prideHearts.length)
+        ];
     }
 
     floatingHeart(x, y, symbol);
-
 }
-
-/* ========================================
-   RAINBOW HUG ANIMATION
-======================================== */
 
 function rainbowBurst(button) {
 
-    const rect =
-        button.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
 
     prideHearts.forEach((heart, index) => {
 
         setTimeout(() => {
 
             floatingHeart(
-
-                rect.left +
-                rect.width / 2 +
-                (index - 2.5) * 25,
-
+                rect.left + rect.width / 2 +
+                    (index - 2.5) * 25,
                 rect.top + 10,
-
                 heart
-
             );
 
         }, index * 75);
-
     });
-
 }
 
 /* ========================================
@@ -2969,13 +2844,10 @@ $('admin').onclick = () => {
     $('login').hidden = false;
 
     $('editor').hidden = true;
-
 };
 
 $('close').onclick = () => {
-
     $('panel').close();
-
 };
 
 $('login').onsubmit = e => {
@@ -2984,11 +2856,9 @@ $('login').onsubmit = e => {
 
     if ($('pw').value !== 'pupdemo') {
 
-        $('error').textContent =
-            'Incorrect demo password';
+        $('error').textContent = 'Incorrect demo password';
 
         return;
-
     }
 
     $('error').textContent = '';
@@ -2997,19 +2867,18 @@ $('login').onsubmit = e => {
 
     $('editor').hidden = false;
 
-    for (let k of Object.keys(defaults)) {
+    for (const k of Object.keys(defaults)) {
 
         $('edit' + k[0].toUpperCase() + k.slice(1))
             .value = state[k];
-
     }
-
 };
 
 $('refreshGallery').onclick = () => {
 
-    loadGallery();
+    state.gallery = $('editGallery').value;
 
+    loadGallery();
 };
 
 /* ========================================
@@ -3018,12 +2887,11 @@ $('refreshGallery').onclick = () => {
 
 $('save').onclick = () => {
 
-    for (let k of Object.keys(defaults)) {
+    for (const k of Object.keys(defaults)) {
 
         state[k] =
             $('edit' + k[0].toUpperCase() + k.slice(1))
-            .value;
-
+                .value;
     }
 
     try {
@@ -3038,16 +2906,12 @@ $('save').onclick = () => {
     } catch {
 
         alert('Local storage is unavailable.');
-
     }
-
 };
 
 $('reset').onclick = () => {
 
-    if (
-        confirm('Reset website content to default?')
-    ) {
+    if (confirm('Reset website content to default?')) {
 
         try {
 
@@ -3058,11 +2922,8 @@ $('reset').onclick = () => {
         } catch {
 
             alert('Local storage is unavailable.');
-
         }
-
     }
-
 };
 
 /* ========================================
@@ -3097,45 +2958,34 @@ try {
 
     Object.assign(
         data4,
-        JSON.parse(
-            localStorage.getItem(key4) || '{}'
-        )
+        JSON.parse(localStorage.getItem(key4) || '{}')
     );
 
 } catch {}
 
 for (const k of [
-
     'visits',
     'boops',
     'pats',
     'social',
     'photoViews',
     'rainbowHugs'
-
 ]) {
 
-    if (
-        !Number.isFinite(data4[k]) ||
-        data4[k] < 0
-    ) {
+    if (!Number.isFinite(data4[k]) || data4[k] < 0) {
 
         data4[k] = 0;
-
     }
-
 }
 
 if (!Array.isArray(data4.events)) {
 
     data4.events = [];
-
 }
 
 if (!Array.isArray(data4.messages)) {
 
     data4.messages = [];
-
 }
 
 function persist4() {
@@ -3148,7 +2998,6 @@ function persist4() {
         );
 
     } catch {}
-
 }
 
 data4.visits++;
@@ -3161,32 +3010,24 @@ persist4();
 
 function node(tag, text, cls) {
 
-    let n =
-        document.createElement(tag);
+    const n = document.createElement(tag);
 
     n.textContent = text;
 
-    if (cls) {
-
-        n.className = cls;
-
-    }
+    if (cls) n.className = cls;
 
     return n;
-
 }
 
 function action(label, fn) {
 
-    let b =
-        node('button', label, 'small');
+    const b = node('button', label, 'small');
 
     b.type = 'button';
 
     b.onclick = fn;
 
     return b;
-
 }
 
 /* ========================================
@@ -3200,31 +3041,22 @@ function createSnow() {
     if (container.children.length) return;
 
     if (
-        matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
+        matchMedia('(prefers-reduced-motion: reduce)').matches
     ) return;
 
-    const snowSymbols =
-        ['❄', '❅', '❆', '•'];
+    const snowSymbols = ['❄', '❅', '❆', '•'];
 
     for (let i = 0; i < 35; i++) {
 
-        let flake =
-            document.createElement('span');
+        const flake = document.createElement('span');
 
         flake.className = 'snowflake';
 
-        flake.textContent =
-            snowSymbols[
-                Math.floor(
-                    Math.random() *
-                    snowSymbols.length
-                )
-            ];
+        flake.textContent = snowSymbols[
+            Math.floor(Math.random() * snowSymbols.length)
+        ];
 
-        flake.style.left =
-            Math.random() * 100 + '%';
+        flake.style.left = Math.random() * 100 + '%';
 
         flake.style.fontSize =
             8 + Math.random() * 17 + 'px';
@@ -3239,15 +3071,12 @@ function createSnow() {
             .3 + Math.random() * .6;
 
         container.append(flake);
-
     }
-
 }
 
 function removeSnow() {
 
     $('snowContainer').replaceChildren();
-
 }
 
 /* ========================================
@@ -3256,7 +3085,7 @@ function removeSnow() {
 
 function theme4() {
 
-    let m = new Date().getMonth();
+    const m = new Date().getMonth();
 
     let season = data4.theme;
 
@@ -3285,34 +3114,24 @@ function theme4() {
         } else {
 
             season = 'autumn';
-
         }
-
     }
 
     const labels = {
 
-        default:
-            '💚 Original puppy vibes',
+        default: '💚 Original puppy vibes',
 
-        winter:
-            '❄️ Winter paws',
+        winter: '❄️ Winter paws',
 
-        spring:
-            '🌸 Spring paws',
+        spring: '🌸 Spring paws',
 
-        summer:
-            '☀️ Summer paws',
+        summer: '☀️ Summer paws',
 
-        autumn:
-            '🍂 Autumn paws',
+        autumn: '🍂 Autumn paws',
 
-        christmas:
-            '🎄 Christmas paws · Happy Howlidays!',
+        christmas: '🎄 Christmas paws · Happy Howlidays!',
 
-        pride:
-            '🌈 Pride paws · Love is love!'
-
+        pride: '🌈 Pride paws · Love is love!'
     };
 
     if (!Object.hasOwn(labels, season)) {
@@ -3320,18 +3139,13 @@ function theme4() {
         season = 'default';
 
         data4.theme = 'default';
-
     }
 
     document.body.dataset.season = season;
 
-    $('seasonLabel').textContent =
-        labels[season];
+    $('seasonLabel').textContent = labels[season];
 
-    $('themeChoice').value =
-        data4.theme;
-
-    /* CHRISTMAS */
+    $('themeChoice').value = data4.theme;
 
     if (season === 'christmas') {
 
@@ -3340,10 +3154,7 @@ function theme4() {
     } else {
 
         removeSnow();
-
     }
-
-    /* PRIDE BANNER TEXT */
 
     if (season === 'pride') {
 
@@ -3365,9 +3176,7 @@ function theme4() {
 
         $('bannerSubtitle').textContent =
             'Good vibes. Green heart. A little chaos.';
-
     }
-
 }
 
 /* ========================================
@@ -3376,20 +3185,17 @@ function theme4() {
 
 function renderStats() {
 
-    $('boops').textContent =
-        data4.boops + ' boops!';
+    $('boops').textContent = data4.boops + ' boops!';
 
-    $('patCount').textContent =
-        data4.pats + ' headpats';
+    $('patCount').textContent = data4.pats + ' headpats';
 
-    $('hugCount').textContent =
-        data4.rainbowHugs;
+    $('hugCount').textContent = data4.rainbowHugs;
 
-    let stats = $('stats');
+    const stats = $('stats');
 
     stats.replaceChildren();
 
-    for (let [label, val] of [
+    for (const [label, val] of [
 
         ['Page opens', data4.visits],
 
@@ -3409,20 +3215,15 @@ function renderStats() {
 
     ]) {
 
-        let c = node('div', '', 'card');
+        const c = node('div', '', 'card');
 
         c.append(
-
             node('strong', val),
-
             node('span', label)
-
         );
 
         stats.append(c);
-
     }
-
 }
 
 /* ========================================
@@ -3431,15 +3232,15 @@ function renderStats() {
 
 function renderEvents() {
 
-    let events = $('eventList');
+    const events = $('eventList');
 
-    let ea = $('eventAdmin');
+    const ea = $('eventAdmin');
 
     events.replaceChildren();
 
     ea.replaceChildren();
 
-    let sorted = [...data4.events].sort(
+    const sorted = [...data4.events].sort(
 
         (a, b) => a.date.localeCompare(b.date)
 
@@ -3455,12 +3256,11 @@ function renderEvents() {
             )
 
         );
-
     }
 
-    for (let e of sorted) {
+    for (const e of sorted) {
 
-        let c = node('div', '', 'entry');
+        const c = node('div', '', 'entry');
 
         c.append(
 
@@ -3474,14 +3274,10 @@ function renderEvents() {
 
         events.append(c);
 
-        let a = node(
-
+        const a = node(
             'div',
-
             e.date + ' · ' + e.name,
-
             'entry'
-
         );
 
         a.append(
@@ -3489,24 +3285,17 @@ function renderEvents() {
             action('Delete', () => {
 
                 data4.events =
-                    data4.events.filter(
-
-                        x => x.id !== e.id
-
-                    );
+                    data4.events.filter(x => x.id !== e.id);
 
                 persist4();
 
                 renderEvents();
-
             })
 
         );
 
         ea.append(a);
-
     }
-
 }
 
 /* ========================================
@@ -3515,26 +3304,18 @@ function renderEvents() {
 
 function renderGuestbook() {
 
-    let g = $('guestList');
+    const g = $('guestList');
 
-    let ga = $('guestAdmin');
+    const ga = $('guestAdmin');
 
     g.replaceChildren();
 
     ga.replaceChildren();
 
-    g.append(
+    g.append(node('h3', '💚 Lovely pawprints'));
 
-        node('h3', '💚 Lovely pawprints')
-
-    );
-
-    let approved =
-        data4.messages.filter(
-
-            x => x.approved
-
-        );
+    const approved =
+        data4.messages.filter(x => x.approved);
 
     if (!approved.length) {
 
@@ -3546,12 +3327,11 @@ function renderGuestbook() {
             )
 
         );
-
     }
 
-    for (let e of approved) {
+    for (const e of approved) {
 
-        let c = node('div', '', 'entry');
+        const c = node('div', '', 'entry');
 
         c.append(
 
@@ -3563,48 +3343,29 @@ function renderGuestbook() {
 
         if (e.date) {
 
-            c.append(
-
-                node(
-                    'span',
-                    e.date,
-                    'muted'
-                )
-
-            );
-
+            c.append(node('span', e.date, 'muted'));
         }
 
         g.append(c);
-
     }
 
-    for (let e of data4.messages) {
+    for (const e of data4.messages) {
 
-        let c = node('div', '', 'entry');
+        const c = node('div', '', 'entry');
 
         c.append(
 
             node(
-
                 'strong',
-
                 e.name +
-                (
-                    e.approved
-                    ? ' · Approved'
-                    : ' · Pending'
-                )
-
+                    (e.approved ? ' · Approved' : ' · Pending')
             ),
 
             node('p', e.message),
 
             action(
 
-                e.approved
-                    ? 'Hide'
-                    : 'Approve',
+                e.approved ? 'Hide' : 'Approve',
 
                 () => {
 
@@ -3613,44 +3374,30 @@ function renderGuestbook() {
                     persist4();
 
                     renderGuestbook();
-
                 }
-
             ),
 
             action('Delete', () => {
 
                 data4.messages =
-                    data4.messages.filter(
-
-                        x => x.id !== e.id
-
-                    );
+                    data4.messages.filter(x => x.id !== e.id);
 
                 persist4();
 
                 renderGuestbook();
 
                 renderStats();
-
             })
 
         );
 
         ga.append(c);
-
     }
 
     if (!data4.messages.length) {
 
-        ga.append(
-
-            node('p', 'No messages yet.')
-
-        );
-
+        ga.append(node('p', 'No messages yet.'));
     }
-
 }
 
 /* ========================================
@@ -3660,9 +3407,7 @@ function renderGuestbook() {
 function uid() {
 
     return Date.now().toString(36) +
-
         Math.random().toString(36).slice(2);
-
 }
 
 /* ========================================
@@ -3673,11 +3418,9 @@ $('guestForm').onsubmit = e => {
 
     e.preventDefault();
 
-    let name =
-        $('guestName').value.trim();
+    const name = $('guestName').value.trim();
 
-    let message =
-        $('guestMessage').value.trim();
+    const message = $('guestMessage').value.trim();
 
     if (!name || !message) return;
 
@@ -3700,13 +3443,11 @@ $('guestForm').onsubmit = e => {
     e.target.reset();
 
     $('guestFeedback').textContent =
-
         'Woof! Thank you for your pawprint! 💚 Your local message is awaiting approval.';
 
     renderGuestbook();
 
     renderStats();
-
 };
 
 /* ========================================
@@ -3717,8 +3458,7 @@ $('eventForm').onsubmit = e => {
 
     e.preventDefault();
 
-    let name =
-        $('eventName').value.trim();
+    const name = $('eventName').value.trim();
 
     if (!name) return;
 
@@ -3730,8 +3470,7 @@ $('eventForm').onsubmit = e => {
 
         date: $('eventDate').value,
 
-        location:
-            $('eventLocation').value.trim()
+        location: $('eventLocation').value.trim()
 
     });
 
@@ -3740,7 +3479,6 @@ $('eventForm').onsubmit = e => {
     e.target.reset();
 
     renderEvents();
-
 };
 
 /* ========================================
@@ -3749,13 +3487,11 @@ $('eventForm').onsubmit = e => {
 
 $('themeSave').onclick = () => {
 
-    data4.theme =
-        $('themeChoice').value;
+    data4.theme = $('themeChoice').value;
 
     persist4();
 
     theme4();
-
 };
 
 /* ========================================
@@ -3774,7 +3510,6 @@ $('boop').onclick = e => {
         data4.boops + ' boops! Woof!';
 
     paw(e);
-
 };
 
 /* ========================================
@@ -3790,7 +3525,6 @@ $('pat').onclick = e => {
     renderStats();
 
     paw(e);
-
 };
 
 /* ========================================
@@ -3806,33 +3540,31 @@ $('rainbowHug').onclick = () => {
     renderStats();
 
     $('hugFeedback').textContent =
-
         'Woof! Thanks for spreading the love! 💚';
 
     rainbowBurst($('rainbowHug'));
-
 };
 
 /* ========================================
    TRACK SOCIAL CLICKS
 ======================================== */
 
-$('socialButtons').addEventListener(
-    'click',
-    e => {
+$('socialButtons').addEventListener('click', e => {
 
-        if (e.target.closest('a')) {
+    /*
+       X clicks are counted only after
+       confirming the 18+ warning.
+    */
 
-            data4.social++;
+    if (e.target.closest('a')) {
 
-            persist4();
+        data4.social++;
 
-            renderStats();
+        persist4();
 
-        }
-
+        renderStats();
     }
-);
+});
 
 /* ========================================
    ANIMATED PAW TRAIL
@@ -3843,69 +3575,44 @@ let lastTrail = 0;
 let prideColorIndex = 0;
 
 const pawSVG = `
-    <svg
-        viewBox="0 0 50 50"
-        aria-hidden="true"
-    >
+    <svg viewBox="0 0 50 50" aria-hidden="true">
+
+        <ellipse cx="25" cy="34" rx="13" ry="10"/>
+
         <ellipse
-            cx="25"
-            cy="34"
-            rx="13"
-            ry="10"
-        />
-        <ellipse
-            cx="9"
-            cy="20"
-            rx="5"
-            ry="8"
+            cx="9" cy="20" rx="5" ry="8"
             transform="rotate(-20 9 20)"
         />
+
+        <ellipse cx="19" cy="10" rx="5" ry="8"/>
+
+        <ellipse cx="31" cy="10" rx="5" ry="8"/>
+
         <ellipse
-            cx="19"
-            cy="10"
-            rx="5"
-            ry="8"
-        />
-        <ellipse
-            cx="31"
-            cy="10"
-            rx="5"
-            ry="8"
-        />
-        <ellipse
-            cx="41"
-            cy="20"
-            rx="5"
-            ry="8"
+            cx="41" cy="20" rx="5" ry="8"
             transform="rotate(20 41 20)"
         />
+
     </svg>
 `;
 
 function trail(e) {
 
     if (
-
-        matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches ||
-
-        Date.now() - lastTrail < 180
-
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Date.now() - lastTrail < 180 ||
+        $('ageWarning').open ||
+        $('panel').open ||
+        $('lightbox').open
     ) return;
 
     lastTrail = Date.now();
 
-    let season =
-        document.body.dataset.season;
+    const season = document.body.dataset.season;
 
-    let p =
-        node('span', '', 'trail');
+    const p = node('span', '', 'trail');
 
-    p.setAttribute(
-        'aria-hidden',
-        'true'
-    );
+    p.setAttribute('aria-hidden', 'true');
 
     if (season === 'christmas') {
 
@@ -3915,61 +3622,39 @@ function trail(e) {
 
         p.innerHTML = pawSVG;
 
-        p.style.color =
-            prideColors[
-                prideColorIndex %
-                prideColors.length
-            ];
+        p.style.color = prideColors[
+            prideColorIndex % prideColors.length
+        ];
 
         prideColorIndex++;
 
     } else {
 
         p.textContent = '🐾';
-
     }
 
-    p.style.left =
-        e.clientX + 'px';
+    p.style.left = e.clientX + 'px';
 
-    p.style.top =
-        e.clientY + 'px';
+    p.style.top = e.clientY + 'px';
 
     document.body.append(p);
 
-    setTimeout(
-        () => p.remove(),
-        1450
-    );
-
+    setTimeout(() => p.remove(), 1450);
 }
 
-document.addEventListener(
+document.addEventListener('pointermove', e => {
 
-    'pointermove',
+    if (e.pointerType === 'mouse') {
 
-    e => {
+        trail(e);
+    }
 
-        if (e.pointerType === 'mouse') {
-
-            trail(e);
-
-        }
-
-    },
-
-    {passive: true}
-
-);
+}, {passive: true});
 
 document.addEventListener(
-
     'pointerdown',
-
     trail,
-
     {passive: true}
-
 );
 
 /* ========================================
