@@ -1,418 +1,601 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pup Jack NL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071e19">
+<title>Pup Jack NL 🐾</title>
 
 <style>
-*{box-sizing:border-box}
 
-body{
-    margin:0;
-    background:#071e19;
-    color:#e5fff2;
-    font:16px system-ui;
-    line-height:1.6;
+:root {
+    --accent: #a2efbd;
+    --glow: #2ba87c;
+    --background: #071e19;
+    --card: #10382d;
+    --border: #245846;
 }
 
-header{
-    position:sticky;
-    top:0;
-    z-index:2;
-    background:#092820ed;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 5%;
-    flex-wrap:wrap;
-    gap:12px;
+* {
+    box-sizing: border-box;
 }
 
-nav{display:flex;gap:15px;flex-wrap:wrap}
-a{color:#a5efc8;text-decoration:none}
-a:hover{text-decoration:underline}
-main{max-width:1000px;margin:auto;padding:20px}
-
-.banner{
-    height:290px;
-    border-radius:26px;
-    background:radial-gradient(ellipse at 70% 20%,#2ba87c,transparent 55%),linear-gradient(125deg,#103c32,#0a7058);
-    display:grid;
-    place-content:center;
-    text-align:center;
-    overflow:hidden;
-    position:relative;
+html {
+    scroll-behavior: smooth;
 }
 
-.banner:before{
-    content:'🐾';
-    position:absolute;
-    font-size:240px;
-    opacity:.09;
-    right:5%;
-    top:-50px;
-    transform:rotate(-25deg);
-}
-
-.banner h1{
-    font-size:clamp(34px,7vw,72px);
-    margin:0;
-    letter-spacing:-3px;
-}
-
-.profile{
-    width:120px;
-    height:120px;
-    border:6px solid #071e19;
-    border-radius:50%;
-    background:#206b51;
-    display:grid;
-    place-items:center;
-    font-size:60px;
-    margin:-60px auto 0;
-    position:relative;
-    object-fit:cover;
-}
-
-.intro{text-align:center}
-
-.tag{
-    color:#8ce9b5;
-    font-size:12px;
-    letter-spacing:3px;
-    text-transform:uppercase;
-}
-
-section{scroll-margin-top:100px;margin:55px 0}
-h2{font-size:30px;margin-bottom:12px}
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:16px;
-}
-
-.card{
-    background:#10382d;
-    border:1px solid #245846;
-    border-radius:20px;
-    padding:24px;
-}
-
-button{
-    font:inherit;
-    border:0;
-    border-radius:12px;
-    padding:12px 20px;
-    background:#a2efbd;
-    color:#09291d;
-    cursor:pointer;
-    font-weight:700;
-}
-
-button:hover{transform:translateY(-2px)}
-
-.photo{
-    height:190px;
-    background:linear-gradient(145deg,#17523f,#0a2922);
-    display:grid;
-    place-items:center;
-    border-radius:15px;
-    color:#a0cdb7;
-    object-fit:cover;
-    width:100%;
-}
-
-.sock{font-size:34px;background:#164a39;color:white}
-
-footer{
-    text-align:center;
-    padding:30px;
-    color:#8ab7a2;
-}
-
-footer button{
-    background:transparent;
-    color:#8ab7a2;
-    font-size:13px;
-}
-
-dialog{
-    background:#10382d;
-    color:white;
-    border:1px solid #5b9c7d;
-    border-radius:20px;
-    max-width:90%;
-    width:450px;
-    padding:25px;
-}
-
-dialog::backdrop{background:#000b}
-
-input,textarea{
-    width:100%;
-    padding:12px;
-    background:#071e19;
-    color:white;
-    border:1px solid #5b9c7d;
-    border-radius:8px;
-    font:inherit;
-    margin:8px 0;
-}
-
-.paw{
-    position:fixed;
-    pointer-events:none;
-    animation:float 1s forwards;
-    z-index:5;
-}
-
-@keyframes float{
-    to{
-        transform:translateY(-90px) rotate(25deg);
-        opacity:0;
-    }
-}
-
-@media(prefers-reduced-motion:reduce){
-    *{
-        animation:none!important;
-        scroll-behavior:auto!important;
-    }
-}
-
-html{scroll-behavior:smooth}
-
-/* Pawprint background */
-
-body{
-    background-color:#071e19;
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: #e5fff2;
+    font: 16px system-ui, sans-serif;
+    line-height: 1.6;
+    transition: background-color .5s;
     background-image:
-        radial-gradient(ellipse at 50% 0%,#124c3a88,transparent 65%),
+        radial-gradient(ellipse at 50% 0%, #124c3a88, transparent 65%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%2375d9a1' fill-opacity='.085' transform='translate(35 35) rotate(-25)'%3E%3Cellipse cx='0' cy='12' rx='13' ry='10'/%3E%3Cellipse cx='-15' cy='-2' rx='5' ry='8'/%3E%3Cellipse cx='-5' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='7' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='17' cy='-2' rx='5' ry='8'/%3E%3C/g%3E%3Cg fill='%2375d9a1' fill-opacity='.06' transform='translate(125 125) rotate(25)'%3E%3Cellipse cx='0' cy='12' rx='13' ry='10'/%3E%3Cellipse cx='-15' cy='-2' rx='5' ry='8'/%3E%3Cellipse cx='-5' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='7' cy='-12' rx='5' ry='8'/%3E%3Cellipse cx='17' cy='-2' rx='5' ry='8'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment:fixed;
+    background-attachment: fixed;
 }
 
-/* Social media buttons */
+/* SEASONAL THEMES */
 
-.social-buttons{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:18px;
-    margin:24px 0 30px;
+body[data-season="spring"] {
+    --accent: #f5c5df;
+    --glow: #b67b9d;
 }
 
-.social-button{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:7px;
-    font-size:12px;
-    font-weight:600;
-    position:relative;
+body[data-season="summer"] {
+    --accent: #f8df92;
+    --glow: #b9a64a;
 }
 
-.social-icon{
-    width:66px;
-    height:66px;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    overflow:hidden;
-    border:2px solid #a2efbd66;
-    background:#164a39;
-    box-shadow:0 6px 20px #0005;
-    transition:transform .2s;
+body[data-season="autumn"] {
+    --accent: #ffc58c;
+    --glow: #a76c42;
 }
 
-.social-button:hover .social-icon{
-    transform:translateY(-4px);
+body[data-season="winter"] {
+    --accent: #c0e8ff;
+    --glow: #538da9;
 }
 
-.social-icon svg{
-    width:30px;
-    height:30px;
-    fill:white;
+body[data-season="christmas"] {
+    --accent: #ffda91;
+    --glow: #b52e42;
+    --background: #081e17;
+    --card: #12392b;
+    --border: #a43a45;
 }
 
-.social-icon img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
+body[data-season="christmas"] .card {
+    box-shadow: 0 0 20px #c3324220;
 }
 
-.age{
-    position:absolute;
-    left:calc(50% + 18px);
-    top:47px;
-    font-size:24px;
-    line-height:1;
-    z-index:2;
-    pointer-events:none;
+body[data-season="christmas"] .profile {
+    border-color: #b52e42;
+    box-shadow: 0 0 25px #ffda9155;
 }
 
-.social-button:focus-visible{
-    outline:2px solid #a2efbd;
-    outline-offset:5px;
+body[data-season="christmas"] button {
+    background: #b52e42;
+    color: white;
 }
 
-.social-button:hover{text-decoration:none}
-
-/* Seasonal themes */
-
-:root{
-    --accent:#a2efbd;
-    --glow:#2ba87c;
+body[data-season="christmas"] .banner {
+    border: 2px solid #ffda9188;
 }
 
-body[data-season=spring]{
-    --accent:#f5c5df;
-    --glow:#b67b9d;
+body[data-season="christmas"] .social-icon {
+    border-color: #ffda91;
 }
 
-body[data-season=summer]{
-    --accent:#f8df92;
-    --glow:#b9a64a;
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #092820ed;
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-body[data-season=autumn]{
-    --accent:#ffc58c;
-    --glow:#a76c42;
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-body[data-season=winter]{
-    --accent:#c0e8ff;
-    --glow:#538da9;
+a {
+    color: var(--accent);
+    text-decoration: none;
 }
 
-button{background:var(--accent)}
-.tag,a{color:var(--accent)}
-
-.banner{
-    background:radial-gradient(ellipse at 70% 20%,var(--glow),transparent 65%),linear-gradient(125deg,#103c32,#0a7058);
+a:hover {
+    text-decoration: underline;
 }
 
-.banner,.intro{
-    animation:arrive .65s ease both;
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
 }
 
-.intro{animation-delay:.15s}
+/* BANNER */
 
-@keyframes arrive{
-    from{
-        opacity:0;
-        transform:translateY(14px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-/* Animated pawprints */
-
-.trail{
-    position:fixed;
-    pointer-events:none;
-    z-index:4;
-    font-size:20px;
-    animation:trail 1.4s forwards;
-    color:var(--accent);
-}
-
-@keyframes trail{
-    from{
-        opacity:.7;
-        transform:rotate(-20deg) scale(.8);
-    }
-    to{
-        opacity:0;
-        transform:translateY(-25px) rotate(15deg) scale(1.2);
-    }
-}
-
-.entry{
-    border-bottom:1px solid #ffffff20;
-    padding:12px 0;
-    overflow-wrap:anywhere;
-}
-
-.entry:last-child{border:0}
-.muted{color:#a5c9b8;font-size:13px}
-
-.stats strong{
-    font-size:28px;
-    display:block;
-    color:var(--accent);
-}
-
-select{
-    background:#071e19;
-    color:white;
-    padding:10px;
-    border:1px solid #5b9c7d;
-    border-radius:8px;
-    font:inherit;
-    width:100%;
-}
-
-#panel{
-    width:760px;
-    max-height:85vh;
-    overflow:auto;
-}
-
-#panel h3{
-    border-top:1px solid #ffffff25;
-    padding-top:16px;
-}
-
-button.small{
-    font-size:12px;
-    padding:7px 12px;
-    margin:4px;
-}
-
-#seasonLabel{margin:8px 0}
-
-.event-date{
-    color:var(--accent);
-    font-weight:bold;
-}
-
-/* Mobile layout */
-
-@media(max-width:600px){
-    header{position:relative}
-    nav{gap:10px;font-size:13px}
-    main{padding:14px}
-    .banner{height:230px}
-    .social-buttons{gap:12px}
-    .social-icon{width:56px;height:56px}
-    .age{top:39px;left:calc(50% + 13px)}
-    section{margin:36px 0}
-}
-
-@media(prefers-reduced-motion:reduce){
-    .trail{display:none}
-}
-
-/* Personal banner and profile picture */
-
-.banner{
+.banner {
+    height: 290px;
+    border-radius: 26px;
+    background-color: #103c32;
     background-image:
-        linear-gradient(#071e1933,#071e1955),
+        linear-gradient(#071e1944, #071e1977),
         url("banner.png");
-    background-size:cover;
-    background-position:center;
+    background-size: cover;
+    background-position: center;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
 }
 
-.profile{
-    object-fit:cover;
-    object-position:center;
+.banner h1 {
+    font-size: clamp(34px, 7vw, 72px);
+    margin: 0;
+    letter-spacing: -3px;
+    text-shadow: 0 3px 20px #0009;
+}
+
+.banner span {
+    text-shadow: 0 2px 8px #000;
+}
+
+/* PROFILE PICTURE */
+
+.profile {
+    width: 130px;
+    height: 130px;
+    border: 6px solid var(--background);
+    border-radius: 50%;
+    background: #206b51;
+    display: block;
+    margin: -65px auto 0;
+    position: relative;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: 0 5px 25px #0005;
+}
+
+.intro {
+    text-align: center;
+}
+
+.tag {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+section {
+    scroll-margin-top: 100px;
+    margin: 55px 0;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    transition: border-color .3s, background .3s;
+}
+
+#aboutText {
+    white-space: pre-line;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* BUTTONS */
+
+button {
+    font: inherit;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 20px;
+    background: var(--accent);
+    color: #09291d;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #0003;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+button.small {
+    font-size: 12px;
+    padding: 7px 12px;
+    margin: 4px;
+}
+
+/* GALLERY */
+
+.photo {
+    height: 190px;
+    background: linear-gradient(145deg, #17523f, #0a2922);
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #a0cdb7;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* SOCIAL MEDIA */
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 24px 0 30px;
+}
+
+.social-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+}
+
+.social-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 2px solid #a2efbd66;
+    background: #164a39;
+    box-shadow: 0 6px 20px #0005;
+    transition: transform .2s;
+}
+
+.social-button:hover .social-icon {
+    transform: translateY(-4px) scale(1.05);
+}
+
+.social-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.age {
+    position: absolute;
+    left: calc(50% + 18px);
+    top: 47px;
+    font-size: 24px;
+    line-height: 1;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.social-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+.social-button:hover {
+    text-decoration: none;
+}
+
+/* CHRISTMAS GREETING */
+
+.christmas-message {
+    display: none;
+    text-align: center;
+    background: linear-gradient(135deg, #9d2538, #15583b);
+    border: 1px solid #ffda91;
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #fff3d4;
+    font-weight: bold;
+}
+
+body[data-season="christmas"] .christmas-message {
+    display: block;
+}
+
+#snowContainer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 30;
+}
+
+.snowflake {
+    position: absolute;
+    top: -40px;
+    color: white;
+    opacity: .8;
+    animation: snowfall linear infinite;
+    user-select: none;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(calc(100vh + 80px))
+                   rotate(360deg);
+    }
+}
+
+/* OPENING ANIMATIONS */
+
+.banner, .intro {
+    animation: arrive .65s ease both;
+}
+
+.intro {
+    animation-delay: .15s;
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PAWPRINT ANIMATIONS */
+
+.paw {
+    position: fixed;
+    pointer-events: none;
+    animation: float 1s forwards;
+    z-index: 40;
+    font-size: 25px;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-90px) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+.trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 25;
+    font-size: 20px;
+    animation: trail 1.4s forwards;
+    color: var(--accent);
+}
+
+@keyframes trail {
+    from {
+        opacity: .7;
+        transform: rotate(-20deg) scale(.8);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-25px)
+                   rotate(15deg)
+                   scale(1.2);
+    }
+}
+
+/* GUESTBOOK AND EVENTS */
+
+.entry {
+    border-bottom: 1px solid #ffffff20;
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.entry:last-child {
+    border: 0;
+}
+
+.muted {
+    color: #a5c9b8;
+    font-size: 13px;
+}
+
+.event-date {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.stats strong {
+    font-size: 28px;
+    display: block;
+    color: var(--accent);
+}
+
+#seasonLabel {
+    margin: 8px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8ab7a2;
+}
+
+footer button {
+    background: transparent;
+    color: #8ab7a2;
+    font-size: 13px;
+}
+
+/* ADMIN PANEL */
+
+dialog {
+    background: var(--card);
+    color: white;
+    border: 1px solid #5b9c7d;
+    border-radius: 20px;
+    max-width: 90%;
+    width: 450px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(5px);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    background: #071e19;
+    color: white;
+    border: 1px solid #5b9c7d;
+    border-radius: 8px;
+    font: inherit;
+    margin: 8px 0;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#editAbout {
+    min-height: 300px;
+}
+
+select {
+    background: #071e19;
+    color: white;
+    padding: 10px;
+    border: 1px solid #5b9c7d;
+    border-radius: 8px;
+    font: inherit;
+    width: 100%;
+}
+
+#panel {
+    width: 760px;
+    max-height: 85vh;
+    overflow: auto;
+}
+
+#panel h3 {
+    border-top: 1px solid #ffffff25;
+    padding-top: 16px;
+}
+
+/* MOBILE LAYOUT */
+
+@media(max-width: 600px) {
+
+    header {
+        position: relative;
+    }
+
+    nav {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 14px;
+    }
+
+    .banner {
+        height: 230px;
+    }
+
+    .social-buttons {
+        gap: 12px;
+    }
+
+    .social-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .age {
+        top: 39px;
+        left: calc(50% + 13px);
+    }
+
+    section {
+        margin: 36px 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .profile {
+        width: 110px;
+        height: 110px;
+        margin-top: -55px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .trail, .snowflake {
+        display: none;
+    }
 }
 
 </style>
@@ -420,8 +603,14 @@ button.small{
 
 <body>
 
+<div id="snowContainer" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+
 <header>
+
     <strong>🐾 PUP JACK NL</strong>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -431,38 +620,66 @@ button.small{
         <a href="#guestbook">Guestbook</a>
         <a href="#socialButtons">Socials</a>
     </nav>
+
 </header>
 
 <main>
+
+<!-- CHRISTMAS GREETING -->
+
+<div class="christmas-message">
+    🎄 Merry Christmas & Happy Howlidays! 🐾
+    <br>
+    Sending you lots of festive puppy love!
+</div>
 
 <!-- HOME -->
 
 <section id="home" style="margin-top:0">
 
     <div class="banner" id="banner">
-        <span class="tag">Welcome to my little corner</span>
+
+        <span class="tag">
+            Welcome to my little corner
+        </span>
+
         <h1>Life with paws.</h1>
-        <span>Good vibes. Green heart. A little chaos.</span>
+
+        <span>
+            Good vibes. Green heart. A little chaos.
+        </span>
+
     </div>
 
-    <img class="profile"
-         id="profile"
-         src="profile.png"
-         alt="Pup Jack">
+    <img
+        class="profile"
+        id="profile"
+        src="profile.png"
+        alt="Pup Jack"
+    >
 
     <div class="intro">
+
         <h2>Pup Jack NL 💚</h2>
 
-        <p id="bio">
-            Dutch pup from Utrecht 🇳🇱 · Gay & happily taken 🏳️‍🌈🔒
-        </p>
+        <p id="bio">Dutch pup from Utrecht 🇳🇱 · Gay & happily taken 🏳️‍🌈🔒</p>
 
         <p id="seasonLabel" class="muted"></p>
 
-        <div id="socialButtons" class="social-buttons"></div>
+        <div
+            id="socialButtons"
+            class="social-buttons">
+        </div>
 
-        <button id="boop">Boop my snoot!</button>
-        <span id="boops" aria-live="polite"></span>
+        <button id="boop">
+            Boop my snoot!
+        </button>
+
+        <span
+            id="boops"
+            aria-live="polite">
+        </span>
+
     </div>
 
 </section>
@@ -470,81 +687,159 @@ button.small{
 <!-- ABOUT ME -->
 
 <section id="about">
-    <span class="tag">Behind the paws</span>
+
+    <span class="tag">
+        Behind the paws
+    </span>
+
     <h2>About me</h2>
 
     <div class="card">
-        <p id="aboutText">Hey! I'm Jack, a Dutch pup from Utrecht with a green heart. I love socks, cuddles and good vibes. DMs are open — don't be shy, say hi!</p>
+
+        <p id="aboutText">Hey there! Welcome to my little corner of the internet! 🐾
+
+My name is Jack, and I'm a silly, playful puppy from Utrecht, the Netherlands. I've been a pup since December 2025, and I'm really enjoying this little adventure!
+
+Some things I absolutely love are pups, furries, socks, neoprene, cuddles and, of course, lots of headpats! I'm all about having fun, being myself and spreading positive puppy vibes. 💚
+
+I'm happily in a relationship with a really lovely puppy who means a lot to me. ❤️🔒
+
+I love meeting new people, making friends and getting to know others in the community. Whether you're a pup, a furry or just a curious visitor, you're more than welcome here!
+
+This website is my own little den, where I share pictures, memories, adventures and a little bit of my puppy chaos.
+
+If you have any questions, want to get to know me or just want to say hi, don't hesitate to send me a message. My DMs are always open!
+
+Thanks for stopping by, and don't forget to leave a little pawprint! 🐾
+
+Lots of puppy love,
+Jack 🐶💚</p>
+
     </div>
+
 </section>
 
 <!-- GALLERY -->
 
 <section id="gallery">
-    <span class="tag">Little moments</span>
+
+    <span class="tag">
+        Little moments
+    </span>
+
     <h2>Gallery</h2>
 
     <div class="cards" id="photos">
-        <div class="photo">🐾 Photos coming soon</div>
-        <div class="photo">💚 More memories soon</div>
-        <div class="photo">📸 Watch this space</div>
+
+        <div class="photo">
+            🐾 Photos coming soon
+        </div>
+
+        <div class="photo">
+            💚 More memories soon
+        </div>
+
+        <div class="photo">
+            📸 Watch this space
+        </div>
+
     </div>
+
 </section>
 
 <!-- PUP ZONE -->
 
 <section id="zone">
-    <span class="tag">A little chaos</span>
+
+    <span class="tag">
+        A little chaos
+    </span>
+
     <h2>Pup Zone</h2>
 
     <div class="cards">
+
         <div class="card">
-            <h3>Headpat station</h3>
+
+            <h3>🐶 Headpat station</h3>
+
             <p id="patCount">0 headpats</p>
-            <button id="pat">Give a headpat</button>
+
+            <button id="pat">
+                Give a headpat
+            </button>
+
         </div>
+
     </div>
+
 </section>
 
 <!-- EVENTS -->
 
 <section id="events">
-    <span class="tag">See you around</span>
+
+    <span class="tag">
+        See you around
+    </span>
+
     <h2>Events</h2>
+
     <div class="card" id="eventList"></div>
+
 </section>
 
 <!-- GUESTBOOK -->
 
 <section id="guestbook">
-    <span class="tag">Leave a little love</span>
+
+    <span class="tag">
+        Leave a little love
+    </span>
+
     <h2>Puppy Guestbook</h2>
 
     <div class="cards">
+
         <div class="card">
 
             <form id="guestForm">
 
                 <label>
+
                     Your nickname
-                    <input id="guestName"
-                           maxlength="40"
-                           required>
+
+                    <input
+                        id="guestName"
+                        maxlength="40"
+                        required
+                    >
+
                 </label>
 
                 <label>
+
                     Your message
-                    <textarea id="guestMessage"
-                              maxlength="500"
-                              required></textarea>
+
+                    <textarea
+                        id="guestMessage"
+                        maxlength="500"
+                        required>
+                    </textarea>
+
                 </label>
 
-                <button>Leave a pawprint 🐾</button>
+                <button>
+                    Leave a pawprint 🐾
+                </button>
 
-                <p class="muted"
-                   id="guestFeedback"
-                   aria-live="polite">
+                <p
+                    class="muted"
+                    id="guestFeedback"
+                    aria-live="polite">
+
                     Local preview: messages are stored on this device only.
+
                 </p>
 
             </form>
@@ -552,7 +847,9 @@ button.small{
         </div>
 
         <div class="card" id="guestList"></div>
+
     </div>
+
 </section>
 
 <div id="links" hidden></div>
@@ -562,16 +859,28 @@ button.small{
 <!-- FOOTER -->
 
 <footer>
+
     Made with paws & love · Pup Jack NL 💚
+
     <br>
-    <button id="admin">⚙ Admin demo</button>
+
+    <span class="muted">
+        Website version 4.2
+    </span>
+
+    <br>
+
+    <button id="admin">
+        ⚙ Admin demo
+    </button>
+
 </footer>
 
 <!-- ADMIN PANEL -->
 
 <dialog id="panel">
 
-    <h2>Admin preview</h2>
+    <h2>🐾 Admin preview</h2>
 
     <p>
         This is a local demo, not a secure login.
@@ -579,112 +888,216 @@ button.small{
     </p>
 
     <form id="login">
+
         <label>
+
             Demo password
-            <input type="password" id="pw" required>
+
+            <input
+                type="password"
+                id="pw"
+                required
+            >
+
         </label>
 
-        <button>Open demo</button>
+        <button>
+            Open demo
+        </button>
+
         <p id="error" role="alert"></p>
+
     </form>
 
     <div id="editor" hidden>
 
+        <h3>Website content</h3>
+
         <label>
+
             Bio
+
             <textarea id="editBio"></textarea>
+
         </label>
 
         <label>
-            About
+
+            About me
+
             <textarea id="editAbout"></textarea>
+
         </label>
 
         <label>
-            Profile image URL
-            <input id="editProfile" type="url">
+
+            Profile image URL or filename
+
+            <input
+                id="editProfile"
+                type="text"
+                placeholder="profile.png"
+            >
+
         </label>
 
         <label>
-            Banner image URL
-            <input id="editBanner" type="url">
+
+            Banner image URL or filename
+
+            <input
+                id="editBanner"
+                type="text"
+                placeholder="banner.png"
+            >
+
         </label>
 
         <label>
-            Gallery image URLs (one per line)
+
+            Gallery image URLs or filenames
+            (one per line)
+
             <textarea id="editGallery"></textarea>
+
         </label>
 
         <label>
-            Social links (Name | https://... per line)
+
+            Social links
+            (Name | https://... per line)
+
             <textarea id="editLinks"></textarea>
+
         </label>
 
-        <h3>Local statistics</h3>
+        <h3>📊 Local statistics</h3>
 
         <div class="cards stats" id="stats"></div>
 
         <p class="muted">
-            Counts on this browser only, not unique visitors or site-wide analytics.
+            Counts on this browser only,
+            not unique visitors or site-wide analytics.
         </p>
 
-        <h3>Season theme</h3>
+        <!-- THEME SELECTOR -->
+
+        <h3>🎨 Website theme</h3>
 
         <select id="themeChoice">
-            <option value="auto">Automatic</option>
-            <option value="spring">Spring</option>
-            <option value="summer">Summer</option>
-            <option value="autumn">Autumn</option>
-            <option value="winter">Winter</option>
+
+            <option value="auto">
+                🔄 Automatic
+            </option>
+
+            <option value="default">
+                💚 Original green
+            </option>
+
+            <option value="spring">
+                🌸 Spring
+            </option>
+
+            <option value="summer">
+                ☀️ Summer
+            </option>
+
+            <option value="autumn">
+                🍂 Autumn
+            </option>
+
+            <option value="winter">
+                ❄️ Winter
+            </option>
+
+            <option value="christmas">
+                🎄 Christmas
+            </option>
+
         </select>
 
         <button class="small" id="themeSave">
             Apply theme
         </button>
 
-        <h3>Manage events</h3>
+        <p class="muted">
+            Automatic mode activates Christmas
+            during December.
+        </p>
+
+        <!-- EVENTS MANAGEMENT -->
+
+        <h3>📅 Manage events</h3>
 
         <form id="eventForm">
 
             <label>
+
                 Event name
-                <input id="eventName"
-                       maxlength="100"
-                       required>
+
+                <input
+                    id="eventName"
+                    maxlength="100"
+                    required
+                >
+
             </label>
 
             <label>
+
                 Date
-                <input id="eventDate"
-                       type="date"
-                       required>
+
+                <input
+                    id="eventDate"
+                    type="date"
+                    required
+                >
+
             </label>
 
             <label>
+
                 Location (optional)
-                <input id="eventLocation"
-                       maxlength="100">
+
+                <input
+                    id="eventLocation"
+                    maxlength="100"
+                >
+
             </label>
 
-            <button>Add event</button>
+            <button>
+                Add event
+            </button>
 
         </form>
 
         <div id="eventAdmin"></div>
 
-        <h3>Moderate guestbook</h3>
+        <!-- GUESTBOOK MANAGEMENT -->
+
+        <h3>💬 Moderate guestbook</h3>
 
         <div id="guestAdmin"></div>
 
-        <h3>Website content</h3>
+        <h3>💾 Save website content</h3>
 
-        <button id="save">Save locally</button>
-        <button id="reset">Reset</button>
+        <button id="save">
+            Save locally
+        </button>
+
+        <button id="reset">
+            Reset content
+        </button>
 
     </div>
 
     <p>
-        <button id="close">Close</button>
+
+        <button id="close">
+            Close
+        </button>
+
     </p>
 
 </dialog>
@@ -692,48 +1105,97 @@ button.small{
 <!-- GALLERY LIGHTBOX -->
 
 <dialog id="lightbox">
-    <img id="large"
-         alt="Gallery photo"
-         style="width:100%;border-radius:12px">
+
+    <img
+        id="large"
+        alt="Gallery photo"
+        style="width:100%;border-radius:12px"
+    >
 
     <button onclick="this.parentElement.close()">
         Close
     </button>
+
 </dialog>
 
 <script>
+
+/* GENERAL SETTINGS */
 
 const $ = id => document.getElementById(id);
 
 let state = {};
 
 try {
+
     state = JSON.parse(
         localStorage.getItem('pupjack-demo') || '{}'
     );
+
 } catch {}
 
 const defaults = {
-    bio: $('bio').textContent,
-    about: $('aboutText').textContent,
-    profile: '',
-    banner: '',
+
+    bio: $('bio').textContent.trim(),
+
+    about: $('aboutText').textContent.trim(),
+
+    profile: 'profile.png',
+
+    banner: 'banner.png',
+
     gallery: '',
+
     links:
         'Telegram | https://t.me/pup_jack1\n' +
         'TikTok | https://www.tiktok.com/@pup_jack1\n' +
         'Instagram | https://www.instagram.com/pup_jack1\n' +
         'X (Twitter) | https://x.com/pup_jack1'
+
 };
 
 state = {...defaults, ...state};
 
-if (!state.links.trim()) {
-    state.links = defaults.links;
+/* UPDATE OLD ABOUT ME */
+
+const oldAbout =
+    "Hey! I'm Jack, a Dutch pup from Utrecht with a green heart. I love socks, cuddles and good vibes. DMs are open — don't be shy, say hi!";
+
+if (
+    !state.about ||
+    state.about.trim() === oldAbout
+) {
+
+    state.about = defaults.about;
+
 }
 
+if (!state.links.trim()) {
+
+    state.links = defaults.links;
+
+}
+
+if (!state.profile) {
+
+    state.profile = 'profile.png';
+
+}
+
+if (!state.banner) {
+
+    state.banner = 'banner.png';
+
+}
+
+/* VALIDATE URLS */
+
 function url(v) {
+
+    if (!v || !v.trim()) return null;
+
     try {
+
         let u = new URL(v, location.href);
 
         return ['https:', 'http:'].includes(u.protocol)
@@ -741,39 +1203,73 @@ function url(v) {
             : null;
 
     } catch {
+
         return null;
+
     }
+
 }
 
-/* Apply website settings */
+/* LOCAL IMAGE SUPPORT */
+
+function imageUrl(v) {
+
+    if (!v || !v.trim()) return null;
+
+    try {
+
+        let u = new URL(v.trim(), location.href);
+
+        if (['https:', 'http:'].includes(u.protocol)) {
+
+            return u.href;
+
+        }
+
+        if (
+            location.protocol === 'file:' &&
+            u.protocol === 'file:'
+        ) {
+
+            return u.href;
+
+        }
+
+    } catch {}
+
+    return null;
+
+}
+
+/* APPLY WEBSITE CONTENT */
 
 function apply() {
 
     $('bio').textContent = state.bio;
+
     $('aboutText').textContent = state.about;
 
-    let p = url(state.profile);
+    $('profile').src =
+        imageUrl(state.profile) || 'profile.png';
 
-    if (state.profile && p) {
+    $('profile').onerror = function() {
 
-        let img = document.createElement('img');
+        this.onerror = null;
+        this.src = 'profile.png';
 
-        img.src = p;
-        img.alt = 'Pup Jack';
-        img.className = 'profile';
-        img.id = 'profile';
+    };
 
-        $('profile').replaceWith(img);
-    }
+    let b = imageUrl(state.banner);
 
-    let b = url(state.banner);
+    if (b) {
 
-    if (state.banner && b) {
         $('banner').style.backgroundImage =
-            `linear-gradient(#071e1955,#071e1977),url(${JSON.stringify(b)})`;
+            `linear-gradient(#071e1944,#071e1977),url(${JSON.stringify(b)})`;
+
     }
 
     $('banner').style.backgroundSize = 'cover';
+
     $('banner').style.backgroundPosition = 'center';
 
     if (state.gallery.trim()) {
@@ -784,36 +1280,47 @@ function apply() {
             .filter(Boolean)
             .forEach(v => {
 
-                let u = url(v);
+                let u = imageUrl(v);
 
                 if (!u) return;
 
                 let img = document.createElement('img');
 
                 img.src = u;
+
                 img.alt = 'Gallery photo';
+
                 img.className = 'photo';
+
+                img.loading = 'lazy';
 
                 let btn = document.createElement('button');
 
                 btn.style.padding = '0';
+
                 btn.style.background = 'transparent';
 
                 btn.append(img);
 
                 btn.onclick = () => {
+
                     $('large').src = u;
+
                     $('lightbox').showModal();
+
                 };
 
                 $('photos').append(btn);
+
             });
+
     }
 
     renderSocials();
+
 }
 
-/* Social media icons */
+/* SOCIAL MEDIA ICONS */
 
 function renderSocials() {
 
@@ -830,9 +1337,11 @@ function renderSocials() {
 
         x:
             '<path d="M3 3h5l5 7 6-7h2l-7 9 7 9h-5l-6-8-7 8H1l8-10z M6 5l11 14h1L7 5z"/>'
+
     };
 
     $('socialButtons').replaceChildren();
+
     $('links').replaceChildren();
 
     state.links.split('\n').forEach(line => {
@@ -848,8 +1357,11 @@ function renderSocials() {
         let a = document.createElement('a');
 
         a.className = 'social-button';
+
         a.href = url(v.trim());
+
         a.target = '_blank';
+
         a.rel = 'noopener noreferrer';
 
         let icon = document.createElement('span');
@@ -857,10 +1369,16 @@ function renderSocials() {
         icon.className = 'social-icon';
 
         icon.style.background = ({
+
             telegram: '#229ed9',
+
             tiktok: '#101010',
-            instagram: 'linear-gradient(135deg,#783bc8,#e1306c,#f9a23b)',
+
+            instagram:
+                'linear-gradient(135deg,#783bc8,#e1306c,#f9a23b)',
+
             x: '#101010'
+
         })[key] || '#164a39';
 
         icon.innerHTML =
@@ -871,7 +1389,9 @@ function renderSocials() {
         let img = new Image();
 
         img.onload = () => icon.replaceChildren(img);
+
         img.alt = '';
+
         img.src = 'social-' + key + '.jpg';
 
         a.append(icon);
@@ -887,66 +1407,66 @@ function renderSocials() {
             let age = document.createElement('span');
 
             age.className = 'age';
+
             age.textContent = '🔞';
+
             age.setAttribute('aria-label', '18+');
 
             a.append(age);
+
         }
 
         $('socialButtons').append(a);
+
         $('links').append(a.cloneNode(true));
+
     });
+
 }
 
 apply();
 
-/* Boops and headpats */
-
-let boops = 0;
-let pats = 0;
+/* BOOPS AND HEADPATS */
 
 function paw(e) {
 
     let el = document.createElement('span');
 
     el.className = 'paw';
+
     el.textContent = '💚';
+
     el.style.left = e.clientX + 'px';
+
     el.style.top = e.clientY + 'px';
 
     document.body.append(el);
 
     setTimeout(() => el.remove(), 1100);
+
 }
 
-$('boop').onclick = e => {
-
-    $('boops').textContent =
-        ++boops + ' boops! Woof!';
-
-    paw(e);
-};
-
-$('pat').onclick = e => {
-
-    $('patCount').textContent =
-        ++pats + ' headpats';
-
-    paw(e);
-};
-
-/* Local admin demo */
+/* ADMIN LOGIN */
 
 $('admin').onclick = () => {
 
     $('panel').showModal();
 
     $('pw').value = '';
+
+    $('error').textContent = '';
+
     $('login').hidden = false;
+
     $('editor').hidden = true;
+
 };
 
-$('close').onclick = () => $('panel').close();
+$('close').onclick = () => {
+
+    $('panel').close();
+
+};
 
 $('login').onsubmit = e => {
 
@@ -958,76 +1478,114 @@ $('login').onsubmit = e => {
             'Incorrect demo password';
 
         return;
+
     }
 
     $('error').textContent = '';
+
     $('login').hidden = true;
+
     $('editor').hidden = false;
 
     for (let k of Object.keys(defaults)) {
 
         $('edit' + k[0].toUpperCase() + k.slice(1))
             .value = state[k];
+
     }
+
 };
+
+/* SAVE CONTENT */
 
 $('save').onclick = () => {
 
     for (let k of Object.keys(defaults)) {
 
         state[k] =
-            $('edit' + k[0].toUpperCase() + k.slice(1)).value;
+            $('edit' + k[0].toUpperCase() + k.slice(1))
+            .value;
+
     }
 
-    localStorage.setItem(
-        'pupjack-demo',
-        JSON.stringify(state)
-    );
+    try {
 
-    location.reload();
+        localStorage.setItem(
+            'pupjack-demo',
+            JSON.stringify(state)
+        );
+
+        location.reload();
+
+    } catch {
+
+        alert('Local storage is unavailable.');
+
+    }
+
 };
 
 $('reset').onclick = () => {
 
-    localStorage.removeItem('pupjack-demo');
+    if (confirm('Reset website content to default?')) {
 
-    location.reload();
+        localStorage.removeItem('pupjack-demo');
+
+        location.reload();
+
+    }
+
 };
 
-/* Version 4 features */
+/* LOCAL WEBSITE DATA */
 
 const key4 = 'pupjack-v4';
 
 let data4 = {
+
     visits: 0,
+
     boops: 0,
+
     pats: 0,
+
     social: 0,
+
     theme: 'auto',
+
     events: [],
+
     messages: []
+
 };
 
 try {
+
     Object.assign(
         data4,
         JSON.parse(localStorage.getItem(key4) || '{}')
     );
+
 } catch {}
 
 function persist4() {
 
     try {
+
         localStorage.setItem(
             key4,
             JSON.stringify(data4)
         );
+
     } catch {}
+
 }
 
 data4.visits++;
 
 persist4();
+
+/* ELEMENT HELPERS */
 
 function node(tag, text, cls) {
 
@@ -1038,6 +1596,7 @@ function node(tag, text, cls) {
     if (cls) n.className = cls;
 
     return n;
+
 }
 
 function action(label, fn) {
@@ -1045,83 +1604,210 @@ function action(label, fn) {
     let b = node('button', label, 'small');
 
     b.type = 'button';
+
     b.onclick = fn;
 
     return b;
+
 }
 
-/* Automatic seasonal themes */
+/* CHRISTMAS SNOW EFFECT */
+
+function createSnow() {
+
+    const container = $('snowContainer');
+
+    if (container.children.length) return;
+
+    if (
+        matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) return;
+
+    const snowSymbols = ['❄', '❅', '❆', '•'];
+
+    for (let i = 0; i < 35; i++) {
+
+        let flake = document.createElement('span');
+
+        flake.className = 'snowflake';
+
+        flake.textContent =
+            snowSymbols[
+                Math.floor(Math.random() * snowSymbols.length)
+            ];
+
+        flake.style.left =
+            Math.random() * 100 + '%';
+
+        flake.style.fontSize =
+            8 + Math.random() * 17 + 'px';
+
+        flake.style.animationDuration =
+            5 + Math.random() * 10 + 's';
+
+        flake.style.animationDelay =
+            -Math.random() * 15 + 's';
+
+        flake.style.opacity =
+            .3 + Math.random() * .6;
+
+        container.append(flake);
+
+    }
+
+}
+
+function removeSnow() {
+
+    $('snowContainer').replaceChildren();
+
+}
+
+/* SEASONAL THEME ENGINE */
 
 function theme4() {
 
     let m = new Date().getMonth();
 
-    let season = data4.theme === 'auto'
-        ? (
-            m < 2 || m === 11
-                ? 'winter'
-                : m < 5
-                    ? 'spring'
-                    : m < 8
-                        ? 'summer'
-                        : 'autumn'
-        )
-        : data4.theme;
+    let season = data4.theme;
+
+    if (season === 'auto') {
+
+        if (m === 11) {
+
+            season = 'christmas';
+
+        } else if (m < 2) {
+
+            season = 'winter';
+
+        } else if (m < 5) {
+
+            season = 'spring';
+
+        } else if (m < 8) {
+
+            season = 'summer';
+
+        } else {
+
+            season = 'autumn';
+
+        }
+
+    }
+
+    const labels = {
+
+        default: '💚 Original puppy vibes',
+
+        winter: '❄️ Winter paws',
+
+        spring: '🌸 Spring paws',
+
+        summer: '☀️ Summer paws',
+
+        autumn: '🍂 Autumn paws',
+
+        christmas: '🎄 Christmas paws · Happy Howlidays!'
+
+    };
+
+    if (!labels[season]) {
+
+        season = 'default';
+
+    }
 
     document.body.dataset.season = season;
 
-    $('seasonLabel').textContent = ({
-        winter: '❄️ Winter paws',
-        spring: '🌸 Spring paws',
-        summer: '☀️ Summer paws',
-        autumn: '🍂 Autumn paws'
-    })[season];
+    $('seasonLabel').textContent = labels[season];
 
     $('themeChoice').value = data4.theme;
+
+    if (season === 'christmas') {
+
+        createSnow();
+
+    } else {
+
+        removeSnow();
+
+    }
+
 }
 
-/* Statistics, events and guestbook */
+/* STATISTICS, EVENTS AND GUESTBOOK */
 
 function render4() {
 
     theme4();
+
+    $('boops').textContent =
+        data4.boops + ' boops!';
+
+    $('patCount').textContent =
+        data4.pats + ' headpats';
 
     let stats = $('stats');
 
     stats.replaceChildren();
 
     for (let [label, val] of [
+
         ['Page opens', data4.visits],
+
         ['Boops', data4.boops],
+
         ['Headpats', data4.pats],
+
         ['Social clicks', data4.social]
+
     ]) {
 
         let c = node('div', '', 'card');
 
         c.append(
+
             node('strong', val),
+
             node('span', label)
+
         );
 
         stats.append(c);
+
     }
 
+    /* RENDER EVENTS */
+
     let events = $('eventList');
+
     let ea = $('eventAdmin');
 
     events.replaceChildren();
+
     ea.replaceChildren();
 
     let sorted = [...data4.events].sort(
+
         (a, b) => a.date.localeCompare(b.date)
+
     );
 
     if (!sorted.length) {
 
         events.append(
-            node('p', 'No events announced yet. Check back soon!')
+
+            node(
+                'p',
+                'No events announced yet. Check back soon!'
+            )
+
         );
+
     }
 
     for (let e of sorted) {
@@ -1129,49 +1815,76 @@ function render4() {
         let c = node('div', '', 'entry');
 
         c.append(
+
             node('div', e.date, 'event-date'),
+
             node('strong', e.name),
+
             node('div', e.location)
+
         );
 
         events.append(c);
 
         let a = node(
+
             'div',
+
             e.date + ' · ' + e.name,
+
             'entry'
+
         );
 
         a.append(
+
             action('Delete', () => {
 
                 data4.events = data4.events.filter(
+
                     x => x.id !== e.id
+
                 );
 
                 persist4();
+
                 render4();
+
             })
+
         );
 
         ea.append(a);
+
     }
 
+    /* RENDER GUESTBOOK */
+
     let g = $('guestList');
+
     let ga = $('guestAdmin');
 
     g.replaceChildren();
+
     ga.replaceChildren();
 
     let approved = data4.messages.filter(
+
         x => x.approved
+
     );
 
     if (!approved.length) {
 
         g.append(
-            node('p', 'No approved pawprints yet. Be the first!')
+
+            node(
+                'p',
+                'No approved pawprints yet. Be the first!'
+            )
+
         );
+
     }
 
     for (let e of approved) {
@@ -1179,11 +1892,15 @@ function render4() {
         let c = node('div', '', 'entry');
 
         c.append(
+
             node('strong', e.name + ' 🐾'),
+
             node('p', e.message)
+
         );
 
         g.append(c);
+
     }
 
     for (let e of data4.messages) {
@@ -1193,67 +1910,96 @@ function render4() {
         c.append(
 
             node(
+
                 'strong',
-                e.name + (e.approved ? ' · Approved' : ' · Pending')
+
+                e.name +
+                (e.approved ? ' · Approved' : ' · Pending')
+
             ),
 
             node('p', e.message),
 
             action(
+
                 e.approved ? 'Hide' : 'Approve',
+
                 () => {
 
                     e.approved = !e.approved;
 
                     persist4();
+
                     render4();
+
                 }
+
             ),
 
             action('Delete', () => {
 
                 data4.messages = data4.messages.filter(
+
                     x => x.id !== e.id
+
                 );
 
                 persist4();
+
                 render4();
+
             })
+
         );
 
         ga.append(c);
+
     }
 
     if (!data4.messages.length) {
 
         ga.append(
+
             node('p', 'No messages yet.')
+
         );
+
     }
+
 }
+
+/* UNIQUE LOCAL ID */
 
 function uid() {
 
     return Date.now().toString(36) +
+
         Math.random().toString(36).slice(2);
+
 }
 
-/* Guestbook submission */
+/* GUESTBOOK SUBMISSION */
 
 $('guestForm').onsubmit = e => {
 
     e.preventDefault();
 
     let name = $('guestName').value.trim();
+
     let message = $('guestMessage').value.trim();
 
     if (!name || !message) return;
 
     data4.messages.push({
+
         id: uid(),
+
         name,
+
         message,
+
         approved: false
+
     });
 
     persist4();
@@ -1261,12 +2007,14 @@ $('guestForm').onsubmit = e => {
     e.target.reset();
 
     $('guestFeedback').textContent =
+
         'Thanks! Your local message is awaiting approval.';
 
     render4();
+
 };
 
-/* Add calendar events */
+/* ADD EVENTS */
 
 $('eventForm').onsubmit = e => {
 
@@ -1277,10 +2025,15 @@ $('eventForm').onsubmit = e => {
     if (!name) return;
 
     data4.events.push({
+
         id: uid(),
+
         name,
+
         date: $('eventDate').value,
+
         location: $('eventLocation').value.trim()
+
     });
 
     persist4();
@@ -1288,35 +2041,53 @@ $('eventForm').onsubmit = e => {
     e.target.reset();
 
     render4();
+
 };
 
-/* Save season */
+/* SAVE THEME */
 
 $('themeSave').onclick = () => {
 
     data4.theme = $('themeChoice').value;
 
     persist4();
+
     render4();
+
 };
 
-/* Track local interactions */
+/* TRACK BOOPS */
 
-$('boop').addEventListener('click', () => {
+$('boop').onclick = e => {
 
     data4.boops++;
 
     persist4();
-    render4();
-});
 
-$('pat').addEventListener('click', () => {
+    render4();
+
+    $('boops').textContent =
+        data4.boops + ' boops! Woof!';
+
+    paw(e);
+
+};
+
+/* TRACK HEADPATS */
+
+$('pat').onclick = e => {
 
     data4.pats++;
 
     persist4();
+
     render4();
-});
+
+    paw(e);
+
+};
+
+/* TRACK SOCIAL CLICKS */
 
 $('socialButtons').addEventListener('click', e => {
 
@@ -1325,48 +2096,79 @@ $('socialButtons').addEventListener('click', e => {
         data4.social++;
 
         persist4();
+
         render4();
+
     }
+
 });
 
-/* Animated paw trail */
+/* ANIMATED PAW TRAIL */
 
 let lastTrail = 0;
 
 function trail(e) {
 
     if (
-        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+
+        matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches ||
+
         Date.now() - lastTrail < 180
+
     ) return;
 
     lastTrail = Date.now();
 
-    let p = node('span', '🐾', 'trail');
+    let symbol =
+        document.body.dataset.season === 'christmas'
+        ? '❄️'
+        : '🐾';
+
+    let p = node('span', symbol, 'trail');
 
     p.setAttribute('aria-hidden', 'true');
 
     p.style.left = e.clientX + 'px';
+
     p.style.top = e.clientY + 'px';
 
     document.body.append(p);
 
     setTimeout(() => p.remove(), 1450);
+
 }
 
 document.addEventListener(
+
     'pointermove',
+
     e => {
-        if (e.pointerType === 'mouse') trail(e);
+
+        if (e.pointerType === 'mouse') {
+
+            trail(e);
+
+        }
+
     },
-    {passive:true}
+
+    {passive: true}
+
 );
 
 document.addEventListener(
+
     'pointerdown',
+
     trail,
-    {passive:true}
+
+    {passive: true}
+
 );
+
+/* START WEBSITE */
 
 render4();
 
