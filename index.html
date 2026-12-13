@@ -12,7 +12,8 @@
 <style>
 
 /* ========================================
-   PUP JACK NL - VERSION 4.3
+   PUP JACK NL
+   VERSION 4.4 - PRIDE EDITION
 ======================================== */
 
 :root {
@@ -21,6 +22,16 @@
     --background: #071e19;
     --card: #10382d;
     --border: #245846;
+
+    --rainbow: linear-gradient(
+        90deg,
+        #ff4545,
+        #ff963b,
+        #ffe34f,
+        #39ce70,
+        #4285ff,
+        #ad65df
+    );
 }
 
 * {
@@ -78,6 +89,8 @@ body[data-season="winter"] {
     --glow: #538da9;
 }
 
+/* CHRISTMAS THEME */
+
 body[data-season="christmas"] {
     --accent: #ffda91;
     --glow: #b52e42;
@@ -105,8 +118,64 @@ body[data-season="christmas"] .banner {
     border: 2px solid #ffda9188;
 }
 
-body[data-season="christmas"] .social-icon {
-    border-color: #ffda91;
+/* ========================================
+   PRIDE THEME
+======================================== */
+
+body[data-season="pride"] {
+    --accent: #a2efbd;
+    --glow: #d78cff;
+    --background: #071e19;
+    --card: #10382d;
+    --border: #427c64;
+}
+
+body[data-season="pride"] header {
+    border-bottom: 4px solid transparent;
+    border-image: var(--rainbow) 1;
+}
+
+body[data-season="pride"] .banner {
+    border: 3px solid transparent;
+
+    background-image:
+        linear-gradient(#071e1944, #071e1977),
+        url("banner.png");
+
+    box-shadow:
+        0 0 25px #ff65a733,
+        0 0 45px #4285ff22;
+}
+
+body[data-season="pride"] .profile {
+    border: 5px solid transparent;
+
+    background:
+        conic-gradient(
+            #ff4545,
+            #ff963b,
+            #ffe34f,
+            #39ce70,
+            #4285ff,
+            #ad65df,
+            #ff4545
+        ) border-box;
+
+    box-shadow:
+        0 0 25px #a66bdf66,
+        0 0 40px #39ce7033;
+}
+
+body[data-season="pride"] .card {
+    box-shadow: 0 0 18px #a66bdf12;
+}
+
+body[data-season="pride"] .social-icon {
+    border-color: #d78cff;
+}
+
+body[data-season="pride"] #seasonLabel {
+    color: #f5c5df;
 }
 
 /* ========================================
@@ -149,7 +218,7 @@ main {
 }
 
 section {
-    scroll-margin-top: 100px;
+    scroll-margin-top: 110px;
     margin: 55px 0;
 }
 
@@ -172,7 +241,6 @@ h2 {
 .banner {
     height: 290px;
     border-radius: 26px;
-
     background-color: #103c32;
 
     background-image:
@@ -205,18 +273,74 @@ h2 {
    PROFILE PICTURE
 ======================================== */
 
-.profile {
+.profile-wrapper {
     width: 130px;
     height: 130px;
+
+    position: relative;
+
+    margin: -65px auto 0;
+
+    z-index: 5;
+}
+
+.profile {
+    width: 100%;
+    height: 100%;
+
     border: 6px solid var(--background);
     border-radius: 50%;
+
     background: #206b51;
+
     display: block;
-    margin: -65px auto 0;
-    position: relative;
+
     object-fit: cover;
     object-position: center;
+
     box-shadow: 0 5px 25px #0005;
+}
+
+/* ========================================
+   GAY FLAG HEART BADGE
+======================================== */
+
+.gay-heart {
+    position: absolute;
+
+    width: 45px;
+    height: 45px;
+
+    right: -2px;
+    bottom: 3px;
+
+    object-fit: contain;
+
+    z-index: 6;
+
+    filter:
+        drop-shadow(0 2px 3px #000b)
+        drop-shadow(0 0 4px #071e1966);
+
+    animation: heartbeat 3s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes heartbeat {
+
+    0%, 45%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.09);
+    }
+
+    30% {
+        transform: scale(1.03);
+    }
+
 }
 
 .intro {
@@ -275,6 +399,44 @@ h2 {
 }
 
 /* ========================================
+   PRIDE & INCLUSIVITY CARD
+======================================== */
+
+.pride-card {
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    padding-top: 28px;
+}
+
+.pride-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--rainbow);
+}
+
+.pride-card h3 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.pride-quote {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.pride-flags {
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 10px;
+    margin-top: 20px;
+}
+
+/* ========================================
    BUTTONS
 ======================================== */
 
@@ -307,10 +469,66 @@ button:active {
     transform: scale(.96);
 }
 
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
 button.small {
     font-size: 12px;
     padding: 7px 12px;
     margin: 4px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   RAINBOW HUGS
+======================================== */
+
+.rainbow-hug-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.rainbow-hug-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--rainbow);
+}
+
+.rainbow-emoji {
+    font-size: 45px;
+    margin: 5px;
+}
+
+.hug-number {
+    font-size: 35px;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 0;
+}
+
+.rainbow-button {
+    background: var(--rainbow) !important;
+    color: #071e19 !important;
+    border: 2px solid #ffffff44;
+    text-shadow: 0 0 4px #ffffff66;
+}
+
+#hugFeedback {
+    min-height: 20px;
+    color: var(--accent);
+    font-size: 13px;
 }
 
 /* ========================================
@@ -388,6 +606,7 @@ button.small {
     text-align: center;
     color: #a5c9b8;
     padding: 20px;
+    grid-column: 1 / -1;
 }
 
 .gallery-placeholder span {
@@ -528,14 +747,67 @@ button.small {
 }
 
 /* ========================================
-   CHRISTMAS
+   PRIDE GREETING
+======================================== */
+
+.pride-message {
+    display: none;
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+    background: #10382d;
+
+    border-radius: 18px;
+
+    padding: 25px 15px;
+    margin-bottom: 20px;
+
+    border: 1px solid #ffffff22;
+}
+
+.pride-message::before,
+.pride-message::after {
+    content: "";
+    position: absolute;
+    height: 5px;
+    left: 0;
+    right: 0;
+    background: var(--rainbow);
+}
+
+.pride-message::before {
+    top: 0;
+}
+
+.pride-message::after {
+    bottom: 0;
+}
+
+.pride-message h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+.pride-message p {
+    margin: 5px 0;
+}
+
+body[data-season="pride"] .pride-message {
+    display: block;
+}
+
+/* ========================================
+   CHRISTMAS GREETING
 ======================================== */
 
 .christmas-message {
     display: none;
     text-align: center;
+
     background:
         linear-gradient(135deg, #9d2538, #15583b);
+
     border: 1px solid #ffda91;
     border-radius: 18px;
     padding: 15px;
@@ -566,6 +838,7 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes snowfall {
+
     from {
         transform:
             translateY(-40px)
@@ -577,6 +850,7 @@ body[data-season="christmas"] .christmas-message {
             translateY(calc(100vh + 80px))
             rotate(360deg);
     }
+
 }
 
 /* ========================================
@@ -593,6 +867,7 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes arrive {
+
     from {
         opacity: 0;
         transform: translateY(14px);
@@ -602,6 +877,7 @@ body[data-season="christmas"] .christmas-message {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
 /* ========================================
@@ -617,6 +893,7 @@ body[data-season="christmas"] .christmas-message {
 }
 
 @keyframes float {
+
     to {
         transform:
             translateY(-90px)
@@ -624,6 +901,7 @@ body[data-season="christmas"] .christmas-message {
 
         opacity: 0;
     }
+
 }
 
 .trail {
@@ -635,9 +913,17 @@ body[data-season="christmas"] .christmas-message {
     color: var(--accent);
 }
 
+.trail svg {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+    display: block;
+}
+
 @keyframes trail {
+
     from {
-        opacity: .7;
+        opacity: .8;
         transform: rotate(-20deg) scale(.8);
     }
 
@@ -649,6 +935,7 @@ body[data-season="christmas"] .christmas-message {
             rotate(15deg)
             scale(1.2);
     }
+
 }
 
 /* ========================================
@@ -663,6 +950,10 @@ body[data-season="christmas"] .christmas-message {
 
 .entry:last-child {
     border: 0;
+}
+
+.entry p {
+    white-space: pre-wrap;
 }
 
 .muted {
@@ -699,6 +990,14 @@ footer button {
     background: transparent;
     color: #8ab7a2;
     font-size: 13px;
+}
+
+.footer-rainbow {
+    width: 150px;
+    height: 4px;
+    border-radius: 10px;
+    background: var(--rainbow);
+    margin: 0 auto 20px;
 }
 
 /* ========================================
@@ -813,16 +1112,24 @@ code {
 
     section {
         margin: 36px 0;
+        scroll-margin-top: 20px;
     }
 
     .card {
         padding: 18px;
     }
 
-    .profile {
+    .profile-wrapper {
         width: 110px;
         height: 110px;
         margin-top: -55px;
+    }
+
+    .gay-heart {
+        width: 39px;
+        height: 39px;
+        right: -1px;
+        bottom: 3px;
     }
 
     .gallery-grid {
@@ -845,6 +1152,14 @@ code {
         font-size: 12px;
         padding: 10px;
     }
+
+    .pride-message h2 {
+        font-size: 21px;
+    }
+
+    .pride-card {
+        padding-top: 25px;
+    }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -855,7 +1170,8 @@ code {
     }
 
     .trail,
-    .snowflake {
+    .snowflake,
+    .paw {
         display: none;
     }
 }
@@ -881,6 +1197,8 @@ code {
 
         <a href="#about">About</a>
 
+        <a href="#pride">Pride 🌈</a>
+
         <a href="#gallery">Gallery</a>
 
         <a href="#zone">Pup Zone</a>
@@ -897,7 +1215,35 @@ code {
 
 <main>
 
-<!-- CHRISTMAS GREETING -->
+<!-- ========================================
+     PRIDE GREETING
+========================================= -->
+
+<div class="pride-message">
+
+    <h2 id="prideGreeting">
+
+        🏳️‍🌈 Happy Pride Month! 🏳️‍🌈
+
+    </h2>
+
+    <p>
+
+        Be proud. Be yourself. Be pawsome.
+
+    </p>
+
+    <p>
+
+        Sending rainbow puppy love to everyone! 🐾
+
+    </p>
+
+</div>
+
+<!-- ========================================
+     CHRISTMAS GREETING
+========================================= -->
 
 <div class="christmas-message">
 
@@ -917,24 +1263,41 @@ code {
 
     <div class="banner" id="banner">
 
-        <span class="tag">
+        <span class="tag" id="bannerTag">
+
             Welcome to my little corner
+
         </span>
 
         <h1>Life with paws.</h1>
 
-        <span>
+        <span id="bannerSubtitle">
+
             Good vibes. Green heart. A little chaos.
+
         </span>
 
     </div>
 
-    <img
-        class="profile"
-        id="profile"
-        src="profile.png"
-        alt="Pup Jack"
-    >
+    <!-- PROFILE WITH GAY FLAG HEART -->
+
+    <div class="profile-wrapper">
+
+        <img
+            class="profile"
+            id="profile"
+            src="profile.png"
+            alt="Pup Jack"
+        >
+
+        <img
+            class="gay-heart"
+            id="gayHeart"
+            src="gayflag-heart.png"
+            alt="Gay pride heart"
+        >
+
+    </div>
 
     <div class="intro">
 
@@ -950,7 +1313,9 @@ code {
         </div>
 
         <button id="boop">
+
             Boop my snoot!
+
         </button>
 
         <span
@@ -969,7 +1334,9 @@ code {
 <section id="about">
 
     <span class="tag">
+
         Behind the paws
+
     </span>
 
     <h2>About me</h2>
@@ -1027,6 +1394,46 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
     </div>
 
+    <!-- ========================================
+         PRIDE & INCLUSIVITY
+    ========================================= -->
+
+    <div class="card pride-card" id="pride">
+
+        <h3>🏳️‍🌈 Proud to be me</h3>
+
+        <p>
+
+            I'm proud to be gay and part of the
+            LGBTQ+ community.
+
+            I believe everyone deserves to be
+            themselves, love who they love and
+            feel accepted for who they are.
+
+        </p>
+
+        <p>
+
+            No matter who you are, where you're
+            from or who you love, you're welcome here!
+
+        </p>
+
+        <p class="pride-quote">
+
+            Love is love. Every paw is welcome. 🐾
+
+        </p>
+
+        <div class="pride-flags">
+
+            🏳️‍🌈 🏳️‍⚧️ 💚
+
+        </div>
+
+    </div>
+
 </section>
 
 <!-- ========================================
@@ -1036,7 +1443,9 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 <section id="gallery">
 
     <span class="tag">
+
         Little moments
+
     </span>
 
     <div class="gallery-heading">
@@ -1083,36 +1492,49 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 <section id="zone">
 
     <span class="tag">
+
         A little chaos
+
     </span>
 
     <h2>Pup Zone</h2>
 
     <div class="cards">
 
+        <!-- HEADPATS -->
+
         <div class="card">
 
             <h3>🐶 Headpat station</h3>
 
             <p>
+
                 Every puppy deserves some headpats!
+
             </p>
 
             <p id="patCount">0 headpats</p>
 
             <button id="pat">
+
                 Give a headpat
+
             </button>
 
         </div>
+
+        <!-- PUPPY LOVE -->
 
         <div class="card">
 
             <h3>💚 Puppy love</h3>
 
             <p>
+
                 Want to leave Jack a sweet message?
+
                 Don't forget to sign the Puppy Book!
+
             </p>
 
             <a
@@ -1122,6 +1544,50 @@ If you have any questions, want to get to know me or just want to say hi, don't 
                 Leave a pawprint
 
             </a>
+
+        </div>
+
+        <!-- RAINBOW HUGS -->
+
+        <div class="card rainbow-hug-card">
+
+            <div class="rainbow-emoji">🌈</div>
+
+            <h3>Spread some Pride love!</h3>
+
+            <p>
+
+                Let's make the world a little more
+                colourful, one paw at a time.
+
+            </p>
+
+            <p
+                class="hug-number"
+                id="hugCount">
+
+                0
+
+            </p>
+
+            <p class="muted">
+
+                Rainbow hugs
+
+            </p>
+
+            <button
+                id="rainbowHug"
+                class="rainbow-button">
+
+                🌈 Send a rainbow hug
+
+            </button>
+
+            <p
+                id="hugFeedback"
+                aria-live="polite">
+            </p>
 
         </div>
 
@@ -1136,7 +1602,9 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 <section id="events">
 
     <span class="tag">
+
         See you around
+
     </span>
 
     <h2>Events</h2>
@@ -1152,7 +1620,9 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 <section id="guestbook">
 
     <span class="tag">
+
         Leave a little love
+
     </span>
 
     <h2>My Puppy Book 🐾</h2>
@@ -1232,13 +1702,19 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
 <footer>
 
-    Made with paws & love · Pup Jack NL 💚
+    <div class="footer-rainbow"></div>
+
+    Made with paws, pride & love. 🐾🌈💚
+
+    <br>
+
+    Pup Jack NL
 
     <br>
 
     <span class="muted">
 
-        Website version 4.3
+        Website version 4.4 · Pride Edition
 
     </span>
 
@@ -1263,6 +1739,7 @@ If you have any questions, want to get to know me or just want to say hi, don't 
     <p>
 
         This is a local demo, not a secure login.
+
         Changes only affect this browser.
 
     </p>
@@ -1330,6 +1807,29 @@ If you have any questions, want to get to know me or just want to say hi, don't 
             >
 
         </label>
+
+        <!-- GAY FLAG HEART SETTINGS -->
+
+        <h3>🏳️‍🌈 Profile Pride badge</h3>
+
+        <label>
+
+            Heart image URL or filename
+
+            <input
+                id="editHeart"
+                type="text"
+                placeholder="gayflag-heart.png"
+            >
+
+        </label>
+
+        <p class="muted">
+
+            The heart is displayed on the bottom-right
+            of your profile picture in every theme.
+
+        </p>
 
         <!-- GALLERY SETTINGS -->
 
@@ -1423,31 +1923,51 @@ If you have any questions, want to get to know me or just want to say hi, don't 
         <select id="themeChoice">
 
             <option value="auto">
+
                 🔄 Automatic
+
             </option>
 
             <option value="default">
+
                 💚 Original green
+
             </option>
 
             <option value="spring">
+
                 🌸 Spring
+
             </option>
 
             <option value="summer">
+
                 ☀️ Summer
+
             </option>
 
             <option value="autumn">
+
                 🍂 Autumn
+
             </option>
 
             <option value="winter">
+
                 ❄️ Winter
+
             </option>
 
             <option value="christmas">
+
                 🎄 Christmas
+
+            </option>
+
+            <option value="pride">
+
+                🌈 Pride
+
             </option>
 
         </select>
@@ -1460,8 +1980,8 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
         <p class="muted">
 
-            Automatic mode activates Christmas
-            during December.
+            Automatic mode activates Pride during June
+            and Christmas during December.
 
         </p>
 
@@ -1600,12 +2120,39 @@ If you have any questions, want to get to know me or just want to say hi, don't 
 
 const $ = id => document.getElementById(id);
 
-/*
-   Change this number if you want to support
-   more than 50 automatically detected photos.
-*/
-
 const MAX_PHOTOS = 50;
+
+const prideColors = [
+
+    '#ff4545',
+
+    '#ff963b',
+
+    '#ffe34f',
+
+    '#39ce70',
+
+    '#4285ff',
+
+    '#ad65df'
+
+];
+
+const prideHearts = [
+
+    '❤️',
+
+    '🧡',
+
+    '💛',
+
+    '💚',
+
+    '💙',
+
+    '💜'
+
+];
 
 let state = {};
 
@@ -1613,7 +2160,7 @@ try {
 
     state = JSON.parse(
         localStorage.getItem('pupjack-demo') || '{}'
-    );
+    ) || {};
 
 } catch {}
 
@@ -1627,6 +2174,8 @@ const defaults = {
 
     banner: 'banner.png',
 
+    heart: 'gayflag-heart.png',
+
     gallery: '',
 
     links:
@@ -1638,6 +2187,16 @@ const defaults = {
 };
 
 state = {...defaults, ...state};
+
+for (const k of Object.keys(defaults)) {
+
+    if (typeof state[k] !== 'string') {
+
+        state[k] = defaults[k];
+
+    }
+
+}
 
 /* UPDATE OLD ABOUT ME */
 
@@ -1671,6 +2230,12 @@ if (!state.profile) {
 if (!state.banner) {
 
     state.banner = 'banner.png';
+
+}
+
+if (!state.heart) {
+
+    state.heart = 'gayflag-heart.png';
 
 }
 
@@ -1750,6 +2315,21 @@ function apply() {
     $('profile').src =
         imageUrl(state.profile) || 'profile.png';
 
+    /* GAY FLAG HEART */
+
+    $('gayHeart').hidden = false;
+
+    $('gayHeart').onerror = function() {
+
+        this.hidden = true;
+
+    };
+
+    $('gayHeart').src =
+        imageUrl(state.heart) || 'gayflag-heart.png';
+
+    /* BANNER */
+
     let b = imageUrl(state.banner);
 
     if (b) {
@@ -1776,8 +2356,6 @@ let galleryPhotos = [];
 let currentPhoto = 0;
 
 let galleryRun = 0;
-
-/* Check whether a photo exists */
 
 function checkPhoto(src) {
 
@@ -1818,7 +2396,7 @@ function checkPhoto(src) {
 
 }
 
-/* Automatically find foto1.png to foto50.png */
+/* FIND FOTO1.PNG TO FOTO50.PNG */
 
 async function loadGallery() {
 
@@ -1834,9 +2412,11 @@ async function loadGallery() {
 
     container.replaceChildren();
 
-    const placeholder = document.createElement('div');
+    const placeholder =
+        document.createElement('div');
 
-    placeholder.className = 'gallery-placeholder';
+    placeholder.className =
+        'gallery-placeholder';
 
     placeholder.textContent =
         '🐾 Loading puppy pictures...';
@@ -1852,8 +2432,6 @@ async function loadGallery() {
         );
 
     }
-
-    /* Additional manually configured photos */
 
     if (state.gallery.trim()) {
 
@@ -1881,22 +2459,19 @@ async function loadGallery() {
 
     let found = [];
 
-    /*
-       Check in small batches to avoid
-       loading too many images at once.
-    */
-
     for (
         let i = 0;
         i < candidates.length;
         i += 8
     ) {
 
-        const batch = candidates.slice(i, i + 8);
+        const batch =
+            candidates.slice(i, i + 8);
 
-        const results = await Promise.all(
-            batch.map(checkPhoto)
-        );
+        const results =
+            await Promise.all(
+                batch.map(checkPhoto)
+            );
 
         if (run !== galleryRun) return;
 
@@ -1914,7 +2489,7 @@ async function loadGallery() {
 
 }
 
-/* Display gallery photos */
+/* DISPLAY PHOTOS */
 
 function renderGallery() {
 
@@ -1938,11 +2513,13 @@ function renderGallery() {
         placeholder.className =
             'gallery-placeholder';
 
-        const icon = document.createElement('span');
+        const icon =
+            document.createElement('span');
 
         icon.textContent = '📸';
 
-        const text = document.createElement('p');
+        const text =
+            document.createElement('p');
 
         text.textContent =
             'Puppy pictures coming soon!';
@@ -1977,7 +2554,8 @@ function renderGallery() {
 
         img.src = src;
 
-        img.alt = 'Pup Jack gallery photo ' + (index + 1);
+        img.alt =
+            'Pup Jack gallery photo ' + (index + 1);
 
         img.loading = 'lazy';
 
@@ -2099,8 +2677,6 @@ $('closeLightbox').onclick = () => {
 
 };
 
-/* Keyboard controls */
-
 document.addEventListener('keydown', e => {
 
     if (!$('lightbox').open) return;
@@ -2123,7 +2699,7 @@ document.addEventListener('keydown', e => {
 
 });
 
-/* Swipe controls for mobile phones */
+/* MOBILE SWIPE CONTROLS */
 
 let touchStartX = 0;
 
@@ -2279,21 +2855,29 @@ function renderSocials() {
 }
 
 /* ========================================
-   BOOP AND HEADPAT ANIMATION
+   HEART ANIMATIONS
 ======================================== */
 
-function paw(e) {
+function floatingHeart(x, y, symbol) {
+
+    if (
+        matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) return;
 
     let el =
         document.createElement('span');
 
     el.className = 'paw';
 
-    el.textContent = '💚';
+    el.textContent = symbol;
 
-    el.style.left = e.clientX + 'px';
+    el.style.left = x + 'px';
 
-    el.style.top = e.clientY + 'px';
+    el.style.top = y + 'px';
+
+    el.setAttribute('aria-hidden', 'true');
 
     document.body.append(el);
 
@@ -2301,6 +2885,72 @@ function paw(e) {
         () => el.remove(),
         1100
     );
+
+}
+
+function paw(e) {
+
+    const rect =
+        e.currentTarget.getBoundingClientRect();
+
+    const x =
+        e.detail === 0
+            ? rect.left + rect.width / 2
+            : e.clientX;
+
+    const y =
+        e.detail === 0
+            ? rect.top + rect.height / 2
+            : e.clientY;
+
+    let symbol = '💚';
+
+    if (
+        document.body.dataset.season === 'pride'
+    ) {
+
+        symbol =
+            prideHearts[
+                Math.floor(
+                    Math.random() *
+                    prideHearts.length
+                )
+            ];
+
+    }
+
+    floatingHeart(x, y, symbol);
+
+}
+
+/* ========================================
+   RAINBOW HUG ANIMATION
+======================================== */
+
+function rainbowBurst(button) {
+
+    const rect =
+        button.getBoundingClientRect();
+
+    prideHearts.forEach((heart, index) => {
+
+        setTimeout(() => {
+
+            floatingHeart(
+
+                rect.left +
+                rect.width / 2 +
+                (index - 2.5) * 25,
+
+                rect.top + 10,
+
+                heart
+
+            );
+
+        }, index * 75);
+
+    });
 
 }
 
@@ -2399,9 +3049,17 @@ $('reset').onclick = () => {
         confirm('Reset website content to default?')
     ) {
 
-        localStorage.removeItem('pupjack-demo');
+        try {
 
-        location.reload();
+            localStorage.removeItem('pupjack-demo');
+
+            location.reload();
+
+        } catch {
+
+            alert('Local storage is unavailable.');
+
+        }
 
     }
 
@@ -2425,6 +3083,8 @@ let data4 = {
 
     photoViews: 0,
 
+    rainbowHugs: 0,
+
     theme: 'auto',
 
     events: [],
@@ -2443,6 +3103,40 @@ try {
     );
 
 } catch {}
+
+for (const k of [
+
+    'visits',
+    'boops',
+    'pats',
+    'social',
+    'photoViews',
+    'rainbowHugs'
+
+]) {
+
+    if (
+        !Number.isFinite(data4[k]) ||
+        data4[k] < 0
+    ) {
+
+        data4[k] = 0;
+
+    }
+
+}
+
+if (!Array.isArray(data4.events)) {
+
+    data4.events = [];
+
+}
+
+if (!Array.isArray(data4.messages)) {
+
+    data4.messages = [];
+
+}
 
 function persist4() {
 
@@ -2572,6 +3266,10 @@ function theme4() {
 
             season = 'christmas';
 
+        } else if (m === 5) {
+
+            season = 'pride';
+
         } else if (m < 2) {
 
             season = 'winter';
@@ -2594,24 +3292,34 @@ function theme4() {
 
     const labels = {
 
-        default: '💚 Original puppy vibes',
+        default:
+            '💚 Original puppy vibes',
 
-        winter: '❄️ Winter paws',
+        winter:
+            '❄️ Winter paws',
 
-        spring: '🌸 Spring paws',
+        spring:
+            '🌸 Spring paws',
 
-        summer: '☀️ Summer paws',
+        summer:
+            '☀️ Summer paws',
 
-        autumn: '🍂 Autumn paws',
+        autumn:
+            '🍂 Autumn paws',
 
         christmas:
-            '🎄 Christmas paws · Happy Howlidays!'
+            '🎄 Christmas paws · Happy Howlidays!',
+
+        pride:
+            '🌈 Pride paws · Love is love!'
 
     };
 
-    if (!labels[season]) {
+    if (!Object.hasOwn(labels, season)) {
 
         season = 'default';
+
+        data4.theme = 'default';
 
     }
 
@@ -2623,6 +3331,8 @@ function theme4() {
     $('themeChoice').value =
         data4.theme;
 
+    /* CHRISTMAS */
+
     if (season === 'christmas') {
 
         createSnow();
@@ -2630,6 +3340,31 @@ function theme4() {
     } else {
 
         removeSnow();
+
+    }
+
+    /* PRIDE BANNER TEXT */
+
+    if (season === 'pride') {
+
+        $('bannerTag').textContent =
+            '🏳️‍🌈 Proud to be me';
+
+        $('bannerSubtitle').textContent =
+            'Good vibes. Pride. A little chaos.';
+
+        $('prideGreeting').textContent =
+            m === 5
+                ? '🏳️‍🌈 Happy Pride Month! 🏳️‍🌈'
+                : '🏳️‍🌈 Proud all year round! 🏳️‍🌈';
+
+    } else {
+
+        $('bannerTag').textContent =
+            'Welcome to my little corner';
+
+        $('bannerSubtitle').textContent =
+            'Good vibes. Green heart. A little chaos.';
 
     }
 
@@ -2647,6 +3382,9 @@ function renderStats() {
     $('patCount').textContent =
         data4.pats + ' headpats';
 
+    $('hugCount').textContent =
+        data4.rainbowHugs;
+
     let stats = $('stats');
 
     stats.replaceChildren();
@@ -2658,6 +3396,8 @@ function renderStats() {
         ['Boops', data4.boops],
 
         ['Headpats', data4.pats],
+
+        ['Rainbow hugs 🌈', data4.rainbowHugs],
 
         ['Social clicks', data4.social],
 
@@ -2728,7 +3468,7 @@ function renderEvents() {
 
             node('strong', e.name),
 
-            node('div', e.location)
+            node('div', e.location || '')
 
         );
 
@@ -3054,6 +3794,26 @@ $('pat').onclick = e => {
 };
 
 /* ========================================
+   TRACK RAINBOW HUGS
+======================================== */
+
+$('rainbowHug').onclick = () => {
+
+    data4.rainbowHugs++;
+
+    persist4();
+
+    renderStats();
+
+    $('hugFeedback').textContent =
+
+        'Woof! Thanks for spreading the love! 💚';
+
+    rainbowBurst($('rainbowHug'));
+
+};
+
+/* ========================================
    TRACK SOCIAL CLICKS
 ======================================== */
 
@@ -3080,6 +3840,48 @@ $('socialButtons').addEventListener(
 
 let lastTrail = 0;
 
+let prideColorIndex = 0;
+
+const pawSVG = `
+    <svg
+        viewBox="0 0 50 50"
+        aria-hidden="true"
+    >
+        <ellipse
+            cx="25"
+            cy="34"
+            rx="13"
+            ry="10"
+        />
+        <ellipse
+            cx="9"
+            cy="20"
+            rx="5"
+            ry="8"
+            transform="rotate(-20 9 20)"
+        />
+        <ellipse
+            cx="19"
+            cy="10"
+            rx="5"
+            ry="8"
+        />
+        <ellipse
+            cx="31"
+            cy="10"
+            rx="5"
+            ry="8"
+        />
+        <ellipse
+            cx="41"
+            cy="20"
+            rx="5"
+            ry="8"
+            transform="rotate(20 41 20)"
+        />
+    </svg>
+`;
+
 function trail(e) {
 
     if (
@@ -3094,21 +3896,38 @@ function trail(e) {
 
     lastTrail = Date.now();
 
-    let symbol =
-
-        document.body.dataset.season === 'christmas'
-
-        ? '❄️'
-
-        : '🐾';
+    let season =
+        document.body.dataset.season;
 
     let p =
-        node('span', symbol, 'trail');
+        node('span', '', 'trail');
 
     p.setAttribute(
         'aria-hidden',
         'true'
     );
+
+    if (season === 'christmas') {
+
+        p.textContent = '❄️';
+
+    } else if (season === 'pride') {
+
+        p.innerHTML = pawSVG;
+
+        p.style.color =
+            prideColors[
+                prideColorIndex %
+                prideColors.length
+            ];
+
+        prideColorIndex++;
+
+    } else {
+
+        p.textContent = '🐾';
+
+    }
 
     p.style.left =
         e.clientX + 'px';
